@@ -1,0 +1,376 @@
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -1,7 +1,7 @@
+ # Fund Investment Research（基金投资研究）
+ 
+-版本：V0.1 + 断点续跑补丁 + 统一最终判断升级 + 统一判断补充整改002（2027-01-02）
+-状态：Stage3 已验收通过；4a 通过；4b 部分通过关闭；4c 合成协作完成、生产安全整改已整合进正式版并全量回归。生产部署未获准：无真实服务商单次硬顶证据、独立审计主机/TLS-mTLS/WORM 未部署、max_tokens 服务端强制未验证、人工解冻裁定待定。022459 正式研究不得启动。未经独立验收，结论不进正式投资决策。
++版本：V0.1 + 断点续跑补丁 + 统一最终判断升级 + 统一判断补充整改002/003（2027-01-02）
++状态：Stage3 已验收通过；4a 通过；4b 部分通过关闭（缺口 UNKNOWN/DEFER 披露）；4c 合成协作完成、生产安全整改已整合。个人自用生产就绪验收已通过（ChatGPT 裁定，2027-01-02）：A1 实证 max_tokens 服务端强制、A2 真实模型 4D 与 4c 结论一致、B5 解冻裁定为程序瑕疵补记备案（不追认合规性）；B3 服务商单次硬顶、B4-c 独立 WORM 主机/TLS-mTLS 按个人自用威胁模型降为可选增强，任务级 ¥1 硬停、审计哈希链+GitHub 单锚保留。V0.1 已部署 Muse 个人云端运行（审计服务 127.0.0.1:18443 仅回环，重启须手动拉起）；断点续跑补丁与统一最终判断已实施，003 接口隔离整改待独立验收。022459 正式研究未启动、历史否决有效，启动须单独授权；首次真实基金研究须等用户下令。
+ 
+ ## 定位与触发
+ 对单只中国公募基金（场外基金、QDII、ETF联接）做独立多空研究：盲开局、交叉反驳、证据审计、风险官否决、主席综合。
+@@ -60,7 +60,7 @@
+ - 证据不足或重大风险无法排除时，形成唯一的中性/暂缓决策结论，不得强行看多或看空。Risk 否决有效时方向只能中性、行动只能暂缓决策，Chair 不得忽略、弱化或覆盖否决。
+ - 原四种程序决策枚举 `decision_state` 保留兼容且必须与 `action_tendency` 一致；它不再代替方向判断。方向与行动须一致：加仓研究只能看多/偏多，减仓研究只能看空/偏空，持有观察只能偏多/中性/偏空，暂缓决策只能中性。两个中文标签字段口径不同，不得混用：`action_label_zh` 的 HOLD_OBSERVE 为「持有观察」；可选的 `decision_state_label_zh` 若出现，HOLD_OBSERVE 须为「继续持有观察」，门禁按各自词表校验。
+ - 程序门禁强制校验上述单值、标签一致、必填字段、方向-行动一致与否决绑定；出现竞争性判断字段（多方向/多行动/备选方案）一律阻断交付。
+-- 用户出口严格隔离（整改002）：用户最终接口只能暴露 `final_report`（`user_result={status,deliverable,final_report}`，及用户文件 `final-report.json`/`user-result.json`）。原始 `decision`（含内部兼容枚举 `decision_state`）、角色意见、审计/账本/门禁等内部分析只保留在 `internal_archive` 与内部归档文件供审计，不得通过兼容字段向用户暴露；`final_report` 不含 `decision_state`。程序递归扫描用户出口，出现内部/竞争字段即阻断。
++- 用户出口严格隔离（整改002/003）：正式用户入口 `run_research` 对外只能返回 `user_result={status,deliverable,final_report}` 本身，返回对象不得包含 `internal_archive` 或任何内部字段（用户文件 `final-report.json`/`user-result.json` 同口径）。原始 `decision`（含内部兼容枚举 `decision_state`）、六角色意见、审计/账本/门禁等内部完整结果单独写入内部归档文件 `internal-archive.json`（无 run_dir 时写 veto 状态旁 `internal-archive-<run_id>/`）供审计，不得通过兼容字段向用户暴露；`final_report` 不含 `decision_state`。程序递归扫描用户出口，出现内部/竞争字段即阻断。内部实现 `_run_research_internal` 仅供程序内部与回归测试断言，不得作为用户接口。
+ - Schema 与门禁白名单防绕过：`decision.schema.json` 为 `additionalProperties:false`，程序门禁同口径白名单，未列字段一律阻断（不靠黑名单）；嵌套结构只允许 `change_conditions` 的 indicator/source/horizon 字符串，其余嵌套/多值一律阻断；`decisive_evidence_ids` 必须存在于本次证据索引。
+ - 自由文本防竞争结论（可解释规则）：`core_conclusion/confidence_basis/risk_response/strongest_counterargument_response/evidence_weighting/key_risks` 中断言的方向/行动标签与唯一所选不一致、或多标签并列（如看多+看空、加仓+减仓）、或备选/方案A/二选一/「或者+标签」等竞争表述，一律阻断。否定表述（不看多、不得加仓）与单个条件反转分支（若跌破则转空）不算当前竞争判断；反转条件应写入 `change_conditions`，该字段内方向/行动标签作为反转本身允许，但备选/方案A等竞争标记仍阻断。正常风险表述（如规模下降或者经理变更）不误伤。
+ - Chair 综合推理专项：必填 `strongest_counterargument_response`（回应反方最强论据）与 `evidence_weighting`（解释证据权重：权重/决定性/可靠性/时效/强度），两者必须引用至少一个决定性证据编号；任何文本不得以投票/多数/表决/平均置信/概率平均等作为判断依据（否定提及如「非投票决定」允许）。程序只能校验字段非空、引用存在与投票表述缺席，推理质量仍靠提示词与独立审计，不得称系统级强制。
+--- a/README.md
++++ b/README.md
+@@ -1,7 +1,7 @@
+ # Fund Investment Research V0.1
+ 
+-版本：V0.1 + 断点续跑补丁 + 统一最终判断升级 + 统一判断补充整改002（2027-01-02）
+-状态：Stage3 已验收通过；4a 通过；4b 部分通过关闭；4c 合成协作完成、生产安全整改已整合进正式版并全量回归。生产部署未获准（阻断项见 SKILL.md）；022459 正式研究不得启动。
++版本：V0.1 + 断点续跑补丁 + 统一最终判断升级 + 统一判断补充整改002/003（2027-01-02）
++状态：Stage3 已验收通过；4a 通过；4b 部分通过关闭；4c 合成协作完成、生产安全整改已整合进正式版并全量回归。个人自用生产就绪验收已通过并部署 Muse 个人云端运行（详见 SKILL.md 状态行）；003 接口隔离整改待独立验收；022459 正式研究未启动、启动须单独授权。
+ 权威规则：SKILL.md（唯一权威规则文件，本文件不复制详细规则）
+ 
+ ## 已实现模块
+@@ -32,6 +32,7 @@
+ - DOC-RECONCILE-001：统一 SKILL.md 与 README.md 的版本/阶段/验收状态描述。
+ - DOC-RECONCILE-002：恢复 Stage1、Stage2 历史变更记录及原始/后续测试数量准确记录（仅 README.md）。
+ - 断点续跑补丁 + 统一最终判断升级（2027-01-02）：六角色内部独立分析、用户只收到一个统一最终判断，规则见 SKILL.md「统一最终判断」。
++- 统一判断补充整改003（2027-01-02）：正式入口 `run_research` 只返回 `user_result`，内部完整结果单独写入 `internal-archive.json`；接口递归隔离专项5项；误删 snapshot-detail 重建版保留并披露不可证明与被删版一致，backups/stage3-fix5-before 原始快照已按原哈希恢复。
+ - 统一判断补充整改002（2027-01-02）：用户出口 final_report-only 与内部归档分离、Schema/门禁白名单、自由文本竞争结论扫描、Chair 反方回应/证据权重必填、真实分歧离线专项13项；全量回归通过（报告：`~/workspace/fund-research-unified-judgment-002/REPORT.md`）。
+ 
+ ## Detail Files
+--- a/scripts/run_research.py
++++ b/scripts/run_research.py
+@@ -76,7 +76,7 @@
+         text = text.replace("{{" + k + "}}", str(v))
+     return text
+ 
+-def run_research(*, fund_code, fund_name, cutoff_date, materials, evidence_index,
++def _run_research_internal(*, fund_code, fund_name, cutoff_date, materials, evidence_index,
+                  claims, veto_state_path, caller, config=None, run_dir=None, peak=None,
+                  research_objective=None, ledger_path=None, now_fn=None, ledger=None,
+                  resume_run_id=None, resume_unknown_ack=False):
+@@ -110,6 +110,12 @@
+                 "deliverable": bool(internal.get("deliverable")),
+                 "user_result": user, "internal_archive": internal}
+     def archive_files(internal, user):
++        # Internal complete result goes ONLY to the internal archive file,
++        # never into the public return value (003 interface isolation).
++        base = run_dir or os.path.join(
++            os.path.dirname(os.path.abspath(veto_state_path)),
++            f"internal-archive-{run_id}")
++        atomic_write_json(os.path.join(base, "internal-archive.json"), internal)
+         if not run_dir: return
+         atomic_write_json(os.path.join(run_dir, "run-result.json"), internal)
+         atomic_write_json(os.path.join(run_dir, "user-result.json"), user)
+@@ -125,8 +131,8 @@
+                   "request_capture": request_capture}
+         if extra: internal.update(extra)
+         result = separated(internal)
++        archive_files(internal, result["user_result"])
+         if run_dir:
+-            archive_files(internal, result["user_result"])
+             write_status("BLOCKED", reason)
+         return result
+     # --- minimal checkpoint/resume (candidate patch) ---
+@@ -450,8 +456,7 @@
+             {"gate_exit_code": proc.returncode, "veto_record": rec,
+              "audit": {"passed": [c["claim_id"] for c in audit_result["passed"]],
+                        "quarantined": [c["claim_id"] for c in audit_result["quarantined"]]}})
+-        if run_dir:
+-            archive_files(result["internal_archive"], result["user_result"])
++        archive_files(result["internal_archive"], result["user_result"])
+         return result
+     internal = {"run_id": run_id, "fund_code": fund_code, "status": "COMPLETED",
+               "decision": decision, "final_report": build_final_report(decision),
+@@ -464,11 +469,23 @@
+               "raw_text_audit": raw_audit,
+               "request_capture": request_capture}
+     result = separated(internal)
++    archive_files(internal, result["user_result"])
+     if run_dir:
+-        archive_files(internal, result["user_result"])
+         write_status("COMPLETED")
+         stage("9_archive", run_dir)
+     return result
+ 
++def run_research(**kwargs):
++    """Formal user entry point (003): returns ONLY user_result
++    ({status, deliverable, final_report}). The internal complete result
++    (raw decision, six role opinions, audit/ledger, internal_archive) is
++    written solely to the internal archive file by _run_research_internal
++    and is never present in this return value."""
++    result = _run_research_internal(**kwargs)
++    user = result["user_result"]
++    errs = validate_user_result_isolation(user)
++    if errs: raise StageFailure(f"user出口 isolation violated: {errs}")
++    return user
++
+ if __name__ == "__main__":
+     print("run_research: import and call with injected caller; real provider wiring is a later stage.")
+--- a/tests/test_4d_offline_repeatability.py
++++ b/tests/test_4d_offline_repeatability.py
+@@ -11,7 +11,7 @@
+ from ledger import Ledger
+ from budget_guard import TrustedBudgetConfig
+ from per_request_caller import PerRequestCaller
+-from run_research import run_research
++from run_research import _run_research_internal as run_research
+ from test_candidate_integration import cap_kw, init_veto, NOW
+ 
+ EV = [{"id": i, "claim": "c", "source_original": "s", "stat_period": "2026",
+--- a/tests/test_candidate_integration.py
++++ b/tests/test_candidate_integration.py
+@@ -12,7 +12,7 @@
+ from budget_guard import (TrustedBudgetConfig, TrustedConfigError,
+     ed25519_sign, ed25519_public_key, canonical_cap_bytes)
+ from per_request_caller import PerRequestCaller
+-from run_research import run_research, StageFailure
++from run_research import _run_research_internal as run_research, StageFailure
+ 
+ NOW = datetime.datetime(2027, 1, 2, 3, 0, tzinfo=datetime.timezone.utc)  # Sat offpeak
+ R = []
+--- a/tests/test_checkpoint_resume.py
++++ b/tests/test_checkpoint_resume.py
+@@ -8,7 +8,7 @@
+ SKILL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ sys.path.insert(0, os.path.join(SKILL, "scripts")); sys.path.insert(0, os.path.join(SKILL, "tests"))
+ from common import load_config
+-from run_research import run_research, MockCaller, StageFailure
++from run_research import _run_research_internal as run_research, MockCaller, StageFailure
+ from test_candidate_integration import init_veto, NOW
+ import veto_state
+ 
+--- a/tests/test_pressure.py
++++ b/tests/test_pressure.py
+@@ -10,7 +10,7 @@
+ from veto_state import VetoStateError
+ from ledger import Ledger, BudgetExceeded
+ from audit_citations import audit_claims, build_chair_input, assert_no_quarantined, QuarantineViolation
+-from run_research import run_research, MockCaller, StageFailure
++from run_research import _run_research_internal as run_research, MockCaller, StageFailure
+ 
+ RESULTS = []
+ def record(no, name, inp, expected, actual, passed, files):
+--- a/tests/test_stage3_fix.py
++++ b/tests/test_stage3_fix.py
+@@ -9,7 +9,7 @@
+ import veto_state
+ from veto_state import VetoStateError
+ from ledger import Ledger, BudgetExceeded, PricingError
+-from run_research import run_research, MockCaller, StageFailure
++from run_research import _run_research_internal as run_research, MockCaller, StageFailure
+ 
+ RESULTS = []
+ def record(no, name, inp, expected, actual, passed, files):
+--- a/tests/test_stage3_fix2.py
++++ b/tests/test_stage3_fix2.py
+@@ -9,7 +9,7 @@
+ import veto_state
+ from veto_state import VetoStateError
+ from ledger import Ledger, BudgetExceeded
+-from run_research import run_research, MockCaller, StageFailure
++from run_research import _run_research_internal as run_research, MockCaller, StageFailure
+ 
+ RESULTS = []
+ def record(no, name, inp, expected, actual, passed, files):
+--- a/tests/test_stage3_fix3.py
++++ b/tests/test_stage3_fix3.py
+@@ -8,7 +8,7 @@
+ from common import load_config
+ import veto_state
+ from ledger import Ledger
+-from run_research import run_research, MockCaller, caller_max_tokens_support
++from run_research import _run_research_internal as run_research, MockCaller, caller_max_tokens_support
+ from audit_citations import evidence_insufficient_reason, all_core_quarantined
+ 
+ RESULTS = []
+--- a/tests/test_stage3_fix4.py
++++ b/tests/test_stage3_fix4.py
+@@ -11,7 +11,7 @@
+ import veto_state
+ from veto_state import VetoStateError
+ from ledger import Ledger, BudgetExceeded
+-from run_research import run_research
++from run_research import _run_research_internal as run_research
+ 
+ RESULTS = []
+ def record(no, name, inp, expected, actual, passed, files):
+--- a/tests/test_unified_judgment_002.py
++++ b/tests/test_unified_judgment_002.py
+@@ -13,7 +13,7 @@
+                     validate_schema)
+ import veto_state
+ from gate_check import check_gate
+-from run_research import run_research, MockCaller
++from run_research import _run_research_internal as run_research, MockCaller
+ from test_candidate_integration import init_veto, NOW
+ from common import load_config
+ 
+--- a/tests/test_unified_judgment_003.py
++++ b/tests/test_unified_judgment_003.py
+@@ -0,0 +1,106 @@
++#!/usr/bin/env python3
++"""003 interface isolation (offline stub, zero API/fees): the formal user
++entry run_research returns ONLY user_result; recursive scan proves six
++role opinions / decision / audit / ledger / internal_archive are
++unreachable from the return value; internal complete result exists only
++in the internal archive file."""
++import json, os, sys, tempfile
++SKILL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, os.path.join(SKILL, "scripts")); sys.path.insert(0, os.path.join(SKILL, "tests"))
++from common import load_config, validate_user_result_isolation
++from run_research import run_research, MockCaller  # formal user entry
++from test_candidate_integration import NOW
++from test_unified_judgment_002 import EV, CLAIMS, MATS, chair, init_veto_active
++
++FORBIDDEN_KEYS = {"internal_archive", "decision", "decision_state", "bull", "bear",
++    "rebuttal", "audit", "risk", "chair", "role_opinions", "ledger",
++    "gate_verdict", "veto_record", "stage_log", "request_capture",
++    "provider_call_boundary", "raw_text_audit", "packages", "blocked_reason"}
++LEAK_STRINGS = ("Bull强烈", "Bear强烈", "双方互不让步", "internal_archive",
++                "decision_state", "role_opinions")
++
++def recursive_keys(obj):
++    keys = set()
++    if isinstance(obj, dict):
++        for k, v in obj.items():
++            keys.add(k); keys |= recursive_keys(v)
++    elif isinstance(obj, list):
++        for v in obj: keys |= recursive_keys(v)
++    return keys
++
++def public_run(d, *, risk_active=False, chair_decision=None, run_dir=True):
++    cfg = load_config(); cfg["model"]["max_output_tokens"] = 2500
++    resp = {"bull": [{"text": "Bull强烈看多 B1"}], "bear": [{"text": "Bear强烈看空 S1"}],
++        "rebuttal": [{"text": "双方互不让步，分歧严重"}],
++        "audit": [{"text": "audit", "structured": {"claim_verdicts": [
++            {"claim_id": "C1", "verdict": "pass", "reason": "ok"},
++            {"claim_id": "C2", "verdict": "pass", "reason": "ok"}]}}],
++        "risk": [{"text": "risk", "structured": {"veto_active": risk_active,
++            "veto_reasons": ["重大风险无法排除"] if risk_active else [],
++            "evidence_ids": ["S1"], "signed": True, "signed_by": "risk-officer-1"}}],
++        "chair": [{"text": "chair", "structured": chair_decision or chair()}]}
++    kw = dict(fund_code="TEST01", fund_name="t", cutoff_date="2026-12-31",
++        materials=MATS, evidence_index=EV, claims=CLAIMS,
++        veto_state_path=init_veto_active(os.path.join(d, "v.json"), risk_active),
++        caller=MockCaller(resp), config=cfg, now_fn=lambda: NOW)
++    if run_dir: kw["run_dir"] = os.path.join(d, "run")
++    return run_research(**kw)
++
++def assert_isolated(out):
++    assert set(out) == {"status", "deliverable", "final_report"}, set(out)
++    assert not (recursive_keys(out) & FORBIDDEN_KEYS), recursive_keys(out) & FORBIDDEN_KEYS
++    blob = json.dumps(out, ensure_ascii=False)
++    for leak in LEAK_STRINGS: assert leak not in blob, leak
++    assert validate_user_result_isolation(out) == []
++
++def main():
++    passed = 0
++    def ok(name):
++        nonlocal passed; passed += 1; print("PASS", name)
++    # 1 completed: return is exactly user_result, recursively clean
++    with tempfile.TemporaryDirectory() as d:
++        out = public_run(d)
++        assert out["status"] == "COMPLETED" and out["deliverable"] is True
++        assert_isolated(out)
++        fr = out["final_report"]
++        assert isinstance(fr["direction"], str) and isinstance(fr["action_tendency"], str)
++    ok("public entry completed -> only user_result, recursive isolation")
++    # 2 internal complete result only in internal archive file
++    with tempfile.TemporaryDirectory() as d:
++        out = public_run(d)
++        internal = json.load(open(os.path.join(d, "run", "internal-archive.json")))
++        assert internal["decision"]["decision_state"] == out["final_report"]["action_tendency"]
++        assert "ledger" in internal and "gate_verdict" in internal
++        user_file = json.load(open(os.path.join(d, "run", "user-result.json")))
++        assert user_file == out
++    ok("internal archive file holds decision/ledger; user file == return")
++    # 3 no run_dir: still only user_result; internal archived beside veto state
++    with tempfile.TemporaryDirectory() as d:
++        out = public_run(d, run_dir=False)
++        assert_isolated(out)
++        archives = [x for x in os.listdir(d) if x.startswith("internal-archive-")]
++        assert len(archives) == 1, archives
++        internal = json.load(open(os.path.join(d, archives[0], "internal-archive.json")))
++        assert internal["status"] == "COMPLETED" and "decision" in internal
++    ok("no run_dir -> return isolated, internal archive file still written")
++    # 4 Risk veto NEUTRAL+DEFER via public entry
++    with tempfile.TemporaryDirectory() as d:
++        out = public_run(d, risk_active=True,
++            chair_decision=chair("DEFER_DECISION", "NEUTRAL", "中性", "暂缓决策", ev="S1"))
++        assert_isolated(out)
++        assert (out["final_report"]["direction"],
++                out["final_report"]["action_tendency"]) == ("NEUTRAL", "DEFER_DECISION")
++    ok("public entry Risk veto -> NEUTRAL+DEFER only")
++    # 5 blocked (gate rejects competing chair): no final_report, no internals
++    with tempfile.TemporaryDirectory() as d:
++        bad = chair(); bad["alternative_direction"] = "BULLISH"
++        out = public_run(d, chair_decision=bad)
++        assert out["status"] == "BLOCKED" and out["final_report"] is None
++        assert_isolated(out)
++        internal = json.load(open(os.path.join(d, "run", "internal-archive.json")))
++        assert internal["status"] == "BLOCKED" and internal["decision"] is None
++    ok("public entry blocked -> final_report None, internals only in archive")
++    print(f"test_unified_judgment_003: {passed}/5 PASS")
++
++if __name__ == "__main__":
++    main()
+--- a/MANIFEST-UNIFIED-003.sha256
++++ b/MANIFEST-UNIFIED-003.sha256
+@@ -0,0 +1,55 @@
++ff8dc8812cc7278f90993ca0d154485633bac18b0432845a0a995c6221c8c06c  ./README.md
++251723d29ffddc16cc7409723b647b336c79c9c9c3d3fb7eb3916227de028673  ./SKILL.md
++4fa2ef6833b1abd03ad65b9bfb30e2b671e13e24dda6e9c906145b2fe8e41bbd  ./config/defaults.yaml
++0c6c4d84227431d7177540032d4b8bb05d9cf68cf5963862357b9cf3d9f330a4  ./docs/stage2-report.md
++0112e001f887937f300ddc9b68e0c5a191bd2bee8b4324c75e79958430280680  ./docs/stage3-fix-code-full.md
++6ce3c2624460bba74452b57e475246e5e093eeec0e8a05e89e7868e1238977a3  ./docs/stage3-fix-report.md
++569992c3fe915af0fbe21f53b77c388f3d88301887011cc139944a3c2c808b6c  ./docs/stage3-fix2-code-full.md
++72a8041904fbf7d9f71f81730496b376c904cc01f6b3eb5bceb5d820f631ac46  ./docs/stage3-fix2-report.md
++c5ebe58d7dc4d28ca50bd0b0ecf998d0b769ea5804a62a2fbfc09ea42772e74b  ./docs/stage3-fix3-code-full.md
++a05cc8e7f9835ed75dd30bbf1b6b8a2c7850bc89e8ca2320543efc0f524f1ec4  ./docs/stage3-fix3-report.md
++70a3b3149f1fb4f7e41ee1148860face6072121ed0e3a47c34aafdf99b162d96  ./docs/stage3-fix4-code-full.md
++cd0ba7691c11c0898a13eb556c3d61ef6752d5f0e057664466ceaacadfb1a4c5  ./docs/stage3-fix4-report.md
++ee3494bd51fb2d2ea2ff527005a58f101d30b46bff3d1f81343679e0bb8eafcb  ./docs/stage3-fix5-code-full.md
++bb33a9fd2f5435d59380dc900cd089ddbb6caa141f391a4ceceb6c847b72ab3d  ./docs/stage3-fix5-report.md
++d9b5498dee248f2f19677ca148c483eca7ff32a286aeec302adbdb809d0f0f2c  ./docs/stage3-report.md
++ebf27362ce60863e90e8bb48bb849d57e945b8a47abde42469617c92034d9db2  ./prompts/audit.md
++2981285e5ee75cf9bcc9fc54aacdcd53deae37382bd6373b8de477cdd9ce3bb1  ./prompts/bear.md
++0831fa7d3c2c3636593866b6cdc9b0a9144870cae5aa842b42c6f20d2aa273e1  ./prompts/bull.md
++a20dea1fec7de63946a4752b609391691409a4ca4fc4ea3627f53f811bf2e9d8  ./prompts/chair.md
++ced86e665836f7bf0bc1127a81009a88f340903b4ae9aaec56df8876e102aa79  ./prompts/rebuttal.md
++c66297650292454f30c56d59ca39c501f1f0cee42b5a6f491c81f29af699f336  ./prompts/risk.md
++4c6f8bfca09292e947cb75e34c91c9ac38c5d24188f931612a01b7729e7e6ed1  ./references/china-fund-notes.md
++08e406db4d535021bbded73772f24358f12df6bc32eae19a4abc24b18ed5e52c  ./references/data-sources.md
++5492fa8bed3a679687f11428a30c0d07a93ee1073f338865b9b1726cf3777d2f  ./references/evidence-gaps.md
++e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./runs/.gitkeep
++7991d1866ae3be1c44249b97da4ed89a130d6dd7cfc7543d7747a328ca180ebc  ./schemas/decision.schema.json
++c2a78bb7dd31cd97c725b3aa7fcc6cf2881801d312d2e65d1bb46529eb37fc67  ./schemas/evidence.schema.json
++b6576775d89c1e7dba0ab69f1d586fcac2ff7b8b7610589a91277cdb3c78c617  ./schemas/state.schema.json
++0a178b8f11b5f20e27afdf0defac309eafac9bbc7dfbba0877a087e9accbb94a  ./scripts/README.md
++e90e02aedb70afce5f54a13dbe035548f5c84836dcbb6c54b8c7fe9439bfde54  ./scripts/audit_citations.py
++adfa2f3c0a6111502a7cd2cf681bef3ed0d29daf8dd215ff76ada827479dde5e  ./scripts/audit_service.py
++c14ad27b3d79a1d3d6c90048580cd3897032c388d9ac1e67b75776bed5bc5bc2  ./scripts/budget_guard.py
++d9215ab2c5ee530d2759780a1d822542cca6a5c37793be0aba1e2b18cd011e55  ./scripts/common.py
++aab71776898ef7ab2c52fa899e406babd42325706124ea81fd2ddb80a1ea1085  ./scripts/gate_check.py
++08da4f55ad02df8c77a6c16b02f21fa8dafd4fb223241403bd08ae3437dd219c  ./scripts/isolation.py
++4ac6cbe3f1e43e1f2cb762233b979308736894d100e4f40b25eae0c8b2cd4aa2  ./scripts/ledger.py
++ab8f476143dc509b7c29feb218f1e2cd38dea345be907751645d570767a22104  ./scripts/per_request_caller.py
++0d71bef8f82361ee6fbca97b256589914ebee88286ac1ea0c43602ad817cca7a  ./scripts/run_research.py
++9b12b6661c00e4068049824d8b7f1fdfa0eb3158ddd690ff7070df92f8fabf54  ./scripts/veto_state.py
++f3918bd0a017b36e73fed5a41bbb54b24988c6064113b8b407553f9cacb33fa2  ./stage3-fix-code-snapshot-detail.md
++d610b4be78c63707296ebf5d3b491d5eb0b176ed52ea7eb36c94f2c4b13ac8e3  ./tests/README.md
++ebc610d7493ecb60589f229621dff5706237d3a99bbf91794b44c37411ec0b78  ./tests/test_4d_offline_repeatability.py
++6cc2f7905d276a8e57a69a8420eadfc213241074142632a7c5b6a81c39b9d53c  ./tests/test_candidate_integration.py
++f861b3e905975805dc0b9230735b02c9a99b0ac1101cc1a0b9ca43e3c0878d4b  ./tests/test_checkpoint_resume.py
++5f90074e574c32978efefce40bafc178bc5e01ac178961547d43611cc1c768c7  ./tests/test_pressure.py
++4dcc67865f0f31c74b6e1712c6bac55e9f8a130086a2b603510530011d94c397  ./tests/test_security_supplement002.py
++af0d710a43efd40603e638d341ee112855088ebf51d0866053c1d49fd178143e  ./tests/test_security_supplement003.py
++58eadc3dfcc4ba1e9c3b14a3741d83990a51b6d5253fabd492ca82af91d2a466  ./tests/test_stage3_fix.py
++efe1fd1942642bf10c8aaacf0e5caa9c01164602afe0824edfdbb8b0736b1f8f  ./tests/test_stage3_fix2.py
++9d5a4121558b6434c5b2b26901d058141ce8b713ff024063724e0aee8406f93b  ./tests/test_stage3_fix3.py
++68c13ae2dfb1fc61548dd5744a463be1da1ba4f07d6b1a6124799212c8866d9b  ./tests/test_stage3_fix4.py
++78d59f655654037b2a5a8a935e9ba2605a23b6d9b3aea313009d17dc505ef7d7  ./tests/test_stage3_fix5.py
++2fc50de8967138f6f89ee8cbd40a5c18b4dee9e002fa7ca3b4ee868806b5c953  ./tests/test_unified_judgment.py
++1d156ddc08d04986f1dbd8756ce8082e8bcc1c6e8b3d15a9b16b951f1126463c  ./tests/test_unified_judgment_002.py
++6507212db79bca62b7ad6a999f7d262afc53dbdc8d91d3331dc77f7b377fd004  ./tests/test_unified_judgment_003.py
