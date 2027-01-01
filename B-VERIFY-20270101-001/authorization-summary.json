@@ -1,0 +1,10 @@
+{
+ "auth_id": "AUTH-2C3E16CC96E842AE",
+ "task_id": "B-VERIFY-20270101-001",
+ "task_sha256": "903005c72ee36956ca195addd244a1e1587eba09b69e3aa13675fc15a0b84acd",
+ "authorized_at": "2027-01-01T12:03:53+00:00",
+ "authorized_by": "user",
+ "scope": "harmless_report",
+ "expires_at": "2027-01-04T12:03:53+00:00",
+ "signature_present": true
+}

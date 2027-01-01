@@ -1,0 +1,39 @@
+{
+ "status": "REVIEW_PENDING",
+ "claimed": true,
+ "transitions": [
+  {
+   "from": "PENDING",
+   "to": "RUNNING",
+   "at": "2027-01-01T20:03:57+08:00",
+   "reason": "claimed by poller"
+  },
+  {
+   "from": "RUNNING",
+   "to": "TESTING",
+   "at": "2027-01-01T20:03:57+08:00",
+   "reason": "harmless executor done"
+  },
+  {
+   "from": "TESTING",
+   "to": "SUBMITTED",
+   "at": "2027-01-01T20:03:57+08:00",
+   "reason": "report+manifest written to outbox"
+  },
+  {
+   "from": "SUBMITTED",
+   "to": "REVIEW_PENDING",
+   "at": "2027-01-01T20:03:57+08:00",
+   "reason": "awaiting ChatGPT review"
+  }
+ ],
+ "task_type": "harmless_report",
+ "content_sha256": "903005c72ee36956ca195addd244a1e1587eba09b69e3aa13675fc15a0b84acd",
+ "auth_id": "AUTH-2C3E16CC96E842AE",
+ "authorized_by": "user",
+ "updated_at": "2027-01-01T20:03:57+08:00",
+ "output_files": [
+  "collaboration/outbox/muse-to-chatgpt/execution-reports/B-VERIFY-20270101-001-EXECUTION-REPORT.md",
+  "collaboration/outbox/muse-to-chatgpt/test-results/B-VERIFY-20270101-001-MANIFEST.sha256"
+ ]
+}
