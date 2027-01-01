@@ -1,0 +1,42 @@
+[
+  {
+    "name": "T1 schema重跑两次请求分别预留结算不冻结",
+    "passed": true,
+    "detail": "entries=2 frozen=None"
+  },
+  {
+    "name": "T2 旧聚合结算超预留触发冻结(复现)",
+    "passed": true,
+    "detail": "{'freeze_id': 'FRZ-6e9345fe7faf', 'reason': 'actual cost exceeded pre-call reservation', 'role': 'audit', 'over_micro': 7242, 'at': '2027-01-01T18:26:42.706817+00:00', 'note': 'hard stop: subsequent reservations refused until authorized unfreeze (see unfreeze_budget)'}"
+  },
+  {
+    "name": "T3 冻结期间新请求被拒且未发送",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "T4a 无授权/同人/错key/过期freeze_id解冻全拒",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "T4b 授权解冻成功且累计/条目不重置",
+    "passed": true,
+    "detail": "501e9c7c9fa0c1f8"
+  },
+  {
+    "name": "T5 篡改冻结审计记录哈希链检出",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "T6 HTTP请求体max_tokens由参数驱动",
+    "passed": true,
+    "detail": "{\"model\": \"deepseek-flash\", \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}], \"max_tokens\": 2500, \"stream\": false}"
+  },
+  {
+    "name": "T7 无max_output_tokens拒绝调用",
+    "passed": true,
+    "detail": ""
+  }
+]

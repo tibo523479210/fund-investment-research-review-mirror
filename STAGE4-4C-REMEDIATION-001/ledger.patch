@@ -1,0 +1,115 @@
+--- /home/hatch/workspace/custom-skills/fund-investment-research/scripts/ledger.py	2027-01-01 10:57:15.263804389 +0000
++++ /tmp/remed/code/ledger.py	2027-01-01 18:26:41.058639753 +0000
+@@ -26,7 +26,7 @@
+   LIVE: re-read latest persisted store under lock (F4). cached_* are the
+   possibly-stale in-memory mirror, explicitly not the live ledger.
+ """
+-import contextlib, copy, datetime, fcntl, json, math, os, uuid
++import contextlib, copy, datetime, fcntl, hashlib, json, math, os, uuid
+ from decimal import Decimal, ROUND_HALF_UP
+ from common import normalize_research_key, parse_date_strict, is_peak_time
+ 
+@@ -369,22 +369,91 @@
+         self._sync_floats(rec)
+         if c_micro > r_micro and r_micro > 0:
+             rec["budget_frozen"] = {
++                "freeze_id": "FRZ-" + uuid.uuid4().hex[:12],
+                 "reason": "actual cost exceeded pre-call reservation",
+                 "role": role, "over_micro": c_micro - r_micro,
+                 "at": _now().isoformat(),
+-                "note": "hard stop: subsequent reservations refused until explicit authorized review"}
++                "note": "hard stop: subsequent reservations refused until authorized unfreeze (see unfreeze_budget)"}
++            self._append_freeze_audit(rec, {"event": "frozen", **rec["budget_frozen"]})
+         if rec["total_spent_micro"] > _to_micro(self.total_limit) or \
+                 rec["role_spent_micro"][role] > _to_micro(self.role_limits[role]):
+-            rec.setdefault("budget_frozen", {
+-                "reason": "settlement exceeded role/global limit", "role": role,
+-                "at": _now().isoformat(),
+-                "note": "hard stop: subsequent reservations refused"})
++            if not rec.get("budget_frozen"):
++                rec["budget_frozen"] = {
++                    "freeze_id": "FRZ-" + uuid.uuid4().hex[:12],
++                    "reason": "settlement exceeded role/global limit", "role": role,
++                    "at": _now().isoformat(),
++                    "note": "hard stop: subsequent reservations refused until authorized unfreeze"}
++                self._append_freeze_audit(rec, {"event": "frozen", **rec["budget_frozen"]})
+         if rec["total_spent_micro"] > _to_micro(self.total_limit):
+             raise BudgetExceeded(f"global budget exceeded: {rec['total_spent_cny']:.4f} > {self.total_limit} CNY (research_key={self.research_key}); hard stop, actual cost recorded")
+         if rec["role_spent_micro"][role] > _to_micro(self.role_limits[role]):
+             raise BudgetExceeded(f"role {role} budget exceeded: {rec['role_spent_cny'][role]:.4f} > {self.role_limits[role]} CNY; no borrowing; hard stop, actual cost recorded")
+         return entry
+ 
++
++    # ---- authorized unfreeze (4c remediation F1) ----
++    @staticmethod
++    def _append_freeze_audit(rec, event):
++        """Append-only hash-chained freeze audit; entries never edited/deleted."""
++        hist = rec.setdefault("freeze_history", [])
++        prev = hist[-1]["entry_hash"] if hist else "GENESIS"
++        body = {"seq": len(hist) + 1, "prev_hash": prev, **event}
++        body["entry_hash"] = hashlib.sha256(
++            json.dumps(body, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
++        hist.append(body); return body
++
++    def unfreeze_budget(self, authorization):
++        """ONLY way to clear a freeze. Ordinary execution flow / operators
++        have no other API: reserve() refuses while frozen, and directly
++        editing the store breaks the hash chain (detectable).
++        authorization must carry: authorization_id, authorizer_id (user or
++        delegated approver), reviewer_id (independent reviewer, != authorizer
++        and != executor), scope='budget_unfreeze', research_key matching this
++        ledger, freeze_id matching the active freeze, reason, issued_at.
++        Unfreezing NEVER resets total/role spent, entries, or research_key;
++        the over-reservation entry and freeze record stay in history."""
++        req = ("authorization_id", "authorizer_id", "reviewer_id", "scope",
++               "research_key", "freeze_id", "reason", "issued_at")
++        if not isinstance(authorization, dict) or any(not authorization.get(k) for k in req):
++            raise BudgetExceeded(f"unfreeze refused: authorization missing fields {req}")
++        if authorization["scope"] != "budget_unfreeze":
++            raise BudgetExceeded("unfreeze refused: scope must be budget_unfreeze")
++        if authorization["authorizer_id"] == authorization["reviewer_id"]:
++            raise BudgetExceeded("unfreeze refused: reviewer must differ from authorizer")
++        if normalize_research_key(authorization["research_key"]) != self.research_key:
++            raise BudgetExceeded("unfreeze refused: research_key mismatch (cannot unfreeze another budget)")
++        def fn(rec):
++            frz = rec.get("budget_frozen")
++            if not frz: raise BudgetExceeded("unfreeze refused: budget is not frozen")
++            if frz.get("freeze_id") != authorization["freeze_id"]:
++                raise BudgetExceeded("unfreeze refused: freeze_id mismatch (stale authorization)")
++            spent_before = rec["total_spent_micro"]
++            audit = self._append_freeze_audit(rec, {
++                "event": "unfrozen", "freeze_id": frz["freeze_id"],
++                "authorization_id": authorization["authorization_id"],
++                "authorizer_id": authorization["authorizer_id"],
++                "reviewer_id": authorization["reviewer_id"],
++                "reason": authorization["reason"],
++                "issued_at": authorization["issued_at"],
++                "at": _now().isoformat(),
++                "total_spent_micro_at_unfreeze": spent_before,
++                "note": "cumulative spent/entries/research_key NOT reset"})
++            del rec["budget_frozen"]
++            assert rec["total_spent_micro"] == spent_before
++            return audit
++        return self._atomic(fn)
++
++    def verify_freeze_history(self):
++        """Recompute hash chain; any edited/deleted audit entry fails."""
++        hist = self._fresh().get("freeze_history", []); prev = "GENESIS"
++        for i, e in enumerate(hist, 1):
++            if e.get("seq") != i or e.get("prev_hash") != prev: return False
++            body = {k: v for k, v in e.items() if k != "entry_hash"}
++            if hashlib.sha256(json.dumps(body, ensure_ascii=False, sort_keys=True).encode()).hexdigest() != e["entry_hash"]:
++                return False
++            prev = e["entry_hash"]
++        return True
++
+     def summary(self):
+         rec = self._fresh()
+         return {"run_id": self.run_id, "research_key": self.research_key, "run_ids": rec["run_ids"],
+@@ -396,4 +465,5 @@
+                 "active_reservations": rec.get("reservations", {}),
+                 "reservation_history": rec.get("reservation_history", []),
+                 "entries": rec["entries"], "failures": self.failures,
+-                "budget_frozen": rec.get("budget_frozen")}
++                "budget_frozen": rec.get("budget_frozen"),
++                "freeze_history": rec.get("freeze_history", [])}
