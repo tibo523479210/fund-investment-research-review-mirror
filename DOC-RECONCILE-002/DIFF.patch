@@ -1,0 +1,21 @@
+--- README.md (before)
++++ README.md (after)
+@@ -12,7 +12,7 @@
+ - scripts/ 九阶段编排（run_research.py）、独立门禁（gate_check.py）、审计隔离（audit_citations.py、isolation.py）、持久化预算账本（ledger.py）、否决状态（veto_state.py）、公共模块（common.py）；均为程序实现，Mock 验证
+ - schemas/ 证据、否决状态机、四选一决策 JSON Schema
+ - references/ 数据来源清单与中国基金研究要点
+-- tests/ 原始测试 + stage3 fix1-fix5 回归/压力测试与结果
++- tests/ 原始12项 + fix1-fix5 回归测试与结果（fix5 全量 12+13+16+19+26+16=102/102 通过，失败 0 跳过 0；fix3 批次曾 60/61、G 间歇失败，fix4 G 压力 100/100、全量 87/87）
+ - runs/ 每次研究独立目录（只追加不覆盖）
+ 
+ ## 与旧技能边界
+@@ -27,6 +27,9 @@
+ 未经人工确认不得执行第 3 步。
+ 
+ ## 变更记录
++- 0.1.0-stage1：第一阶段结构与规则。
++- stage2：四角色提示词参数化。
+ - stage3 + fix1-fix4：编排/门禁/账本/隔离程序实现与压力测试。
+ - stage3-fix5：峰值自动判定、预留超支冻结、严格日期、原始文本审计证据、身份键规范化、版本说明修正。
+ - DOC-RECONCILE-001：统一 SKILL.md 与 README.md 的版本/阶段/验收状态描述。
++- DOC-RECONCILE-002：恢复 Stage1、Stage2 历史变更记录及原始/后续测试数量准确记录（仅 README.md）。
