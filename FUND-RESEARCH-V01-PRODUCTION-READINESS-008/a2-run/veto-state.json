@@ -1,0 +1,47 @@
+{
+  "fund_code": "SYNFUND001",
+  "records": [
+    {
+      "veto_id": "VETO-SYNFUND001-001",
+      "action": "init",
+      "fund_code": "SYNFUND001",
+      "veto_active": false,
+      "veto_reasons": [],
+      "evidence_ids": [],
+      "run_id": "INIT",
+      "created_at": "2027-01-01T20:31:55.824657+00:00",
+      "signed": true,
+      "signed_by": "risk-officer-4d",
+      "prev_state": null,
+      "prev_hash": "GENESIS",
+      "authorization": {
+        "authorization_id": "AUTH-4D-INIT-20270102",
+        "authorizer_id": "human-authorizer",
+        "reviewer_id": "human-reviewer",
+        "scope": "veto_state_init",
+        "fund_code": "SYNFUND001",
+        "issued_at": "2027-01-02T00:00:00+00:00",
+        "content_hash": "d667b2a1b0cf8da880459d339ee41794dc3647e1cac5bb8b075df4d47e9d7816"
+      },
+      "reviewer": "human-reviewer",
+      "record_hash": "91e5dbb6f79ac665fa7cf7822086ef329d1f440cdb75b6644a5f275093ece394"
+    },
+    {
+      "veto_id": "VETO-SYNFUND001-002",
+      "action": "decision",
+      "fund_code": "SYNFUND001",
+      "veto_active": false,
+      "veto_reasons": [],
+      "evidence_ids": [],
+      "run_id": "RUN-SYN-FUND-001-faab6c10",
+      "created_at": "2027-01-01T20:35:13.886648+00:00",
+      "signed": true,
+      "signed_by": "risk-officer-4d",
+      "prev_state": false,
+      "prev_hash": "91e5dbb6f79ac665fa7cf7822086ef329d1f440cdb75b6644a5f275093ece394",
+      "authorization": null,
+      "reviewer": null,
+      "record_hash": "d98aca2f6209d93c8a792bd6806b2db86e0a00b64dd9e7cbfa615a6a36768caf"
+    }
+  ]
+}

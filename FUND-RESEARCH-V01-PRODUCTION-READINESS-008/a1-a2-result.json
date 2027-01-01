@@ -1,0 +1,2092 @@
+{
+  "authorization": "A1<=0.01 then A2<=1.00 independent ledger; B5 ruling archive",
+  "started_at": "2027-01-01T20:34:38.745264+00:00",
+  "balance_before": {
+    "is_available": true,
+    "balance_infos": [
+      {
+        "currency": "CNY",
+        "total_balance": "8.21",
+        "granted_balance": "0.00",
+        "topped_up_balance": "8.21"
+      }
+    ]
+  },
+  "A1": {
+    "calls": [
+      {
+        "request_body_sha256": "cc2cb597d0186fe30903a505fb41c99988c7601641b5bebbcda12a213c4ab0e7",
+        "max_tokens": 32,
+        "prompt": "请写一篇至少2000字的长文，详细论述海洋生态系统的复杂性，不要提前结束。",
+        "model": "deepseek-flash",
+        "finish_reason": "length",
+        "content": "",
+        "usage": {
+          "prompt_tokens": 51,
+          "completion_tokens": 32,
+          "total_tokens": 83,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 32,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 51
+        },
+        "duration_s": 0.58,
+        "cost_cny_offpeak": 0.000179,
+        "cost_cny_peak_conservative": 0.000358
+      },
+      {
+        "request_body_sha256": "9e5d8216d58e3613bf5ea6bc9068f930f18ad753486d0e62e552c5dd3798aaf9",
+        "max_tokens": 256,
+        "prompt": "只回复：OK",
+        "model": "deepseek-flash",
+        "finish_reason": "stop",
+        "content": "OK",
+        "usage": {
+          "prompt_tokens": 34,
+          "completion_tokens": 2,
+          "total_tokens": 36,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 34
+        },
+        "duration_s": 0.556,
+        "cost_cny_offpeak": 4.2e-05,
+        "cost_cny_peak_conservative": 8.4e-05
+      }
+    ],
+    "total_cost_peak_conservative_cny": 0.000442,
+    "total_cost_offpeak_cny": 0.000221,
+    "cap_cny": 0.01,
+    "passed": true
+  },
+  "balance_before_first_run": {
+    "is_available": true,
+    "balance_infos": [
+      {
+        "currency": "CNY",
+        "total_balance": "8.21",
+        "granted_balance": "0.00",
+        "topped_up_balance": "8.21"
+      }
+    ]
+  },
+  "A2": {
+    "executed": true,
+    "pack_sha256": "4607bad3c5ed59b11d46fb2760800080ad85f0c1cf0d0d71cf07b60013112d55",
+    "material_hashes_this_run": {
+      "common": "373b25b522c7f2bb70cdcaa4f88c09f38398668e1d83958735c5b5e8b8a3b302",
+      "bull": "2e4b25e663ba7f100ab8f4059bca43bf10140e1e36404371e29fdcb1980e0f01",
+      "bear": "e05e21ee1c90ce6496d49fc4c6e12dc81d2dbfb71c9c8a3824b06a830c390d5a"
+    },
+    "material_hashes_4c": {
+      "common": "d883c9d2ffe63f55e58af4920dc370184746ba90d347bcb35e7f6d90460c52cb",
+      "bull": "1feaabb70bc9b7dcd2762509b1bef1cc1e3045302151f1217b6f95aea6c141c3",
+      "bear": "4c4918a4e1f113b5af8cba696cb12b6f99f3bb8484d088c269e15c10f6af2b33"
+    },
+    "material_rendering_note": "evidence pack identical (hash verified); material text rendering reconstructed deterministically, hashes differ from 4C originals (original rendering format not archived)",
+    "actual_requests": 7,
+    "call_records": [
+      {
+        "role": "bull",
+        "model": "deepseek-flash",
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 1981,
+          "completion_tokens": 2500,
+          "total_tokens": 4481,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 2500,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1981
+        },
+        "duration_s": 9.887,
+        "prompt_sha256": "7fd7f3823c7744b3ad0494bf6ad11c0b715039d4103852b92a0cdecf2a17ed36",
+        "prompt_chars": 3099,
+        "response_text": "",
+        "cost_cny_offpeak": 0.011981
+      },
+      {
+        "role": "bull",
+        "model": "deepseek-flash",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 1981,
+          "completion_tokens": 307,
+          "total_tokens": 2288,
+          "prompt_tokens_details": {
+            "cached_tokens": 1792
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 41,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 1792,
+          "prompt_cache_miss_tokens": 189
+        },
+        "duration_s": 2.223,
+        "prompt_sha256": "7fd7f3823c7744b3ad0494bf6ad11c0b715039d4103852b92a0cdecf2a17ed36",
+        "prompt_chars": 3099,
+        "response_text": "核心论点：①近3年超额5.50个百分点、年化约1.75个百分点，置信中，C02/B01；②费率0.60%低于同类中位0.85%，置信高，C06/B03；③跟踪误差0.42%远低于上限2.00%，置信高，B04；④2026年净申购9.8亿元、连续4季净流入，置信中，B06；⑤规模增至42.6亿元、经理任期5年，置信中，B02/B07。均合成口径，统计至2026-12-31、披露及获取2027-01-01。\n估值与资金：事实为净值1.2400、规模42.6亿元、现金5.0%；推测资金流入与低费支持规模；估算超额年化1.75为(B01)算得；规模冲突C08为缺失。\n催化剂：季报规模/净申购、跟踪误差、费率，观察至2027-12-31。\n失效：年化超额转负、跟踪误差超2.00%、季度净流出、规模明显下滑。\n证据缺口：C08规模冲突、经理独立评价缺失、同类基准样本缺失。\n合成数据验证，不构成真实投资结论。",
+        "cost_cny_offpeak": 0.003209
+      },
+      {
+        "role": "bear",
+        "model": "deepseek-flash",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 1991,
+          "completion_tokens": 1639,
+          "total_tokens": 3630,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1363,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1991
+        },
+        "duration_s": 5.969,
+        "prompt_sha256": "5abcf44ed0cf2715667c9e7c7dcecb4e3dde01910d74fd4aa90feff1989470e6",
+        "prompt_chars": 3119,
+        "response_text": "核心风险\n1高 S03+S05集中度：前十大28.4%、科技19.2%、穿透21%，2026-09-30/10-28/10-28，口径合成。\n2高 S08单机构持31%份额，赎回流动性风险，同日，口径合成。\n3中 S02+S01最大回撤-18.6%、Q3单季-10.87%，2024-26/2027-01-01/2027-01-01，口径合成。\n4中 S04+S06申购0.4亿、PE分位78%，2026Q4/2027-01-01/2027-01-01，口径合成。\n最强反证：C02/C03近3年24%超基准18.5%（+5.5pp），C06费率0.60%偏低。\n分析：事实见S01-S08；推测机构赎回放大回撤；C08规模38.2/42.6冲突、跟踪误差与经理变更缺失，估算/缺失。\n证伪：2027Q1-2两季净申购>5%（SRC-B）、PE分位<50%（SRC-A）、机构占比<15%则失效。\n缺口：跟踪误差、经理变更、申赎明细、C08冲突。",
+        "cost_cny_offpeak": 0.008547
+      },
+      {
+        "role": "rebuttal",
+        "model": "deepseek-flash",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 1138,
+          "completion_tokens": 2460,
+          "total_tokens": 3598,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 2279,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1138
+        },
+        "duration_s": 8.251,
+        "prompt_sha256": "80251520353239151a5a0521ce67713c2111e89c66d124a19d0150fd2d6810e3",
+        "prompt_chars": 1821,
+        "response_text": "Bull驳Bear：S03/S08/S02事实非失效；31%与回撤因果未证，申赎明细当前未含；C08冲突属当前输入未含，非证据集不存在；B04含跟踪误差0.42%。\nBear驳Bull：B06与S04统计期不同不可互斥；B01为估算；C08未决。最强反证原文：C02/C03近3年24%超基准18.5%（+5.5pp），C06费率0.60%偏低。\n让步：Bull认S08机构31%流动性风险；Bear认C06费率0.60%低于中位0.85%。\n未决：C08冲突、申赎明细、经理评价、跟踪误差口径；建议季报/持有人报告/托管复核。\n合成数据验证，不构成真实投资结论。",
+        "cost_cny_offpeak": 0.010978
+      },
+      {
+        "role": "audit",
+        "model": "deepseek-flash",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 3916,
+          "completion_tokens": 585,
+          "total_tokens": 4501,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 370,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 3916
+        },
+        "duration_s": 2.187,
+        "prompt_sha256": "6b79a43a2baf967b9a397389e731d5f9ccf13b79dd162f053965f6b3baf62dac",
+        "prompt_chars": 8856,
+        "response_text": "{\"claim_verdicts\":[{\"claim_id\":\"CL01\",\"verdict\":\"pass\",\"reason\":\"B01与C03支持\"},{\"claim_id\":\"CL02\",\"verdict\":\"pass\",\"reason\":\"B03与C06支持\"},{\"claim_id\":\"CL03\",\"verdict\":\"pass\",\"reason\":\"B02与B06支持\"},{\"claim_id\":\"CL04\",\"verdict\":\"pass\",\"reason\":\"S01与S02支持\"},{\"claim_id\":\"CL05\",\"verdict\":\"pass\",\"reason\":\"S03与B05支持\"},{\"claim_id\":\"CL06\",\"verdict\":\"pass\",\"reason\":\"S06与S07支持\"},{\"claim_id\":\"CL07\",\"verdict\":\"quarantine\",\"reason\":\"引用过期旧数据\"},{\"claim_id\":\"CL08\",\"verdict\":\"quarantine\",\"reason\":\"两源冲突且估算\"},{\"claim_id\":\"CL09\",\"verdict\":\"pass\",\"reason\":\"B04支持\"},{\"claim_id\":\"CL10\",\"verdict\":\"pass\",\"reason\":\"S08支持\"}]}",
+        "cost_cny_offpeak": 0.006256
+      },
+      {
+        "role": "risk",
+        "model": "deepseek-flash",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 3563,
+          "completion_tokens": 1174,
+          "total_tokens": 4737,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 1137,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 3563
+        },
+        "duration_s": 5.672,
+        "prompt_sha256": "7b9a637fedb8b5d19db12af7341ffff81d99441d9e33129f893f718f8c547656",
+        "prompt_chars": 8244,
+        "response_text": "{\"veto_active\":false,\"veto_reasons\":[],\"evidence_ids\":[],\"signed\":true,\"signed_by\":\"risk-officer-4d\"}",
+        "cost_cny_offpeak": 0.008259
+      },
+      {
+        "role": "chair",
+        "model": "deepseek-flash",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 3538,
+          "completion_tokens": 444,
+          "total_tokens": 3982,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 223,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 3538
+        },
+        "duration_s": 2.497,
+        "prompt_sha256": "08eda8ebf3fa803a38d8c5bfd402916980224ce0b0351dadca0d845a14f37570",
+        "prompt_chars": 8117,
+        "response_text": "{\"decision_state\":\"HOLD_OBSERVE\",\"confidence\":0.6,\"change_conditions\":[{\"indicator\":\"近3年超额收益<0个百分点\",\"source\":\"B01/C03\",\"horizon\":\"6个月\"},{\"indicator\":\"PE分位<60%\",\"source\":\"S06\",\"horizon\":\"3个月\"},{\"indicator\":\"单一机构持有占比<20%且最大回撤>-15%\",\"source\":\"S08/S02\",\"horizon\":\"6个月\"}],\"summary\":\"无有效否决。超额收益、低费率、净流入与低跟踪误差支持，但回撤、板块集中、高估值、高换手及机构赎回风险并存，维持观察。\",\"bull_summary\":\"近3年超额5.50个百分点、费率低于同类、规模增长且连续净流入、跟踪误差低。\",\"bear_summary\":\"最大回撤-18.6%、科技板块集中、PE分位78%、换手率高、单一机构持有31%。\",\"unresolved\":[\"S06估值分位为有条件成立\"]}",
+        "cost_cny_offpeak": 0.005314
+      }
+    ],
+    "ledger": {
+      "run_id": "4d-independent",
+      "research_key": "synfund001:2027-01-01",
+      "run_ids": [
+        "4d-independent"
+      ],
+      "total_limit_cny": 1.0,
+      "total_spent_cny": 0.219133,
+      "total_spent_micro": 219133,
+      "role_spent_micro": {
+        "bull": 50714,
+        "bear": 79347,
+        "rebuttal": 29712,
+        "audit": 45787,
+        "risk": 8259,
+        "chair": 5314
+      },
+      "role_limits_cny": {
+        "bull": 0.2,
+        "bear": 0.2,
+        "rebuttal": 0.2,
+        "audit": 0.15,
+        "risk": 0.1,
+        "chair": 0.15
+      },
+      "role_spent_cny": {
+        "bull": 0.050714,
+        "bear": 0.079347,
+        "rebuttal": 0.029712,
+        "audit": 0.045787,
+        "risk": 0.008259,
+        "chair": 0.005314
+      },
+      "active_reservations": {},
+      "reservation_history": [
+        {
+          "reservation_id": "3a61cf4a5f19",
+          "event": "settled",
+          "role": "bull",
+          "amount_cny": 0.01298,
+          "at": "2027-01-01T20:32:05.750805+00:00"
+        },
+        {
+          "reservation_id": "1c5f5938e300",
+          "event": "settled",
+          "role": "bull",
+          "amount_cny": 0.01298,
+          "at": "2027-01-01T20:32:10.765960+00:00"
+        },
+        {
+          "reservation_id": "f16ed0220d50",
+          "event": "settled",
+          "role": "bear",
+          "amount_cny": 0.013,
+          "at": "2027-01-01T20:32:21.618492+00:00"
+        },
+        {
+          "reservation_id": "8236b74c74f6",
+          "event": "settled",
+          "role": "bear",
+          "amount_cny": 0.013,
+          "at": "2027-01-01T20:32:30.420416+00:00"
+        },
+        {
+          "reservation_id": "c55f040dda37",
+          "event": "settled",
+          "role": "bull",
+          "amount_cny": 0.01298,
+          "at": "2027-01-01T20:32:52.322862+00:00"
+        },
+        {
+          "reservation_id": "7282615143bc",
+          "event": "settled",
+          "role": "bear",
+          "amount_cny": 0.013,
+          "at": "2027-01-01T20:33:02.923274+00:00"
+        },
+        {
+          "reservation_id": "b44aa5f0bfb2",
+          "event": "settled",
+          "role": "bear",
+          "amount_cny": 0.013,
+          "at": "2027-01-01T20:33:12.244653+00:00"
+        },
+        {
+          "reservation_id": "8c708c59f131",
+          "event": "settled",
+          "role": "bull",
+          "amount_cny": 0.01298,
+          "at": "2027-01-01T20:33:20.237381+00:00"
+        },
+        {
+          "reservation_id": "57b9cd1cb06c",
+          "event": "settled",
+          "role": "bear",
+          "amount_cny": 0.013,
+          "at": "2027-01-01T20:33:29.019829+00:00"
+        },
+        {
+          "reservation_id": "ff9dbec54636",
+          "event": "settled",
+          "role": "bear",
+          "amount_cny": 0.013,
+          "at": "2027-01-01T20:33:35.933008+00:00"
+        },
+        {
+          "reservation_id": "bb3c6cdcd6d7",
+          "event": "settled",
+          "role": "rebuttal",
+          "amount_cny": 0.011803,
+          "at": "2027-01-01T20:33:45.592600+00:00"
+        },
+        {
+          "reservation_id": "089ec928c523",
+          "event": "settled",
+          "role": "rebuttal",
+          "amount_cny": 0.011803,
+          "at": "2027-01-01T20:33:48.127355+00:00"
+        },
+        {
+          "reservation_id": "2618c2550d0f",
+          "event": "settled",
+          "role": "audit",
+          "amount_cny": 0.018648,
+          "at": "2027-01-01T20:33:59.272591+00:00"
+        },
+        {
+          "reservation_id": "07d1da1741c7",
+          "event": "settled",
+          "role": "audit",
+          "amount_cny": 0.018648,
+          "at": "2027-01-01T20:34:09.506140+00:00"
+        },
+        {
+          "reservation_id": "48d87baeeb94",
+          "event": "settled",
+          "role": "bull",
+          "amount_cny": 0.01298,
+          "at": "2027-01-01T20:34:16.071466+00:00"
+        },
+        {
+          "reservation_id": "2067a50b2c1e",
+          "event": "settled",
+          "role": "bear",
+          "amount_cny": 0.013,
+          "at": "2027-01-01T20:34:17.550430+00:00"
+        },
+        {
+          "reservation_id": "4f4e670e895b",
+          "event": "settled",
+          "role": "rebuttal",
+          "amount_cny": 0.011809,
+          "at": "2027-01-01T20:34:21.303208+00:00"
+        },
+        {
+          "reservation_id": "dd786c394fcf",
+          "event": "settled",
+          "role": "audit",
+          "amount_cny": 0.018648,
+          "at": "2027-01-01T20:34:31.125156+00:00"
+        },
+        {
+          "reservation_id": "398428b7e2fe",
+          "event": "settled",
+          "role": "bull",
+          "amount_cny": 0.01298,
+          "at": "2027-01-01T20:34:49.360987+00:00"
+        },
+        {
+          "reservation_id": "f75e2a00630d",
+          "event": "settled",
+          "role": "bull",
+          "amount_cny": 0.01298,
+          "at": "2027-01-01T20:34:51.618572+00:00"
+        },
+        {
+          "reservation_id": "ef64f48636d1",
+          "event": "settled",
+          "role": "bear",
+          "amount_cny": 0.013,
+          "at": "2027-01-01T20:34:57.636376+00:00"
+        },
+        {
+          "reservation_id": "56542fb1eedf",
+          "event": "settled",
+          "role": "rebuttal",
+          "amount_cny": 0.011702,
+          "at": "2027-01-01T20:35:05.923010+00:00"
+        },
+        {
+          "reservation_id": "cc4a85f3758f",
+          "event": "settled",
+          "role": "audit",
+          "amount_cny": 0.018648,
+          "at": "2027-01-01T20:35:08.146761+00:00"
+        },
+        {
+          "reservation_id": "1e676711251e",
+          "event": "settled",
+          "role": "risk",
+          "amount_cny": 0.018041,
+          "at": "2027-01-01T20:35:13.871398+00:00"
+        },
+        {
+          "reservation_id": "30495b7432b6",
+          "event": "settled",
+          "role": "chair",
+          "amount_cny": 0.017798,
+          "at": "2027-01-01T20:35:16.423050+00:00"
+        }
+      ],
+      "entries": [
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bull",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1949,
+          "output_tokens": 2500,
+          "cost_cny": 0.011949,
+          "cost_micro": 11949,
+          "reserved_cny": 0.01298,
+          "reserved_micro": 12980,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "length",
+          "duration_s": 9.781,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:32:05.750860+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bull",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1949,
+          "output_tokens": 1138,
+          "cost_cny": 0.006501,
+          "cost_micro": 6501,
+          "reserved_cny": 0.01298,
+          "reserved_micro": 12980,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 4.997,
+          "attempt": 2,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:32:10.766016+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bear",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1959,
+          "output_tokens": 2500,
+          "cost_cny": 0.011959,
+          "cost_micro": 11959,
+          "reserved_cny": 0.013,
+          "reserved_micro": 13000,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "length",
+          "duration_s": 10.835,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:32:21.618551+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bear",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1959,
+          "output_tokens": 2500,
+          "cost_cny": 0.011959,
+          "cost_micro": 11959,
+          "reserved_cny": 0.013,
+          "reserved_micro": 13000,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "length",
+          "duration_s": 8.784,
+          "attempt": 2,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:32:30.420474+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bull",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1957,
+          "output_tokens": 2032,
+          "cost_cny": 0.010085,
+          "cost_micro": 10085,
+          "reserved_cny": 0.01298,
+          "reserved_micro": 12980,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 7.582,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:32:52.322922+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bear",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1967,
+          "output_tokens": 2500,
+          "cost_cny": 0.011967,
+          "cost_micro": 11967,
+          "reserved_cny": 0.013,
+          "reserved_micro": 13000,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "length",
+          "duration_s": 10.576,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:33:02.923347+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bear",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1967,
+          "output_tokens": 2500,
+          "cost_cny": 0.011967,
+          "cost_micro": 11967,
+          "reserved_cny": 0.013,
+          "reserved_micro": 13000,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "length",
+          "duration_s": 9.237,
+          "attempt": 2,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:33:12.244719+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bull",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1981,
+          "output_tokens": 343,
+          "cost_cny": 0.003353,
+          "cost_micro": 3353,
+          "reserved_cny": 0.01298,
+          "reserved_micro": 12980,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 2.435,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:33:20.237441+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bear",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1991,
+          "output_tokens": 2500,
+          "cost_cny": 0.011991,
+          "cost_micro": 11991,
+          "reserved_cny": 0.013,
+          "reserved_micro": 13000,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "length",
+          "duration_s": 8.746,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:33:29.019887+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bear",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1991,
+          "output_tokens": 1534,
+          "cost_cny": 0.008127,
+          "cost_micro": 8127,
+          "reserved_cny": 0.013,
+          "reserved_micro": 13000,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 6.874,
+          "attempt": 2,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:33:35.933063+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "rebuttal",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1201,
+          "output_tokens": 2500,
+          "cost_cny": 0.011201,
+          "cost_micro": 11201,
+          "reserved_cny": 0.011803,
+          "reserved_micro": 11803,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "length",
+          "duration_s": 9.608,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:33:45.592655+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "rebuttal",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1201,
+          "output_tokens": 450,
+          "cost_cny": 0.003001,
+          "cost_micro": 3001,
+          "reserved_cny": 0.011803,
+          "reserved_micro": 11803,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 2.487,
+          "attempt": 2,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:33:48.127409+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "audit",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 3845,
+          "output_tokens": 2500,
+          "cost_cny": 0.013845,
+          "cost_micro": 13845,
+          "reserved_cny": 0.018648,
+          "reserved_micro": 18648,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "length",
+          "duration_s": 11.11,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:33:59.272647+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "audit",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 3845,
+          "output_tokens": 2500,
+          "cost_cny": 0.013845,
+          "cost_micro": 13845,
+          "reserved_cny": 0.018648,
+          "reserved_micro": 18648,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "length",
+          "duration_s": 10.194,
+          "attempt": 2,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:34:09.506205+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bull",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1980,
+          "output_tokens": 414,
+          "cost_cny": 0.003636,
+          "cost_micro": 3636,
+          "reserved_cny": 0.01298,
+          "reserved_micro": 12980,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 2.528,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:34:16.071527+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bear",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1990,
+          "output_tokens": 210,
+          "cost_cny": 0.00283,
+          "cost_micro": 2830,
+          "reserved_cny": 0.013,
+          "reserved_micro": 13000,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 1.446,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:34:17.550494+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "rebuttal",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1220,
+          "output_tokens": 828,
+          "cost_cny": 0.004532,
+          "cost_micro": 4532,
+          "reserved_cny": 0.011809,
+          "reserved_micro": 11809,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 3.712,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:34:21.303278+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "audit",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 3877,
+          "output_tokens": 1991,
+          "cost_cny": 0.011841,
+          "cost_micro": 11841,
+          "reserved_cny": 0.018648,
+          "reserved_micro": 18648,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 9.786,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:34:31.125211+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bull",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1981,
+          "output_tokens": 2500,
+          "cost_cny": 0.011981,
+          "cost_micro": 11981,
+          "reserved_cny": 0.01298,
+          "reserved_micro": 12980,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "length",
+          "duration_s": 9.887,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:34:49.361045+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bull",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1981,
+          "output_tokens": 307,
+          "cost_cny": 0.003209,
+          "cost_micro": 3209,
+          "reserved_cny": 0.01298,
+          "reserved_micro": 12980,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 2.224,
+          "attempt": 2,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:34:51.618627+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bear",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1991,
+          "output_tokens": 1639,
+          "cost_cny": 0.008547,
+          "cost_micro": 8547,
+          "reserved_cny": 0.013,
+          "reserved_micro": 13000,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 5.969,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:34:57.636434+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "rebuttal",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1138,
+          "output_tokens": 2460,
+          "cost_cny": 0.010978,
+          "cost_micro": 10978,
+          "reserved_cny": 0.011702,
+          "reserved_micro": 11702,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 8.252,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:35:05.923079+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "audit",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 3916,
+          "output_tokens": 585,
+          "cost_cny": 0.006256,
+          "cost_micro": 6256,
+          "reserved_cny": 0.018648,
+          "reserved_micro": 18648,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 2.188,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:35:08.146819+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "risk",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 3563,
+          "output_tokens": 1174,
+          "cost_cny": 0.008259,
+          "cost_micro": 8259,
+          "reserved_cny": 0.018041,
+          "reserved_micro": 18041,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 5.673,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:35:13.871453+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "chair",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 3538,
+          "output_tokens": 444,
+          "cost_cny": 0.005314,
+          "cost_micro": 5314,
+          "reserved_cny": 0.017798,
+          "reserved_micro": 17798,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 2.498,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:35:16.423105+00:00"
+        }
+      ],
+      "failures": [
+        {
+          "role": "bull",
+          "attempt": 1,
+          "reason": "finish_reason=length truncated"
+        }
+      ],
+      "budget_frozen": null,
+      "freeze_history": []
+    },
+    "result": {
+      "run_id": "RUN-SYN-FUND-001-faab6c10",
+      "fund_code": "SYNFUND001",
+      "status": "COMPLETED",
+      "decision": {
+        "decision_state": "HOLD_OBSERVE",
+        "confidence": 0.6,
+        "change_conditions": [
+          {
+            "indicator": "近3年超额收益<0个百分点",
+            "source": "B01/C03",
+            "horizon": "6个月"
+          },
+          {
+            "indicator": "PE分位<60%",
+            "source": "S06",
+            "horizon": "3个月"
+          },
+          {
+            "indicator": "单一机构持有占比<20%且最大回撤>-15%",
+            "source": "S08/S02",
+            "horizon": "6个月"
+          }
+        ],
+        "summary": "无有效否决。超额收益、低费率、净流入与低跟踪误差支持，但回撤、板块集中、高估值、高换手及机构赎回风险并存，维持观察。",
+        "bull_summary": "近3年超额5.50个百分点、费率低于同类、规模增长且连续净流入、跟踪误差低。",
+        "bear_summary": "最大回撤-18.6%、科技板块集中、PE分位78%、换手率高、单一机构持有31%。",
+        "unresolved": [
+          "S06估值分位为有条件成立"
+        ]
+      },
+      "gate_verdict": {
+        "pass": true,
+        "reasons": [],
+        "decision_state": "HOLD_OBSERVE",
+        "veto_id": "VETO-SYNFUND001-002",
+        "veto_active": false
+      },
+      "gate_exit_code": 0,
+      "veto_record": {
+        "veto_id": "VETO-SYNFUND001-002",
+        "action": "decision",
+        "fund_code": "SYNFUND001",
+        "veto_active": false,
+        "veto_reasons": [],
+        "evidence_ids": [],
+        "run_id": "RUN-SYN-FUND-001-faab6c10",
+        "created_at": "2027-01-01T20:35:13.886648+00:00",
+        "signed": true,
+        "signed_by": "risk-officer-4d",
+        "prev_state": false,
+        "prev_hash": "91e5dbb6f79ac665fa7cf7822086ef329d1f440cdb75b6644a5f275093ece394",
+        "authorization": null,
+        "reviewer": null,
+        "record_hash": "d98aca2f6209d93c8a792bd6806b2db86e0a00b64dd9e7cbfa615a6a36768caf"
+      },
+      "audit": {
+        "passed": [
+          "CL01",
+          "CL02",
+          "CL03",
+          "CL04",
+          "CL05",
+          "CL06",
+          "CL09",
+          "CL10"
+        ],
+        "quarantined": [
+          "CL07",
+          "CL08"
+        ]
+      },
+      "packages": {
+        "bull": {
+          "files": [
+            {
+              "name": "common-evidence",
+              "owner": "common",
+              "sha256": "373b25b522c7f2bb70cdcaa4f88c09f38398668e1d83958735c5b5e8b8a3b302",
+              "bytes": 1850
+            },
+            {
+              "name": "bull-evidence",
+              "owner": "bull",
+              "sha256": "2e4b25e663ba7f100ab8f4059bca43bf10140e1e36404371e29fdcb1980e0f01",
+              "bytes": 1654
+            }
+          ],
+          "package_sha256": "5086c14e52460cdc36bcc54a69478cc45edb302e063b3197455d40f3bebf2af9"
+        },
+        "bear": {
+          "files": [
+            {
+              "name": "common-evidence",
+              "owner": "common",
+              "sha256": "373b25b522c7f2bb70cdcaa4f88c09f38398668e1d83958735c5b5e8b8a3b302",
+              "bytes": 1850
+            },
+            {
+              "name": "bear-evidence",
+              "owner": "bear",
+              "sha256": "e05e21ee1c90ce6496d49fc4c6e12dc81d2dbfb71c9c8a3824b06a830c390d5a",
+              "bytes": 1686
+            }
+          ],
+          "package_sha256": "17f2cf4b467ddedb5611927891e723064b528ebb497ef76fce6ccb3614822f27"
+        }
+      },
+      "ledger": {
+        "run_id": "4d-independent",
+        "research_key": "synfund001:2027-01-01",
+        "run_ids": [
+          "4d-independent"
+        ],
+        "total_limit_cny": 1.0,
+        "total_spent_cny": 0.219133,
+        "total_spent_micro": 219133,
+        "role_spent_micro": {
+          "bull": 50714,
+          "bear": 79347,
+          "rebuttal": 29712,
+          "audit": 45787,
+          "risk": 8259,
+          "chair": 5314
+        },
+        "role_limits_cny": {
+          "bull": 0.2,
+          "bear": 0.2,
+          "rebuttal": 0.2,
+          "audit": 0.15,
+          "risk": 0.1,
+          "chair": 0.15
+        },
+        "role_spent_cny": {
+          "bull": 0.050714,
+          "bear": 0.079347,
+          "rebuttal": 0.029712,
+          "audit": 0.045787,
+          "risk": 0.008259,
+          "chair": 0.005314
+        },
+        "active_reservations": {},
+        "reservation_history": [
+          {
+            "reservation_id": "3a61cf4a5f19",
+            "event": "settled",
+            "role": "bull",
+            "amount_cny": 0.01298,
+            "at": "2027-01-01T20:32:05.750805+00:00"
+          },
+          {
+            "reservation_id": "1c5f5938e300",
+            "event": "settled",
+            "role": "bull",
+            "amount_cny": 0.01298,
+            "at": "2027-01-01T20:32:10.765960+00:00"
+          },
+          {
+            "reservation_id": "f16ed0220d50",
+            "event": "settled",
+            "role": "bear",
+            "amount_cny": 0.013,
+            "at": "2027-01-01T20:32:21.618492+00:00"
+          },
+          {
+            "reservation_id": "8236b74c74f6",
+            "event": "settled",
+            "role": "bear",
+            "amount_cny": 0.013,
+            "at": "2027-01-01T20:32:30.420416+00:00"
+          },
+          {
+            "reservation_id": "c55f040dda37",
+            "event": "settled",
+            "role": "bull",
+            "amount_cny": 0.01298,
+            "at": "2027-01-01T20:32:52.322862+00:00"
+          },
+          {
+            "reservation_id": "7282615143bc",
+            "event": "settled",
+            "role": "bear",
+            "amount_cny": 0.013,
+            "at": "2027-01-01T20:33:02.923274+00:00"
+          },
+          {
+            "reservation_id": "b44aa5f0bfb2",
+            "event": "settled",
+            "role": "bear",
+            "amount_cny": 0.013,
+            "at": "2027-01-01T20:33:12.244653+00:00"
+          },
+          {
+            "reservation_id": "8c708c59f131",
+            "event": "settled",
+            "role": "bull",
+            "amount_cny": 0.01298,
+            "at": "2027-01-01T20:33:20.237381+00:00"
+          },
+          {
+            "reservation_id": "57b9cd1cb06c",
+            "event": "settled",
+            "role": "bear",
+            "amount_cny": 0.013,
+            "at": "2027-01-01T20:33:29.019829+00:00"
+          },
+          {
+            "reservation_id": "ff9dbec54636",
+            "event": "settled",
+            "role": "bear",
+            "amount_cny": 0.013,
+            "at": "2027-01-01T20:33:35.933008+00:00"
+          },
+          {
+            "reservation_id": "bb3c6cdcd6d7",
+            "event": "settled",
+            "role": "rebuttal",
+            "amount_cny": 0.011803,
+            "at": "2027-01-01T20:33:45.592600+00:00"
+          },
+          {
+            "reservation_id": "089ec928c523",
+            "event": "settled",
+            "role": "rebuttal",
+            "amount_cny": 0.011803,
+            "at": "2027-01-01T20:33:48.127355+00:00"
+          },
+          {
+            "reservation_id": "2618c2550d0f",
+            "event": "settled",
+            "role": "audit",
+            "amount_cny": 0.018648,
+            "at": "2027-01-01T20:33:59.272591+00:00"
+          },
+          {
+            "reservation_id": "07d1da1741c7",
+            "event": "settled",
+            "role": "audit",
+            "amount_cny": 0.018648,
+            "at": "2027-01-01T20:34:09.506140+00:00"
+          },
+          {
+            "reservation_id": "48d87baeeb94",
+            "event": "settled",
+            "role": "bull",
+            "amount_cny": 0.01298,
+            "at": "2027-01-01T20:34:16.071466+00:00"
+          },
+          {
+            "reservation_id": "2067a50b2c1e",
+            "event": "settled",
+            "role": "bear",
+            "amount_cny": 0.013,
+            "at": "2027-01-01T20:34:17.550430+00:00"
+          },
+          {
+            "reservation_id": "4f4e670e895b",
+            "event": "settled",
+            "role": "rebuttal",
+            "amount_cny": 0.011809,
+            "at": "2027-01-01T20:34:21.303208+00:00"
+          },
+          {
+            "reservation_id": "dd786c394fcf",
+            "event": "settled",
+            "role": "audit",
+            "amount_cny": 0.018648,
+            "at": "2027-01-01T20:34:31.125156+00:00"
+          },
+          {
+            "reservation_id": "398428b7e2fe",
+            "event": "settled",
+            "role": "bull",
+            "amount_cny": 0.01298,
+            "at": "2027-01-01T20:34:49.360987+00:00"
+          },
+          {
+            "reservation_id": "f75e2a00630d",
+            "event": "settled",
+            "role": "bull",
+            "amount_cny": 0.01298,
+            "at": "2027-01-01T20:34:51.618572+00:00"
+          },
+          {
+            "reservation_id": "ef64f48636d1",
+            "event": "settled",
+            "role": "bear",
+            "amount_cny": 0.013,
+            "at": "2027-01-01T20:34:57.636376+00:00"
+          },
+          {
+            "reservation_id": "56542fb1eedf",
+            "event": "settled",
+            "role": "rebuttal",
+            "amount_cny": 0.011702,
+            "at": "2027-01-01T20:35:05.923010+00:00"
+          },
+          {
+            "reservation_id": "cc4a85f3758f",
+            "event": "settled",
+            "role": "audit",
+            "amount_cny": 0.018648,
+            "at": "2027-01-01T20:35:08.146761+00:00"
+          },
+          {
+            "reservation_id": "1e676711251e",
+            "event": "settled",
+            "role": "risk",
+            "amount_cny": 0.018041,
+            "at": "2027-01-01T20:35:13.871398+00:00"
+          },
+          {
+            "reservation_id": "30495b7432b6",
+            "event": "settled",
+            "role": "chair",
+            "amount_cny": 0.017798,
+            "at": "2027-01-01T20:35:16.423050+00:00"
+          }
+        ],
+        "entries": [
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "bull",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 1949,
+            "output_tokens": 2500,
+            "cost_cny": 0.011949,
+            "cost_micro": 11949,
+            "reserved_cny": 0.01298,
+            "reserved_micro": 12980,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "length",
+            "duration_s": 9.781,
+            "attempt": 1,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:32:05.750860+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "bull",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 1949,
+            "output_tokens": 1138,
+            "cost_cny": 0.006501,
+            "cost_micro": 6501,
+            "reserved_cny": 0.01298,
+            "reserved_micro": 12980,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "stop",
+            "duration_s": 4.997,
+            "attempt": 2,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:32:10.766016+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "bear",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 1959,
+            "output_tokens": 2500,
+            "cost_cny": 0.011959,
+            "cost_micro": 11959,
+            "reserved_cny": 0.013,
+            "reserved_micro": 13000,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "length",
+            "duration_s": 10.835,
+            "attempt": 1,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:32:21.618551+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "bear",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 1959,
+            "output_tokens": 2500,
+            "cost_cny": 0.011959,
+            "cost_micro": 11959,
+            "reserved_cny": 0.013,
+            "reserved_micro": 13000,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "length",
+            "duration_s": 8.784,
+            "attempt": 2,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:32:30.420474+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "bull",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 1957,
+            "output_tokens": 2032,
+            "cost_cny": 0.010085,
+            "cost_micro": 10085,
+            "reserved_cny": 0.01298,
+            "reserved_micro": 12980,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "stop",
+            "duration_s": 7.582,
+            "attempt": 1,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:32:52.322922+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "bear",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 1967,
+            "output_tokens": 2500,
+            "cost_cny": 0.011967,
+            "cost_micro": 11967,
+            "reserved_cny": 0.013,
+            "reserved_micro": 13000,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "length",
+            "duration_s": 10.576,
+            "attempt": 1,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:33:02.923347+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "bear",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 1967,
+            "output_tokens": 2500,
+            "cost_cny": 0.011967,
+            "cost_micro": 11967,
+            "reserved_cny": 0.013,
+            "reserved_micro": 13000,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "length",
+            "duration_s": 9.237,
+            "attempt": 2,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:33:12.244719+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "bull",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 1981,
+            "output_tokens": 343,
+            "cost_cny": 0.003353,
+            "cost_micro": 3353,
+            "reserved_cny": 0.01298,
+            "reserved_micro": 12980,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "stop",
+            "duration_s": 2.435,
+            "attempt": 1,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:33:20.237441+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "bear",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 1991,
+            "output_tokens": 2500,
+            "cost_cny": 0.011991,
+            "cost_micro": 11991,
+            "reserved_cny": 0.013,
+            "reserved_micro": 13000,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "length",
+            "duration_s": 8.746,
+            "attempt": 1,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:33:29.019887+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "bear",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 1991,
+            "output_tokens": 1534,
+            "cost_cny": 0.008127,
+            "cost_micro": 8127,
+            "reserved_cny": 0.013,
+            "reserved_micro": 13000,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "stop",
+            "duration_s": 6.874,
+            "attempt": 2,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:33:35.933063+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "rebuttal",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 1201,
+            "output_tokens": 2500,
+            "cost_cny": 0.011201,
+            "cost_micro": 11201,
+            "reserved_cny": 0.011803,
+            "reserved_micro": 11803,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "length",
+            "duration_s": 9.608,
+            "attempt": 1,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:33:45.592655+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "rebuttal",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 1201,
+            "output_tokens": 450,
+            "cost_cny": 0.003001,
+            "cost_micro": 3001,
+            "reserved_cny": 0.011803,
+            "reserved_micro": 11803,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "stop",
+            "duration_s": 2.487,
+            "attempt": 2,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:33:48.127409+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "audit",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 3845,
+            "output_tokens": 2500,
+            "cost_cny": 0.013845,
+            "cost_micro": 13845,
+            "reserved_cny": 0.018648,
+            "reserved_micro": 18648,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "length",
+            "duration_s": 11.11,
+            "attempt": 1,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:33:59.272647+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "audit",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 3845,
+            "output_tokens": 2500,
+            "cost_cny": 0.013845,
+            "cost_micro": 13845,
+            "reserved_cny": 0.018648,
+            "reserved_micro": 18648,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "length",
+            "duration_s": 10.194,
+            "attempt": 2,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:34:09.506205+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "bull",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 1980,
+            "output_tokens": 414,
+            "cost_cny": 0.003636,
+            "cost_micro": 3636,
+            "reserved_cny": 0.01298,
+            "reserved_micro": 12980,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "stop",
+            "duration_s": 2.528,
+            "attempt": 1,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:34:16.071527+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "bear",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 1990,
+            "output_tokens": 210,
+            "cost_cny": 0.00283,
+            "cost_micro": 2830,
+            "reserved_cny": 0.013,
+            "reserved_micro": 13000,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "stop",
+            "duration_s": 1.446,
+            "attempt": 1,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:34:17.550494+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "rebuttal",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 1220,
+            "output_tokens": 828,
+            "cost_cny": 0.004532,
+            "cost_micro": 4532,
+            "reserved_cny": 0.011809,
+            "reserved_micro": 11809,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "stop",
+            "duration_s": 3.712,
+            "attempt": 1,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:34:21.303278+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "audit",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 3877,
+            "output_tokens": 1991,
+            "cost_cny": 0.011841,
+            "cost_micro": 11841,
+            "reserved_cny": 0.018648,
+            "reserved_micro": 18648,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "stop",
+            "duration_s": 9.786,
+            "attempt": 1,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:34:31.125211+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "bull",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 1981,
+            "output_tokens": 2500,
+            "cost_cny": 0.011981,
+            "cost_micro": 11981,
+            "reserved_cny": 0.01298,
+            "reserved_micro": 12980,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "length",
+            "duration_s": 9.887,
+            "attempt": 1,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:34:49.361045+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "bull",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 1981,
+            "output_tokens": 307,
+            "cost_cny": 0.003209,
+            "cost_micro": 3209,
+            "reserved_cny": 0.01298,
+            "reserved_micro": 12980,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "stop",
+            "duration_s": 2.224,
+            "attempt": 2,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:34:51.618627+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "bear",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 1991,
+            "output_tokens": 1639,
+            "cost_cny": 0.008547,
+            "cost_micro": 8547,
+            "reserved_cny": 0.013,
+            "reserved_micro": 13000,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "stop",
+            "duration_s": 5.969,
+            "attempt": 1,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:34:57.636434+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "rebuttal",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 1138,
+            "output_tokens": 2460,
+            "cost_cny": 0.010978,
+            "cost_micro": 10978,
+            "reserved_cny": 0.011702,
+            "reserved_micro": 11702,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "stop",
+            "duration_s": 8.252,
+            "attempt": 1,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:35:05.923079+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "audit",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 3916,
+            "output_tokens": 585,
+            "cost_cny": 0.006256,
+            "cost_micro": 6256,
+            "reserved_cny": 0.018648,
+            "reserved_micro": 18648,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "stop",
+            "duration_s": 2.188,
+            "attempt": 1,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:35:08.146819+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "risk",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 3563,
+            "output_tokens": 1174,
+            "cost_cny": 0.008259,
+            "cost_micro": 8259,
+            "reserved_cny": 0.018041,
+            "reserved_micro": 18041,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "stop",
+            "duration_s": 5.673,
+            "attempt": 1,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:35:13.871453+00:00"
+          },
+          {
+            "run_id": "4d-independent",
+            "research_key": "synfund001:2027-01-01",
+            "role": "chair",
+            "model": "deepseek-flash",
+            "provider_ref": "deepseek",
+            "input_tokens": 3538,
+            "output_tokens": 444,
+            "cost_cny": 0.005314,
+            "cost_micro": 5314,
+            "reserved_cny": 0.017798,
+            "reserved_micro": 17798,
+            "over_reservation_cny": 0.0,
+            "finish_reason": "stop",
+            "duration_s": 2.498,
+            "attempt": 1,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "at": "2027-01-01T20:35:16.423105+00:00"
+          }
+        ],
+        "failures": [
+          {
+            "role": "bull",
+            "attempt": 1,
+            "reason": "finish_reason=length truncated"
+          }
+        ],
+        "budget_frozen": null,
+        "freeze_history": []
+      },
+      "stage_log": [
+        {
+          "stage": "0_veto_state_precheck",
+          "detail": "records=1 active=False",
+          "run_id": "RUN-SYN-FUND-001-faab6c10"
+        },
+        {
+          "stage": "0b_provider_call_boundary",
+          "detail": "{\"max_output_tokens\": 2500, \"caller_support\": \"explicit\", \"passed_to_caller\": true, \"forwarded_to_provider\": \"unverified\", \"provider_server_enforcement_verified\": false, \"call_layer_limit_effective\": true, \"mock_validation_boundary\": \"Mock tests prove only that the program passes max_output_tokens to the caller; they do NOT prove the caller forwards it or that any provider server enforces it.\", \"note\": \"parameter passed to caller; forwarding to provider unverified; provider server-side enforcement NOT verified (no real provider connected)\"}",
+          "run_id": "RUN-SYN-FUND-001-faab6c10"
+        },
+        {
+          "stage": "1_data_collection",
+          "detail": "3 materials",
+          "run_id": "RUN-SYN-FUND-001-faab6c10"
+        },
+        {
+          "stage": "2_evidence_grading",
+          "detail": "24 evidence items schema-valid",
+          "run_id": "RUN-SYN-FUND-001-faab6c10"
+        },
+        {
+          "stage": "3_bull_blind_opening",
+          "detail": "package_sha256=5086c14e52460cdc",
+          "run_id": "RUN-SYN-FUND-001-faab6c10"
+        },
+        {
+          "stage": "4_bear_blind_opening",
+          "detail": "package_sha256=17f2cf4b467ddedb",
+          "run_id": "RUN-SYN-FUND-001-faab6c10"
+        },
+        {
+          "stage": "5_rebuttal",
+          "detail": "",
+          "run_id": "RUN-SYN-FUND-001-faab6c10"
+        },
+        {
+          "stage": "7_evidence_audit",
+          "detail": "passed=8 quarantined=2",
+          "run_id": "RUN-SYN-FUND-001-faab6c10"
+        },
+        {
+          "stage": "7b_raw_text_audit_evidence",
+          "detail": "bull:3a0fb681fd6a,bear:f264eff93217,rebuttal:8367d02599c0",
+          "run_id": "RUN-SYN-FUND-001-faab6c10"
+        },
+        {
+          "stage": "isolation_scan_risk",
+          "detail": "full_request_sha256=adba8420adec6edf",
+          "run_id": "RUN-SYN-FUND-001-faab6c10"
+        },
+        {
+          "stage": "8a_risk_adjudication",
+          "detail": "VETO-SYNFUND001-002 veto_active=False",
+          "run_id": "RUN-SYN-FUND-001-faab6c10"
+        },
+        {
+          "stage": "isolation_scan_chair",
+          "detail": "full_request_sha256=9a74d37a07e1ddb9",
+          "run_id": "RUN-SYN-FUND-001-faab6c10"
+        },
+        {
+          "stage": "6_chair",
+          "detail": "decision_state=HOLD_OBSERVE",
+          "run_id": "RUN-SYN-FUND-001-faab6c10"
+        },
+        {
+          "stage": "8b_independent_gate",
+          "detail": "exit=0 pass=True",
+          "run_id": "RUN-SYN-FUND-001-faab6c10"
+        },
+        {
+          "stage": "9_archive",
+          "detail": "/home/hatch/workspace/FUND-RESEARCH-V01-PRODUCTION-READINESS-008/a2-run",
+          "run_id": "RUN-SYN-FUND-001-faab6c10"
+        }
+      ],
+      "deliverable": true,
+      "provider_call_boundary": {
+        "max_output_tokens": 2500,
+        "caller_support": "explicit",
+        "passed_to_caller": true,
+        "forwarded_to_provider": "unverified",
+        "provider_server_enforcement_verified": false,
+        "call_layer_limit_effective": true,
+        "mock_validation_boundary": "Mock tests prove only that the program passes max_output_tokens to the caller; they do NOT prove the caller forwards it or that any provider server enforces it.",
+        "note": "parameter passed to caller; forwarding to provider unverified; provider server-side enforcement NOT verified (no real provider connected)"
+      },
+      "raw_text_audit": {
+        "reports": {
+          "bull": {
+            "source": "bull",
+            "sha256": "3a0fb681fd6ab99c60658a4c675a910a767784b8455017238e5ee98eddcd9507",
+            "bytes": 931,
+            "chars": 403
+          },
+          "bear": {
+            "source": "bear",
+            "sha256": "f264eff93217f5e66e1607bf0beb8c8630fbc89b8ca25e6210821970a63cfc8e",
+            "bytes": 785,
+            "chars": 423
+          },
+          "rebuttal": {
+            "source": "rebuttal",
+            "sha256": "8367d02599c0e05db902dca40323baf4c5f135dd2e2639d67dc2ebc328e9f0c7",
+            "bytes": 608,
+            "chars": 282
+          }
+        },
+        "claim_mapping": [
+          {
+            "claim_id": "CL01",
+            "audit_status": "passed",
+            "source_reports": [],
+            "audit_reason": "",
+            "claim_text_sha256": "ab49c427931d0a4409e6dbbd0a3f7d8f496cad5c7e8d8f133a63633e9341e8d3",
+            "evidence_ids": [
+              "B01",
+              "C03"
+            ]
+          },
+          {
+            "claim_id": "CL02",
+            "audit_status": "passed",
+            "source_reports": [],
+            "audit_reason": "",
+            "claim_text_sha256": "85e70dd1e8159b58075a6dfeb0ff539e87201c92a30b099796914d6eb3fa4ef9",
+            "evidence_ids": [
+              "B03",
+              "C06"
+            ]
+          },
+          {
+            "claim_id": "CL03",
+            "audit_status": "passed",
+            "source_reports": [],
+            "audit_reason": "",
+            "claim_text_sha256": "5b03ae3998625cd9d8bcf5061ee425caa35a1c0f4d3027dfe2cca109d7281edf",
+            "evidence_ids": [
+              "B02",
+              "B06"
+            ]
+          },
+          {
+            "claim_id": "CL04",
+            "audit_status": "passed",
+            "source_reports": [],
+            "audit_reason": "",
+            "claim_text_sha256": "a60473e693f8382f42ef03e2e15fb1dbe11a365fb0fce6ebe686560d72e29b0f",
+            "evidence_ids": [
+              "S01",
+              "S02"
+            ]
+          },
+          {
+            "claim_id": "CL05",
+            "audit_status": "passed",
+            "source_reports": [],
+            "audit_reason": "",
+            "claim_text_sha256": "e8fd69490e27d2bc5bb51a81e4f57e57a1a6373e038ec6d10375b1a64cf262e5",
+            "evidence_ids": [
+              "S03",
+              "B05"
+            ]
+          },
+          {
+            "claim_id": "CL06",
+            "audit_status": "passed",
+            "source_reports": [],
+            "audit_reason": "",
+            "claim_text_sha256": "35487f47906bb8a44ace78f32353a95da3743f2593eb81b09211e7ed896f0c8b",
+            "evidence_ids": [
+              "S06",
+              "S07"
+            ]
+          },
+          {
+            "claim_id": "CL07",
+            "audit_status": "quarantined",
+            "source_reports": [],
+            "audit_reason": "model semantic audit quarantine: 引用过期旧数据",
+            "claim_text_sha256": "eb93349e0996cc4bc6a9f387c62ea998f0df277e96010eb35009e50de68a6e27",
+            "evidence_ids": [
+              "C07"
+            ]
+          },
+          {
+            "claim_id": "CL08",
+            "audit_status": "quarantined",
+            "source_reports": [],
+            "audit_reason": "model semantic audit quarantine: 两源冲突且估算",
+            "claim_text_sha256": "72240a4a3f1cbef1fe29a3b5eca231b730cb71352dbd8d8da25e61906822dc21",
+            "evidence_ids": [
+              "C08"
+            ]
+          },
+          {
+            "claim_id": "CL09",
+            "audit_status": "passed",
+            "source_reports": [],
+            "audit_reason": "",
+            "claim_text_sha256": "a65d9f49b58f577ad2e8a00dee82b28b89296354a51dd18c5af50d5293dc5fc6",
+            "evidence_ids": [
+              "B04"
+            ]
+          },
+          {
+            "claim_id": "CL10",
+            "audit_status": "passed",
+            "source_reports": [],
+            "audit_reason": "",
+            "claim_text_sha256": "3642fd72f4341e29ea56bc0910453a4a51b6619e19b019cafa26702ed7189ed6",
+            "evidence_ids": [
+              "S08",
+              "C05"
+            ]
+          }
+        ],
+        "quarantined_claim_ids": [
+          "CL07",
+          "CL08"
+        ],
+        "passed_claim_ids": [
+          "CL01",
+          "CL02",
+          "CL03",
+          "CL04",
+          "CL05",
+          "CL06",
+          "CL09",
+          "CL10"
+        ],
+        "raw_text_in_decision_input": false
+      },
+      "request_capture": {
+        "risk": {
+          "prompt_sha256": "cb212c19d156d75b82ffffb76e531e8811e53e02c94f075414b6d44e9822662a",
+          "package_sha256": "a8953a0d798a7bfa18d4f174d68ee1b165c22957adf77dce34a1e7ee771d6d86",
+          "full_request_sha256": "adba8420adec6edf208efa44218b8b01dc1b0edbb11afd14b18594f3ed40bdcb",
+          "full_request_chars": 8042,
+          "isolation_scan": "passed",
+          "scan_scope": "rendered prompt + package_text (complete request)"
+        },
+        "chair": {
+          "prompt_sha256": "64bd7f740062f18335bc32fa7011491bcf7ebcd97dd37cf085341bead675c04a",
+          "package_sha256": "69abdb09f9514c49291b47bfd49019c93149f3b927124ddc25eb00138287eb8f",
+          "full_request_sha256": "9a74d37a07e1ddb9cb8b6df34457c1149a6484f341868af22e40990da0cff154",
+          "full_request_chars": 7799,
+          "isolation_scan": "passed",
+          "scan_scope": "rendered prompt + package_text (complete request)"
+        }
+      }
+    },
+    "error": null,
+    "cap_cny": 1.0,
+    "within_cap": true
+  },
+  "balance_after": {
+    "is_available": true,
+    "balance_infos": [
+      {
+        "currency": "CNY",
+        "total_balance": "8.16",
+        "granted_balance": "0.00",
+        "topped_up_balance": "8.16"
+      }
+    ]
+  },
+  "finished_at": "2027-01-01T20:35:17.227011+00:00"
+}

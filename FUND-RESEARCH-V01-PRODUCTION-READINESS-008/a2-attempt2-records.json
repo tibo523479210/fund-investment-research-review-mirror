@@ -1,0 +1,74 @@
+[
+  {
+    "role": "bull",
+    "model": "deepseek-flash",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1957,
+      "completion_tokens": 2032,
+      "total_tokens": 3989,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1780,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 1957
+    },
+    "duration_s": 7.582,
+    "prompt_sha256": "af1174829c6b7a2ca98a0bb00e5023390202d42c19d31b2508e01854bbc8cdbf",
+    "prompt_chars": 3061,
+    "response_text": "核心论点\n1 超额弱正：置信中；B01/C02/C03；统2024-2026，披获2027-01-01；合成口径。\n2 规模流入：置信中高；B02/B06；统2024-2026Q3/2026，披获2026-10-28/2027-01-01；合成口径。\n3 低费低误差：置信高；B03/B04/C06；统2026，披获2026-01-10/2027-01-01；合成口径。\n分析\n事实：净值1.24、超额5.50pct、净申购9.8亿、误差0.42%（C02/B01/B06/B04）；资金流入可验证。推测：流入或延续。估值、盈利、政策缺失。\n催化剂：季度净流入>0、误差<2%（B06/B04），观察至2027Q2。\n失效：跟踪误差>2%、季度净流出、超额转负（B01/B04/C04）。\n缺口：估值/政策/持有人结构缺失；C08规模冲突未解。\n合成数据验证，不构成真实投资结论。",
+    "cost_cny_offpeak": 0.010085
+  },
+  {
+    "role": "bear",
+    "model": "deepseek-flash",
+    "finish_reason": "length",
+    "usage": {
+      "prompt_tokens": 1967,
+      "completion_tokens": 2500,
+      "total_tokens": 4467,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2500,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 1967
+    },
+    "duration_s": 10.575,
+    "prompt_sha256": "5732a57a7f840405f34db8e8849730b5ec3e0353d8de05d650f858167aee16ee",
+    "prompt_chars": 3081,
+    "response_text": "",
+    "cost_cny_offpeak": 0.011967
+  },
+  {
+    "role": "bear",
+    "model": "deepseek-flash",
+    "finish_reason": "length",
+    "usage": {
+      "prompt_tokens": 1967,
+      "completion_tokens": 2500,
+      "total_tokens": 4467,
+      "prompt_tokens_details": {
+        "cached_tokens": 1792
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 2500,
+        "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 1792,
+      "prompt_cache_miss_tokens": 175
+    },
+    "duration_s": 9.237,
+    "prompt_sha256": "5732a57a7f840405f34db8e8849730b5ec3e0353d8de05d650f858167aee16ee",
+    "prompt_chars": 3081,
+    "response_text": "",
+    "cost_cny_offpeak": 0.011967
+  }
+]

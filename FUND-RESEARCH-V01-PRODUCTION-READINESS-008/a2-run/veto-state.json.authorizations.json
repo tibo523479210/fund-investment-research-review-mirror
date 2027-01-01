@@ -1,0 +1,13 @@
+{
+  "authorizations": [
+    {
+      "authorization_id": "AUTH-4D-INIT-20270102",
+      "authorizer_id": "human-authorizer",
+      "reviewer_id": "human-reviewer",
+      "scope": "veto_state_init",
+      "fund_code": "SYNFUND001",
+      "issued_at": "2027-01-02T00:00:00+00:00",
+      "content_hash": "d667b2a1b0cf8da880459d339ee41794dc3647e1cac5bb8b075df4d47e9d7816"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "authorization": "A1<=0.01 then A2<=1.00 independent ledger; B5 ruling archive",
+  "started_at": "2027-01-01T20:31:54.164941+00:00",
+  "balance_before": {
+    "is_available": true,
+    "balance_infos": [
+      {
+        "currency": "CNY",
+        "total_balance": "8.21",
+        "granted_balance": "0.00",
+        "topped_up_balance": "8.21"
+      }
+    ]
+  },
+  "A1": {
+    "calls": [
+      {
+        "request_body_sha256": "cc2cb597d0186fe30903a505fb41c99988c7601641b5bebbcda12a213c4ab0e7",
+        "max_tokens": 32,
+        "prompt": "请写一篇至少2000字的长文，详细论述海洋生态系统的复杂性，不要提前结束。",
+        "model": "deepseek-flash",
+        "finish_reason": "length",
+        "content": "",
+        "usage": {
+          "prompt_tokens": 51,
+          "completion_tokens": 32,
+          "total_tokens": 83,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 32,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 51
+        },
+        "duration_s": 0.58,
+        "cost_cny_offpeak": 0.000179,
+        "cost_cny_peak_conservative": 0.000358
+      },
+      {
+        "request_body_sha256": "9e5d8216d58e3613bf5ea6bc9068f930f18ad753486d0e62e552c5dd3798aaf9",
+        "max_tokens": 256,
+        "prompt": "只回复：OK",
+        "model": "deepseek-flash",
+        "finish_reason": "stop",
+        "content": "OK",
+        "usage": {
+          "prompt_tokens": 34,
+          "completion_tokens": 2,
+          "total_tokens": 36,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 34
+        },
+        "duration_s": 0.556,
+        "cost_cny_offpeak": 4.2e-05,
+        "cost_cny_peak_conservative": 8.4e-05
+      }
+    ],
+    "total_cost_peak_conservative_cny": 0.000442,
+    "total_cost_offpeak_cny": 0.000221,
+    "cap_cny": 0.01,
+    "passed": true
+  }
+}

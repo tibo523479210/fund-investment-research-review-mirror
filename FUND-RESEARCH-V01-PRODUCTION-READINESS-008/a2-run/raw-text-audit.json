@@ -1,0 +1,146 @@
+{
+  "reports": {
+    "bull": {
+      "source": "bull",
+      "sha256": "3a0fb681fd6ab99c60658a4c675a910a767784b8455017238e5ee98eddcd9507",
+      "bytes": 931,
+      "chars": 403
+    },
+    "bear": {
+      "source": "bear",
+      "sha256": "f264eff93217f5e66e1607bf0beb8c8630fbc89b8ca25e6210821970a63cfc8e",
+      "bytes": 785,
+      "chars": 423
+    },
+    "rebuttal": {
+      "source": "rebuttal",
+      "sha256": "8367d02599c0e05db902dca40323baf4c5f135dd2e2639d67dc2ebc328e9f0c7",
+      "bytes": 608,
+      "chars": 282
+    }
+  },
+  "claim_mapping": [
+    {
+      "claim_id": "CL01",
+      "audit_status": "passed",
+      "source_reports": [],
+      "audit_reason": "",
+      "claim_text_sha256": "ab49c427931d0a4409e6dbbd0a3f7d8f496cad5c7e8d8f133a63633e9341e8d3",
+      "evidence_ids": [
+        "B01",
+        "C03"
+      ]
+    },
+    {
+      "claim_id": "CL02",
+      "audit_status": "passed",
+      "source_reports": [],
+      "audit_reason": "",
+      "claim_text_sha256": "85e70dd1e8159b58075a6dfeb0ff539e87201c92a30b099796914d6eb3fa4ef9",
+      "evidence_ids": [
+        "B03",
+        "C06"
+      ]
+    },
+    {
+      "claim_id": "CL03",
+      "audit_status": "passed",
+      "source_reports": [],
+      "audit_reason": "",
+      "claim_text_sha256": "5b03ae3998625cd9d8bcf5061ee425caa35a1c0f4d3027dfe2cca109d7281edf",
+      "evidence_ids": [
+        "B02",
+        "B06"
+      ]
+    },
+    {
+      "claim_id": "CL04",
+      "audit_status": "passed",
+      "source_reports": [],
+      "audit_reason": "",
+      "claim_text_sha256": "a60473e693f8382f42ef03e2e15fb1dbe11a365fb0fce6ebe686560d72e29b0f",
+      "evidence_ids": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "claim_id": "CL05",
+      "audit_status": "passed",
+      "source_reports": [],
+      "audit_reason": "",
+      "claim_text_sha256": "e8fd69490e27d2bc5bb51a81e4f57e57a1a6373e038ec6d10375b1a64cf262e5",
+      "evidence_ids": [
+        "S03",
+        "B05"
+      ]
+    },
+    {
+      "claim_id": "CL06",
+      "audit_status": "passed",
+      "source_reports": [],
+      "audit_reason": "",
+      "claim_text_sha256": "35487f47906bb8a44ace78f32353a95da3743f2593eb81b09211e7ed896f0c8b",
+      "evidence_ids": [
+        "S06",
+        "S07"
+      ]
+    },
+    {
+      "claim_id": "CL07",
+      "audit_status": "quarantined",
+      "source_reports": [],
+      "audit_reason": "model semantic audit quarantine: 引用过期旧数据",
+      "claim_text_sha256": "eb93349e0996cc4bc6a9f387c62ea998f0df277e96010eb35009e50de68a6e27",
+      "evidence_ids": [
+        "C07"
+      ]
+    },
+    {
+      "claim_id": "CL08",
+      "audit_status": "quarantined",
+      "source_reports": [],
+      "audit_reason": "model semantic audit quarantine: 两源冲突且估算",
+      "claim_text_sha256": "72240a4a3f1cbef1fe29a3b5eca231b730cb71352dbd8d8da25e61906822dc21",
+      "evidence_ids": [
+        "C08"
+      ]
+    },
+    {
+      "claim_id": "CL09",
+      "audit_status": "passed",
+      "source_reports": [],
+      "audit_reason": "",
+      "claim_text_sha256": "a65d9f49b58f577ad2e8a00dee82b28b89296354a51dd18c5af50d5293dc5fc6",
+      "evidence_ids": [
+        "B04"
+      ]
+    },
+    {
+      "claim_id": "CL10",
+      "audit_status": "passed",
+      "source_reports": [],
+      "audit_reason": "",
+      "claim_text_sha256": "3642fd72f4341e29ea56bc0910453a4a51b6619e19b019cafa26702ed7189ed6",
+      "evidence_ids": [
+        "S08",
+        "C05"
+      ]
+    }
+  ],
+  "quarantined_claim_ids": [
+    "CL07",
+    "CL08"
+  ],
+  "passed_claim_ids": [
+    "CL01",
+    "CL02",
+    "CL03",
+    "CL04",
+    "CL05",
+    "CL06",
+    "CL09",
+    "CL10"
+  ],
+  "raw_text_in_decision_input": false
+}

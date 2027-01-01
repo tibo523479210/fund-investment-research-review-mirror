@@ -1,0 +1,369 @@
+{
+  "authorization": "A1<=0.01 then A2<=1.00 independent ledger; B5 ruling archive",
+  "started_at": "2027-01-01T20:31:54.164941+00:00",
+  "balance_before": {
+    "is_available": true,
+    "balance_infos": [
+      {
+        "currency": "CNY",
+        "total_balance": "8.21",
+        "granted_balance": "0.00",
+        "topped_up_balance": "8.21"
+      }
+    ]
+  },
+  "A1": {
+    "calls": [
+      {
+        "request_body_sha256": "cc2cb597d0186fe30903a505fb41c99988c7601641b5bebbcda12a213c4ab0e7",
+        "max_tokens": 32,
+        "prompt": "请写一篇至少2000字的长文，详细论述海洋生态系统的复杂性，不要提前结束。",
+        "model": "deepseek-flash",
+        "finish_reason": "length",
+        "content": "",
+        "usage": {
+          "prompt_tokens": 51,
+          "completion_tokens": 32,
+          "total_tokens": 83,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 32,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 51
+        },
+        "duration_s": 0.58,
+        "cost_cny_offpeak": 0.000179,
+        "cost_cny_peak_conservative": 0.000358
+      },
+      {
+        "request_body_sha256": "9e5d8216d58e3613bf5ea6bc9068f930f18ad753486d0e62e552c5dd3798aaf9",
+        "max_tokens": 256,
+        "prompt": "只回复：OK",
+        "model": "deepseek-flash",
+        "finish_reason": "stop",
+        "content": "OK",
+        "usage": {
+          "prompt_tokens": 34,
+          "completion_tokens": 2,
+          "total_tokens": 36,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 34
+        },
+        "duration_s": 0.556,
+        "cost_cny_offpeak": 4.2e-05,
+        "cost_cny_peak_conservative": 8.4e-05
+      }
+    ],
+    "total_cost_peak_conservative_cny": 0.000442,
+    "total_cost_offpeak_cny": 0.000221,
+    "cap_cny": 0.01,
+    "passed": true
+  },
+  "A2": {
+    "executed": true,
+    "pack_sha256": "4607bad3c5ed59b11d46fb2760800080ad85f0c1cf0d0d71cf07b60013112d55",
+    "material_hashes_this_run": {
+      "common": "373b25b522c7f2bb70cdcaa4f88c09f38398668e1d83958735c5b5e8b8a3b302",
+      "bull": "2e4b25e663ba7f100ab8f4059bca43bf10140e1e36404371e29fdcb1980e0f01",
+      "bear": "e05e21ee1c90ce6496d49fc4c6e12dc81d2dbfb71c9c8a3824b06a830c390d5a"
+    },
+    "material_hashes_4c": {
+      "common": "d883c9d2ffe63f55e58af4920dc370184746ba90d347bcb35e7f6d90460c52cb",
+      "bull": "1feaabb70bc9b7dcd2762509b1bef1cc1e3045302151f1217b6f95aea6c141c3",
+      "bear": "4c4918a4e1f113b5af8cba696cb12b6f99f3bb8484d088c269e15c10f6af2b33"
+    },
+    "material_rendering_note": "evidence pack identical (hash verified); material text rendering reconstructed deterministically, hashes differ from 4C originals (original rendering format not archived)",
+    "actual_requests": 4,
+    "call_records": [
+      {
+        "role": "bull",
+        "model": "deepseek-flash",
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 1949,
+          "completion_tokens": 2500,
+          "total_tokens": 4449,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 2039,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1949
+        },
+        "duration_s": 9.779,
+        "prompt_sha256": "eec70d161e1ba8d6ae09ce85e3f6324bb12d38595fb6c1d86ff055790207045d",
+        "prompt_chars": 3045,
+        "response_text": "【结论】看多逻辑成立：超额稳定、费率低、资金净流入；但估值与政策证据缺失。合成数据验证，不构成真实投资结论。\n\n一、核心论点（日期=统计/披露/获取；口径合成）\n1. 超额稳定：B01，3年5.50pct、年化1.75pct，置信中高（2024-2026/2027-01-01/2027-01-01）。\n2. 规模与资金：B02/B06，18.0→42.6亿(+136.7%)，2026净申购9.8亿、连续4季净流入，置信中（2024-2026/2026-10-28/2026-10-28；2026/2027-01-01/2027-01-01）。\n3. 低费率：B03/C06，0.60%<同类中位0.85%，置信高（2026/2026-01-10/2026-01-10）。\n4. 跟踪与分散：B04/B05/B08，跟踪误差0.42%<2.00%、前十28.4%、单股≤4.1%、现金5.0%，置信高（2026/2026-10-28/2026-10-28）。\n\n二、估值/盈利/资金/政策\n事实：净值1.2400、3年24.00%>基准18.50%(C02/C03)。推测：无PE/PB与成分盈利数据，估值与盈利均缺失（缺失原因：证据包未覆盖）。资金：B06净流入。政策：缺可核验证据，不作推断。\n\n三、催化剂\n指数上行兑现超额(B01，观察6个月)；季度净申购为正(B06)；跟踪误差维持(B04，半年)。\n\n四、失效条件（量化）\n3年累计超额<0；连续两季净赎回；跟踪误差>2.00%；规模较42.6亿降>20%。\n\n五、证据缺口\nC08规模42.6 vs 38.2亿冲突未解；缺估值与逐季份额；C",
+        "cost_cny_offpeak": 0.011949
+      },
+      {
+        "role": "bull",
+        "model": "deepseek-flash",
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 1949,
+          "completion_tokens": 1138,
+          "total_tokens": 3087,
+          "prompt_tokens_details": {
+            "cached_tokens": 1792
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 697,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 1792,
+          "prompt_cache_miss_tokens": 157
+        },
+        "duration_s": 4.997,
+        "prompt_sha256": "eec70d161e1ba8d6ae09ce85e3f6324bb12d38595fb6c1d86ff055790207045d",
+        "prompt_chars": 3045,
+        "response_text": "**结论**：看多 SYN-FUND-001；支撑来自超额收益、低费率、跟踪质量与规模扩张，但年化超额偏低、规模口径冲突是主要制约。\n\n**核心论点**\n1. 超额稳定：近3年超额5.50pct，年化约1.75pct（B01，2024-2026，披露/获取2027-01-01，合成口径，高置信）。\n2. 规模与资金：18.0→42.6亿元、增136.7%，2026净申购9.8亿、连续4季净流入（B02/B06，2026-10-28/2027-01-01，中高置信）。\n3. 成本与跟踪：费率0.60%低于同类0.85%；跟踪误差0.42%低于上限2.00%（B03/B04，2026/2027-01-01，高置信）。\n4. 流动与分散：现金5.0%，前十大28.4%、单票≤4.1%（B05/B08，2026-09-30，中高置信）。\n\n**分析**：估值事实——净值1.2400、近3年24.00%（C02）；超额来源推测为费率与跟踪控制，并非估值判断（估算）。盈利：基金层面无盈利项，缺失。资金：事实见B06；持续性依赖后续申购（估算）。政策：证据包无数据，缺失。\n\n**催化剂**：2027Q1季报验证规模/份额（观察至2027-04）；季度跟踪误差；费率维持0.60%。\n\n**失效条件**：年度超额转负或年化<0；规模跌破38.2亿（C08低值）；跟踪误差>2.00%；出现大额赎回公告。\n\n**缺口**：C08规模两源冲突（42.6 vs 38.2亿）未解；C07（2022年3.1亿）已过期；缺估值、持有人结构与政策数据。\n\n合成数据验证，不构成真实投资结论。",
+        "cost_cny_offpeak": 0.006501
+      },
+      {
+        "role": "bear",
+        "model": "deepseek-flash",
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 1959,
+          "completion_tokens": 2500,
+          "total_tokens": 4459,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 2500,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 1959
+        },
+        "duration_s": 10.834,
+        "prompt_sha256": "bdbfcf30a8734c8480f4138cf48588e2fa0d73d0bf5d6be046a2d2d2d77b3c8e",
+        "prompt_chars": 3065,
+        "response_text": "",
+        "cost_cny_offpeak": 0.011959
+      },
+      {
+        "role": "bear",
+        "model": "deepseek-flash",
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 1959,
+          "completion_tokens": 2500,
+          "total_tokens": 4459,
+          "prompt_tokens_details": {
+            "cached_tokens": 1792
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 2500,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 1792,
+          "prompt_cache_miss_tokens": 167
+        },
+        "duration_s": 8.783,
+        "prompt_sha256": "bdbfcf30a8734c8480f4138cf48588e2fa0d73d0bf5d6be046a2d2d2d77b3c8e",
+        "prompt_chars": 3065,
+        "response_text": "",
+        "cost_cny_offpeak": 0.011959
+      }
+    ],
+    "ledger": {
+      "run_id": "4d-independent",
+      "research_key": "synfund001:2027-01-01",
+      "run_ids": [
+        "4d-independent"
+      ],
+      "total_limit_cny": 1.0,
+      "total_spent_cny": 0.042368,
+      "total_spent_micro": 42368,
+      "role_spent_micro": {
+        "bull": 18450,
+        "bear": 23918,
+        "rebuttal": 0,
+        "audit": 0,
+        "risk": 0,
+        "chair": 0
+      },
+      "role_limits_cny": {
+        "bull": 0.2,
+        "bear": 0.2,
+        "rebuttal": 0.2,
+        "audit": 0.15,
+        "risk": 0.1,
+        "chair": 0.15
+      },
+      "role_spent_cny": {
+        "bull": 0.01845,
+        "bear": 0.023918,
+        "rebuttal": 0.0,
+        "audit": 0.0,
+        "risk": 0.0,
+        "chair": 0.0
+      },
+      "active_reservations": {},
+      "reservation_history": [
+        {
+          "reservation_id": "3a61cf4a5f19",
+          "event": "settled",
+          "role": "bull",
+          "amount_cny": 0.01298,
+          "at": "2027-01-01T20:32:05.750805+00:00"
+        },
+        {
+          "reservation_id": "1c5f5938e300",
+          "event": "settled",
+          "role": "bull",
+          "amount_cny": 0.01298,
+          "at": "2027-01-01T20:32:10.765960+00:00"
+        },
+        {
+          "reservation_id": "f16ed0220d50",
+          "event": "settled",
+          "role": "bear",
+          "amount_cny": 0.013,
+          "at": "2027-01-01T20:32:21.618492+00:00"
+        },
+        {
+          "reservation_id": "8236b74c74f6",
+          "event": "settled",
+          "role": "bear",
+          "amount_cny": 0.013,
+          "at": "2027-01-01T20:32:30.420416+00:00"
+        }
+      ],
+      "entries": [
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bull",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1949,
+          "output_tokens": 2500,
+          "cost_cny": 0.011949,
+          "cost_micro": 11949,
+          "reserved_cny": 0.01298,
+          "reserved_micro": 12980,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "length",
+          "duration_s": 9.781,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:32:05.750860+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bull",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1949,
+          "output_tokens": 1138,
+          "cost_cny": 0.006501,
+          "cost_micro": 6501,
+          "reserved_cny": 0.01298,
+          "reserved_micro": 12980,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 4.997,
+          "attempt": 2,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:32:10.766016+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bear",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1959,
+          "output_tokens": 2500,
+          "cost_cny": 0.011959,
+          "cost_micro": 11959,
+          "reserved_cny": 0.013,
+          "reserved_micro": 13000,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "length",
+          "duration_s": 10.835,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:32:21.618551+00:00"
+        },
+        {
+          "run_id": "4d-independent",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bear",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1959,
+          "output_tokens": 2500,
+          "cost_cny": 0.011959,
+          "cost_micro": 11959,
+          "reserved_cny": 0.013,
+          "reserved_micro": 13000,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "length",
+          "duration_s": 8.784,
+          "attempt": 2,
+          "peak": false,
+          "peak_source": "auto_clock",
+          "at": "2027-01-01T20:32:30.420474+00:00"
+        }
+      ],
+      "failures": [
+        {
+          "role": "bull",
+          "attempt": 1,
+          "reason": "finish_reason=length truncated"
+        },
+        {
+          "role": "bear",
+          "attempt": 1,
+          "reason": "finish_reason=length truncated"
+        },
+        {
+          "role": "bear",
+          "attempt": 2,
+          "reason": "finish_reason=length truncated"
+        }
+      ],
+      "budget_frozen": null,
+      "freeze_history": []
+    },
+    "result": null,
+    "error": "StageFailure: bear truncated twice; incomplete result must not enter chair",
+    "cap_cny": 1.0,
+    "within_cap": true
+  },
+  "balance_after": {
+    "is_available": true,
+    "balance_infos": [
+      {
+        "currency": "CNY",
+        "total_balance": "8.21",
+        "granted_balance": "0.00",
+        "topped_up_balance": "8.21"
+      }
+    ]
+  },
+  "finished_at": "2027-01-01T20:32:30.860052+00:00"
+}
