@@ -1,0 +1,195 @@
+--- STAGE4-4C-REMEDIATION-001/code/ledger.py	2027-01-01 18:26:46.495357596 +0000
++++ STAGE4-4C-REMEDIATION-002/code/ledger.py	2027-01-01 18:40:55.611398470 +0000
+@@ -29,6 +29,7 @@
+ import contextlib, copy, datetime, fcntl, hashlib, json, math, os, uuid
+ from decimal import Decimal, ROUND_HALF_UP
+ from common import normalize_research_key, parse_date_strict, is_peak_time
++from budget_guard import canonical_auth_bytes, ed25519_verify, AUTH_FIELDS
+ 
+ class BudgetExceeded(Exception): pass
+ class PricingError(Exception): pass
+@@ -51,7 +52,14 @@
+ def _from_micro(m): return m / MICRO
+ 
+ class Ledger:
+-    def __init__(self, config, run_id, store_path=None, research_key=None, now_fn=None):
++    def __init__(self, config, run_id, store_path=None, research_key=None, now_fn=None,
++                 trusted_identities=None, executor_id=None, audit_sink=None):
++        # 002 F1-2/F1-3: trusted identity registry {id:{role,public_key_hex}}
++        # and external audit sink are injected from protected config, never
++        # accepted from the authorization dict / caller at unfreeze time.
++        self.trusted_identities = trusted_identities or {}
++        self.executor_id = executor_id
++        self.audit_sink = audit_sink
+         self._now_fn = now_fn or (lambda: datetime.datetime.now(datetime.timezone.utc))
+         b = config.get("budget_cny") or {}
+         self.total_limit = _num(b.get("total_per_run"), "total_per_run")
+@@ -392,54 +400,134 @@
+ 
+ 
+     # ---- authorized unfreeze (4c remediation F1) ----
+-    @staticmethod
+-    def _append_freeze_audit(rec, event):
+-        """Append-only hash-chained freeze audit; entries never edited/deleted."""
++    def _append_freeze_audit(self, rec, event):
++        """Local hash chain (edit detection only, NOT proof against a
++        full rewrite) PLUS external signed audit sink anchor (002 F1-3).
++        The ledger stores only the sink receipt anchor; rewriting the
++        whole local chain cannot reproduce it."""
+         hist = rec.setdefault("freeze_history", [])
+         prev = hist[-1]["entry_hash"] if hist else "GENESIS"
+         body = {"seq": len(hist) + 1, "prev_hash": prev, **event}
+         body["entry_hash"] = hashlib.sha256(
+             json.dumps(body, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+-        hist.append(body); return body
++        hist.append(body)
++        if self.audit_sink is not None:
++            receipt = self.audit_sink.append(
++                {"research_key": self.research_key, **event,
++                 "local_entry_hash": body["entry_hash"]})
++            rec["audit_anchor"] = {"seq": receipt["seq"],
++                                   "entry_hash": receipt["entry_hash"]}
++        else:
++            rec["audit_anchor"] = None
++        return body
+ 
+-    def unfreeze_budget(self, authorization):
+-        """ONLY way to clear a freeze. Ordinary execution flow / operators
+-        have no other API: reserve() refuses while frozen, and directly
+-        editing the store breaks the hash chain (detectable).
+-        authorization must carry: authorization_id, authorizer_id (user or
+-        delegated approver), reviewer_id (independent reviewer, != authorizer
+-        and != executor), scope='budget_unfreeze', research_key matching this
+-        ledger, freeze_id matching the active freeze, reason, issued_at.
+-        Unfreezing NEVER resets total/role spent, entries, or research_key;
+-        the over-reservation entry and freeze record stay in history."""
+-        req = ("authorization_id", "authorizer_id", "reviewer_id", "scope",
+-               "research_key", "freeze_id", "reason", "issued_at")
+-        if not isinstance(authorization, dict) or any(not authorization.get(k) for k in req):
+-            raise BudgetExceeded(f"unfreeze refused: authorization missing fields {req}")
++    def _verify_signed_authorization(self, authorization):
++        """002 F1-2: authorization dict alone is NEVER trusted. Both
++        authorizer and reviewer must Ed25519-sign canonical_auth_bytes
++        with keys from the injected trusted registry; executor must be a
++        third, distinct registered identity and match this ledger's
++        executor. Forgery/impersonation without private keys fails."""
++        if not isinstance(authorization, dict):
++            raise BudgetExceeded("unfreeze refused: authorization not a dict")
++        missing=[k for k in AUTH_FIELDS if not authorization.get(k)]
++        if missing:
++            raise BudgetExceeded(f"unfreeze refused: missing fields {missing}")
+         if authorization["scope"] != "budget_unfreeze":
+             raise BudgetExceeded("unfreeze refused: scope must be budget_unfreeze")
+-        if authorization["authorizer_id"] == authorization["reviewer_id"]:
+-            raise BudgetExceeded("unfreeze refused: reviewer must differ from authorizer")
++        ids={k:authorization[k] for k in ("authorizer_id","reviewer_id","executor_id")}
++        if len(set(ids.values())) != 3:
++            raise BudgetExceeded("unfreeze refused: authorizer/reviewer/executor must be three distinct identities")
++        if not self.executor_id or authorization["executor_id"] != self.executor_id:
++            raise BudgetExceeded("unfreeze refused: executor_id does not match this ledger executor")
++        for field, role in (("authorizer_id","authorizer"),("reviewer_id","reviewer"),("executor_id","executor")):
++            ident=self.trusted_identities.get(ids[field])
++            if not ident or ident.get("role") != role:
++                raise BudgetExceeded(f"unfreeze refused: {field}={ids[field]!r} not a registered {role}")
+         if normalize_research_key(authorization["research_key"]) != self.research_key:
+-            raise BudgetExceeded("unfreeze refused: research_key mismatch (cannot unfreeze another budget)")
++            raise BudgetExceeded("unfreeze refused: research_key mismatch")
++        try:
++            issued=datetime.datetime.fromisoformat(authorization["issued_at"])
++            expires=datetime.datetime.fromisoformat(authorization["expires_at"])
++        except Exception:
++            raise BudgetExceeded("unfreeze refused: issued_at/expires_at not ISO timestamps")
++        if issued.tzinfo is None or expires.tzinfo is None:
++            raise BudgetExceeded("unfreeze refused: timestamps must carry timezone")
++        now=self._now_fn()
++        if expires <= issued or (expires-issued).total_seconds() > 7*86400:
++            raise BudgetExceeded("unfreeze refused: invalid/excessive validity window")
++        if now < issued or now > expires:
++            raise BudgetExceeded("unfreeze refused: authorization expired or not yet valid")
++        msg=canonical_auth_bytes(authorization)
++        for field, sig_field in (("authorizer_id","authorizer_signature"),("reviewer_id","reviewer_signature")):
++            pk_hex=self.trusted_identities[ids[field]].get("public_key_hex") or ""
++            sig_hex=authorization.get(sig_field) or ""
++            try:
++                ok=ed25519_verify(bytes.fromhex(pk_hex), msg, bytes.fromhex(sig_hex))
++            except Exception:
++                ok=False
++            if not ok:
++                raise BudgetExceeded(f"unfreeze refused: {sig_field} signature verification failed (forged/unsigned authorization)")
++    def verify_external_audit(self):
++        """002 F1-3 cross-check: external sink chain+signatures valid,
++        sink anchor equals ledger-stored anchor, and external
++        freeze/unfreeze events match local history event-for-event.
++        Local-only hash chain is edit detection, not anti-forgery."""
++        if self.audit_sink is None:
++            return False
++        rec=self._fresh()
++        if not self.verify_freeze_history():
++            return False
++        if not self.audit_sink.verify():
++            return False
++        if self.audit_sink.anchor() != rec.get("audit_anchor"):
++            return False
++        ext=[(e.get("event"),e.get("freeze_id"),e.get("local_entry_hash"))
++             for e in self.audit_sink.entries()
++             if e.get("research_key")==self.research_key]
++        loc=[(e.get("event"),e.get("freeze_id"),e.get("entry_hash"))
++             for e in rec.get("freeze_history",[])]
++        return ext==loc
++    def unfreeze_budget(self, authorization):
++        """ONLY way to clear a freeze; requires dual Ed25519 signatures
++        from registered authorizer+reviewer, distinct executor, scope/
++        research_key/freeze_id binding, validity window, anti-replay
++        (authorization_id+nonce consumed once, checked against ledger
++        AND external audit), and a verifiable external audit anchor.
++        Never resets spent/entries/research_key."""
++        self._verify_signed_authorization(authorization)
++        if self.audit_sink is None:
++            raise BudgetExceeded("unfreeze refused: no external audit sink configured (fail closed)")
++        if not self.verify_external_audit():
++            raise BudgetExceeded("unfreeze refused: external audit anchor verification failed (possible tampering)")
++        ext_used={e.get("authorization_id") for e in self.audit_sink.entries()}
++        if authorization["authorization_id"] in ext_used:
++            raise BudgetExceeded("unfreeze refused: authorization_id already used (replay)")
+         def fn(rec):
+-            frz = rec.get("budget_frozen")
++            frz=rec.get("budget_frozen")
+             if not frz: raise BudgetExceeded("unfreeze refused: budget is not frozen")
+             if frz.get("freeze_id") != authorization["freeze_id"]:
+                 raise BudgetExceeded("unfreeze refused: freeze_id mismatch (stale authorization)")
+-            spent_before = rec["total_spent_micro"]
+-            audit = self._append_freeze_audit(rec, {
+-                "event": "unfrozen", "freeze_id": frz["freeze_id"],
+-                "authorization_id": authorization["authorization_id"],
+-                "authorizer_id": authorization["authorizer_id"],
+-                "reviewer_id": authorization["reviewer_id"],
+-                "reason": authorization["reason"],
+-                "issued_at": authorization["issued_at"],
+-                "at": _now().isoformat(),
+-                "total_spent_micro_at_unfreeze": spent_before,
+-                "note": "cumulative spent/entries/research_key NOT reset"})
++            used=rec.setdefault("used_authorization_ids",[])
++            nonces=rec.setdefault("used_authorization_nonces",[])
++            if authorization["authorization_id"] in used or authorization["nonce"] in nonces:
++                raise BudgetExceeded("unfreeze refused: authorization replay")
++            spent_before=rec["total_spent_micro"]
++            audit=self._append_freeze_audit(rec,{
++                "event":"unfrozen","freeze_id":frz["freeze_id"],
++                "authorization_id":authorization["authorization_id"],
++                "authorizer_id":authorization["authorizer_id"],
++                "reviewer_id":authorization["reviewer_id"],
++                "executor_id":authorization["executor_id"],
++                "nonce":authorization["nonce"],
++                "reason":authorization["reason"],
++                "issued_at":authorization["issued_at"],
++                "expires_at":authorization["expires_at"],
++                "at":_now().isoformat(),
++                "total_spent_micro_at_unfreeze":spent_before,
++                "note":"dual-signed authorization; cumulative spent/entries/research_key NOT reset"})
++            used.append(authorization["authorization_id"]); nonces.append(authorization["nonce"])
+             del rec["budget_frozen"]
+-            assert rec["total_spent_micro"] == spent_before
++            assert rec["total_spent_micro"]==spent_before
+             return audit
+         return self._atomic(fn)
+ 

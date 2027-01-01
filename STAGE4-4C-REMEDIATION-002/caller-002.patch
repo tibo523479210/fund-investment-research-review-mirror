@@ -1,0 +1,138 @@
+--- STAGE4-4C-REMEDIATION-001/code/per_request_caller.py	2027-01-01 18:26:46.495573810 +0000
++++ STAGE4-4C-REMEDIATION-002/code/per_request_caller.py	2027-01-01 18:40:10.956960338 +0000
+@@ -1,24 +1,22 @@
+-"""4c remediation F1/F2: per-actual-request budget reservation Caller.
++"""002: per-actual-request Caller with token upper bound + hard-cap gate.
+ 
+-Root cause fixed: previously ONE reservation (sized for one request:
+-est_input=len(prompt+package), est_output=max_out) covered a Caller that
+-could internally issue a SECOND actual HTTP request (schema rerun) and
+-aggregate both usages into that single settlement; the FORMAT suffix the
+-Caller appends was also absent from the input estimate. Actual cost could
+-therefore exceed the reservation and freeze the ledger.
+-
+-Rules now:
+-- Every actual HTTP request reserves BEFORE sending, sized on the EXACT
+-  full text sent (incl. format suffix) + max_output_tokens, and settles
+-  separately with its own usage. Schema rerun = new reservation.
+-- If reservation is refused (budget/frozen), the request is NOT sent.
+-- max_output_tokens received from orchestrator is forwarded as the
+-  provider field max_tokens (parameter-driven, never hardcoded);
+-  build_payload() is pure/local so tests can verify the exact HTTP body
+-  without any real API call. Provider-side enforcement remains a
+-  provider claim; see REPORT (finish_reason=length at exactly 2500 in 4c
+-  records is observational evidence, not a guarantee)."""
+-import json
++F1-1: reserve sized by input_token_upper_bound(exact full text incl.
++format suffix + schema-rerun prompt) -- UTF-8 byte bound + declared
++template overhead, never len(text) characters passed off as tokens.
++Unknown overhead / unencodable text / bound above configured input cap
++=> refuse before reserve, zero send.
++F1-4: reservation uses PEAK pricing always (worst case). Even so, if
++the provider ignores max_tokens, one request's actual cost can exceed
++its reservation and, in the worst case, the global CNY 1 limit;
++post-hoc freeze does NOT prevent that. Absolute cap therefore cannot
++be guaranteed by this architecture alone. Safe refusal: a real send
++requires a fresh provider-side hard-cap attestation (prepaid balance /
++subkey quota / provider spend limit) whose cap <= current remaining
++budget. Without it, refuse to send. Stub transports in tests supply a
++synthetic attestation; that does not prove any real provider cap.
++"""
++import datetime, json
++from budget_guard import input_token_upper_bound, TokenBoundError
+ 
+ def build_payload(model, full_text, max_output_tokens):
+     if not isinstance(max_output_tokens, int) or max_output_tokens <= 0:
+@@ -26,15 +24,60 @@
+     return {"model": model, "messages": [{"role": "user", "content": full_text}],
+             "max_tokens": max_output_tokens, "stream": False}
+ 
++class HardCapRefused(Exception):
++    pass
++
+ class PerRequestCaller:
+-    """transport(payload)->provider_json injected (real HTTP or stub)."""
+-    def __init__(self, ledger, transport, model="deepseek-flash", format_suffix=None):
++    def __init__(self, ledger, transport, model="deepseek-flash",
++                 format_suffix=None, template_overhead_tokens=None,
++                 max_input_token_bound=10000, provider_hard_cap=None,
++                 now_fn=None):
+         self.ledger, self.transport, self.model = ledger, transport, model
+         self.format_suffix = format_suffix or {}
++        self.template_overhead_tokens = template_overhead_tokens
++        self.max_input_token_bound = max_input_token_bound
++        self.provider_hard_cap = provider_hard_cap
++        self._now_fn = now_fn or (lambda: datetime.datetime.now(datetime.timezone.utc))
+         self.actual_requests = 0; self.records = []
++    def _check_hard_cap(self):
++        cap = self.provider_hard_cap
++        if not isinstance(cap, dict):
++            raise HardCapRefused(
++                "no provider-side hard-cap attestation; absolute budget "
++                "cap cannot be guaranteed if provider ignores max_tokens; "
++                "refusing to send (fail closed)")
++        if cap.get("type") not in ("prepaid_balance", "subkey_quota",
++                                   "provider_spend_limit"):
++            raise HardCapRefused(f"unknown hard-cap type {cap.get('type')!r}; refusing")
++        cap_micro = cap.get("cap_micro")
++        if not isinstance(cap_micro, int) or cap_micro <= 0 or not cap.get("evidence_ref"):
++            raise HardCapRefused("hard-cap attestation incomplete; refusing")
++        try:
++            verified = datetime.datetime.fromisoformat(cap["verified_at"])
++        except Exception:
++            raise HardCapRefused("hard-cap verified_at invalid; refusing")
++        if verified.tzinfo is None:
++            raise HardCapRefused("hard-cap verified_at must carry timezone; refusing")
++        age_s = (self._now_fn() - verified).total_seconds()
++        if age_s < 0 or age_s > 86400:
++            raise HardCapRefused("hard-cap attestation stale (>24h); refusing")
++        remaining_micro = int(round(self.ledger.remaining() * 1_000_000))
++        if cap_micro > remaining_micro:
++            raise HardCapRefused(
++                f"provider hard cap {cap_micro} micro > remaining budget "
++                f"{remaining_micro} micro; refusing to send")
+     def _once(self, role, full_text, max_output_tokens):
+-        # reserve on EXACT text to be sent, before any request
+-        rid = self.ledger.reserve(role, max(1, len(full_text)), max_output_tokens)
++        # F1-1 bound first (refuses unknown overhead/unencodable), then
++        # F1-4 hard-cap gate, then peak-priced reservation; any refusal
++        # happens BEFORE transport is touched.
++        est_input = input_token_upper_bound(full_text,
++                                            self.template_overhead_tokens)
++        if est_input > self.max_input_token_bound:
++            raise TokenBoundError(
++                f"input token upper bound {est_input} > cap "
++                f"{self.max_input_token_bound}; refusing to send")
++        self._check_hard_cap()
++        rid = self.ledger.reserve(role, est_input, max_output_tokens, peak=True)
+         payload = build_payload(self.model, full_text, max_output_tokens)
+         self.actual_requests += 1
+         try:
+@@ -47,9 +90,11 @@
+             rid, role, model=out.get("model", self.model),
+             input_tokens=usage.get("prompt_tokens", 0),
+             output_tokens=usage.get("completion_tokens", 0),
+-            finish_reason=out["choices"][0].get("finish_reason") or "stop")
++            finish_reason=out["choices"][0].get("finish_reason") or "stop",
++            peak=True)
+         rec = {"role": role, "payload_max_tokens": payload["max_tokens"],
+-               "usage": usage, "cost_cny": entry["cost_cny"],
++               "est_input_token_bound": est_input, "usage": usage,
++               "cost_cny": entry["cost_cny"],
+                "over_reservation_cny": entry["over_reservation_cny"]}
+         self.records.append(rec); return out, rec
+     @staticmethod
+@@ -67,13 +112,11 @@
+         structured = self._parse(text) if role in ("audit", "risk", "chair") else None
+         finish = out["choices"][0].get("finish_reason") or "stop"
+         if role in ("audit", "risk", "chair") and structured is None and finish != "length":
+-            # schema rerun: SEPARATE reservation+settlement (never aggregated)
+             out2, _ = self._once(role, full + "\n\n上次输出不是合法JSON。只输出JSON对象。",
+                                  max_output_tokens)
+             text = out2["choices"][0]["message"].get("content", "")
+             structured = self._parse(text)
+             finish = out2["choices"][0].get("finish_reason") or "stop"
+-        # usage fields report LAST request only; ledger holds per-request entries
+         last = self.records[-1]["usage"]
+         return {"text": text, "structured": structured,
+                 "input_tokens": last.get("prompt_tokens", 0),

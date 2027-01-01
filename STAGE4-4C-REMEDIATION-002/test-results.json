@@ -1,0 +1,87 @@
+[
+  {
+    "name": "A1 字节上界覆盖长英文/中文/混合/特殊字符",
+    "passed": true,
+    "detail": "{'long_en': {'chars': 20000, 'utf8_bytes': 20000, 'bound': 20256}, 'cjk': {'chars': 8000, 'utf8_bytes': 24000, 'bound': 24256}, 'mixed': {'chars': 10000, 'utf8_bytes': 14000, 'bound': 14256}, 'special': {'chars': 9500, 'utf8_bytes': 16000, 'bound': 16256}}"
+  },
+  {
+    "name": "A2 overhead未知/代理字符/超输入上限拒绝且零发送",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "A3 Schema重跑逐请求上界预留不冻结",
+    "passed": true,
+    "detail": "[6777, 6832]"
+  },
+  {
+    "name": "B1 硬顶absent拒绝零发送",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "B1 硬顶over_remaining拒绝零发送",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "B1 硬顶stale拒绝零发送",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "B2 服务商无视max_tokens时单请求可破¥1(事后冻结非事前防超)",
+    "passed": true,
+    "detail": "spent=4.2105"
+  },
+  {
+    "name": "C1 伪造/冒用/身份重合/过期/篡改授权全拒",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "C2 双签合规解冻成功且不重置+外部审计可核",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "C3 重放旧授权/同id同nonce全拒,新授权可解冻",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "name": "D 修改本地记录:外部核对失败且解冻被拒",
+    "passed": true,
+    "detail": "local_chain_ok=False external_ok=False"
+  },
+  {
+    "name": "D 删除本地记录:外部核对失败且解冻被拒",
+    "passed": true,
+    "detail": "local_chain_ok=True external_ok=False"
+  },
+  {
+    "name": "D 重写整条本地哈希链:外部核对失败且解冻被拒",
+    "passed": true,
+    "detail": "local_chain_ok=True external_ok=False"
+  },
+  {
+    "name": "D 修改外部记录:外部核对失败且解冻被拒",
+    "passed": true,
+    "detail": "local_chain_ok=True external_ok=False"
+  },
+  {
+    "name": "D 删除外部尾部:外部核对失败且解冻被拒",
+    "passed": true,
+    "detail": "local_chain_ok=True external_ok=False"
+  },
+  {
+    "name": "D 无密钥重写外部链:外部核对失败且解冻被拒",
+    "passed": true,
+    "detail": "local_chain_ok=True external_ok=False"
+  },
+  {
+    "name": "D注 重写本地链可骗过本地校验(普通哈希链非防伪造)",
+    "passed": true,
+    "detail": ""
+  }
+]
