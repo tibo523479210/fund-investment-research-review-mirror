@@ -1,0 +1,36 @@
+{
+  "passed": 6,
+  "total": 6,
+  "results": [
+    {
+      "name": "F5 provider usage>max_tokens recorded+freeze+next zero-send",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "F5 repeat/expired evidence refused when cap>remaining or expired",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "F5 concurrent process reservations capped at role limit (8 procs x10)",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "F5 crash after reserve: orphaned occupies, TTL sweep recovers",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "F5 crash during transport: reservation orphaned-held, budget not freed",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "F5 concurrent unfreeze x6 same auth: exactly one wins, replay refused",
+      "ok": true,
+      "error": ""
+    }
+  ]
+}
