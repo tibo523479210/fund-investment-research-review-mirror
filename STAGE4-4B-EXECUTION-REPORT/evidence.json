@@ -1,0 +1,40 @@
+{
+ "retrieval_date": "2027-01-02",
+ "nav": {
+  "source": "efunds official CDN static files",
+  "rows_3y": 728,
+  "range": [
+   "20240102",
+   "20261231"
+  ],
+  "unit_eq_accum_rows": 728,
+  "weekend_anomaly": "20240630 Sunday row duplicates 20240628 NAV 1.3571 ret 0.0",
+  "dup": 0,
+  "return_recompute_max_err_pp": 0.005,
+  "annual_returns_pct": {
+   "2024": 16.3805,
+   "2025": 19.7694,
+   "2026": -10.9181
+  },
+  "q3_2026_check": "20260630 2.0132 -> 20260930 1.7943 = -10.873% matches Q3 report -10.87%",
+  "raw_sha256": {
+   "nav_all.js": "50d9df3845ff248ec92524feeb99130fd72374a31c6d75534d5f8f3a060521d9",
+   "nav_1y.js": "ff6d5f84dbfb7ebbb99285adf9f81e363dc7cf0c92d56773007c1bd29e3f8cff"
+  }
+ },
+ "penetration_top10_coverage_pct_of_110020_nav": {
+  "2025-12-31": 21.24,
+  "2026-03-31": "missing 510310 Q1 report CDN 502",
+  "2026-06-30": 21.87,
+  "2026-09-30": 21.03
+ },
+ "benchmark": {
+  "formula": "95%*CSI300 return + 5%*after-tax demand deposit rate",
+  "deposit_rate_pct": 0.35,
+  "deposit_annual_contrib_pp": 0.0175,
+  "disclosed_q3_2026_benchmark_return_pct": -11.88,
+  "index_daily_series": "BLOCKED authorization: CSIndex licensing required, not bulk-collected/redistributed"
+ },
+ "model_calls": 0,
+ "cost_cny": 0
+}
