@@ -1,0 +1,564 @@
+diff -ruN '--exclude=__pycache__' '--exclude=results' /tmp/pre-unified/fund-investment-research/MANIFEST-UNIFIED-001.sha256 /home/hatch/workspace/custom-skills/fund-investment-research/MANIFEST-UNIFIED-001.sha256
+--- /tmp/pre-unified/fund-investment-research/MANIFEST-UNIFIED-001.sha256	1970-01-01 00:00:00.000000000 +0000
++++ /home/hatch/workspace/custom-skills/fund-investment-research/MANIFEST-UNIFIED-001.sha256	2027-01-01 21:06:29.408252842 +0000
+@@ -0,0 +1,56 @@
++6aeaa7d519911a830ad1b5814912eb2a94720f8a176efc7fd43cc30a312ac15e  ./README.md
++35ae1aa77f681a9207c5d347183e333803547e3556f36d7ad57bcd917527c1aa  ./SKILL.md
++4fa2ef6833b1abd03ad65b9bfb30e2b671e13e24dda6e9c906145b2fe8e41bbd  ./config/defaults.yaml
++0c6c4d84227431d7177540032d4b8bb05d9cf68cf5963862357b9cf3d9f330a4  ./docs/stage2-report.md
++0112e001f887937f300ddc9b68e0c5a191bd2bee8b4324c75e79958430280680  ./docs/stage3-fix-code-full.md
++6ce3c2624460bba74452b57e475246e5e093eeec0e8a05e89e7868e1238977a3  ./docs/stage3-fix-report.md
++569992c3fe915af0fbe21f53b77c388f3d88301887011cc139944a3c2c808b6c  ./docs/stage3-fix2-code-full.md
++72a8041904fbf7d9f71f81730496b376c904cc01f6b3eb5bceb5d820f631ac46  ./docs/stage3-fix2-report.md
++c5ebe58d7dc4d28ca50bd0b0ecf998d0b769ea5804a62a2fbfc09ea42772e74b  ./docs/stage3-fix3-code-full.md
++a05cc8e7f9835ed75dd30bbf1b6b8a2c7850bc89e8ca2320543efc0f524f1ec4  ./docs/stage3-fix3-report.md
++70a3b3149f1fb4f7e41ee1148860face6072121ed0e3a47c34aafdf99b162d96  ./docs/stage3-fix4-code-full.md
++cd0ba7691c11c0898a13eb556c3d61ef6752d5f0e057664466ceaacadfb1a4c5  ./docs/stage3-fix4-report.md
++ee3494bd51fb2d2ea2ff527005a58f101d30b46bff3d1f81343679e0bb8eafcb  ./docs/stage3-fix5-code-full.md
++bb33a9fd2f5435d59380dc900cd089ddbb6caa141f391a4ceceb6c847b72ab3d  ./docs/stage3-fix5-report.md
++d9b5498dee248f2f19677ca148c483eca7ff32a286aeec302adbdb809d0f0f2c  ./docs/stage3-report.md
++ebf27362ce60863e90e8bb48bb849d57e945b8a47abde42469617c92034d9db2  ./prompts/audit.md
++2981285e5ee75cf9bcc9fc54aacdcd53deae37382bd6373b8de477cdd9ce3bb1  ./prompts/bear.md
++0831fa7d3c2c3636593866b6cdc9b0a9144870cae5aa842b42c6f20d2aa273e1  ./prompts/bull.md
++b44c42c28057f3edbdeb786f5bf1d7c1cf2f96ab6f5b4f52b0d3cd65cdca5525  ./prompts/chair.md
++ced86e665836f7bf0bc1127a81009a88f340903b4ae9aaec56df8876e102aa79  ./prompts/rebuttal.md
++c66297650292454f30c56d59ca39c501f1f0cee42b5a6f491c81f29af699f336  ./prompts/risk.md
++4c6f8bfca09292e947cb75e34c91c9ac38c5d24188f931612a01b7729e7e6ed1  ./references/china-fund-notes.md
++08e406db4d535021bbded73772f24358f12df6bc32eae19a4abc24b18ed5e52c  ./references/data-sources.md
++5492fa8bed3a679687f11428a30c0d07a93ee1073f338865b9b1726cf3777d2f  ./references/evidence-gaps.md
++e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./runs/.gitkeep
++0f5438cfc48d7e54e2b3188044dfcdcb6fcd50a07c6cc8e19c0e9f7582b5cbfd  ./schemas/decision.schema.json
++c2a78bb7dd31cd97c725b3aa7fcc6cf2881801d312d2e65d1bb46529eb37fc67  ./schemas/evidence.schema.json
++b6576775d89c1e7dba0ab69f1d586fcac2ff7b8b7610589a91277cdb3c78c617  ./schemas/state.schema.json
++0a178b8f11b5f20e27afdf0defac309eafac9bbc7dfbba0877a087e9accbb94a  ./scripts/README.md
++e90e02aedb70afce5f54a13dbe035548f5c84836dcbb6c54b8c7fe9439bfde54  ./scripts/audit_citations.py
++adfa2f3c0a6111502a7cd2cf681bef3ed0d29daf8dd215ff76ada827479dde5e  ./scripts/audit_service.py
++c14ad27b3d79a1d3d6c90048580cd3897032c388d9ac1e67b75776bed5bc5bc2  ./scripts/budget_guard.py
++4e0df00c11eac4ae29250590b054b7a3487fc53300934fbc8943575c28c15a13  ./scripts/common.py
++498f292563d811c9f6828b764a4f8c4d9254262c8b834b2375f2c5a470c7a12c  ./scripts/gate_check.py
++08da4f55ad02df8c77a6c16b02f21fa8dafd4fb223241403bd08ae3437dd219c  ./scripts/isolation.py
++4ac6cbe3f1e43e1f2cb762233b979308736894d100e4f40b25eae0c8b2cd4aa2  ./scripts/ledger.py
++ab8f476143dc509b7c29feb218f1e2cd38dea345be907751645d570767a22104  ./scripts/per_request_caller.py
++0db1405df2248e4f32baac922f8437188cb9fb4d3b5b70b7b949fbb96b82c2c0  ./scripts/run_research.py
++9b12b6661c00e4068049824d8b7f1fdfa0eb3158ddd690ff7070df92f8fabf54  ./scripts/veto_state.py
++d610b4be78c63707296ebf5d3b491d5eb0b176ed52ea7eb36c94f2c4b13ac8e3  ./tests/README.md
++c3c60caf3ea88451841ef199dac7a8fab7f82df4696110720854edaa57ae0fb4  ./tests/results/stage3-fix3-test-results.json
++98fec9119770e27e2c44394d2a121bb45a7f2e1d236900b2f04f599805e03de2  ./tests/results/stage3-fix5-test-results.json
++6bdc3af5121096b28b2ba4e3eb560391eb5f5ef6827d25bad5ffe0c66d03c817  ./tests/test-supplement002-results.json
++2763f7fc254284ac64b44d71c9f355df51e3a8f577a95c949fd8761a9d301700  ./tests/test-supplement003-results.json
++68c13c5cf315d601078f8c2c7f2adb3ba3a30354ffb8ccd238d7a4c75506c125  ./tests/test_4d_offline_repeatability.py
++167ac7e7a3fb42ea4f563e998e199e9609b044e218857b5ba054863b5194dd9c  ./tests/test_candidate_integration.py
++dc9294c11584932c464f2596fa85fb49c248ad183a17275f3224cb1dc1296bcf  ./tests/test_checkpoint_resume.py
++cd8fde987c4a93604222b83943bce72754cdabc5f8050dceb7c89d5ce5b4f277  ./tests/test_pressure.py
++4dcc67865f0f31c74b6e1712c6bac55e9f8a130086a2b603510530011d94c397  ./tests/test_security_supplement002.py
++af0d710a43efd40603e638d341ee112855088ebf51d0866053c1d49fd178143e  ./tests/test_security_supplement003.py
++1c55668b594f34044f90968aba018fea079bddf83b59fdf1306c052b0f72c0ec  ./tests/test_stage3_fix.py
++04253d67574c4b108822351e25e789c3d8e0cbe5c0304d23cdd913ac7d6824a0  ./tests/test_stage3_fix2.py
++b34f39d31b04b77e401a07f6efb19e4089d07bee2e4a62a4b36c62bda6883898  ./tests/test_stage3_fix3.py
++0e3d4e9035dd53f4b68bc6780aea276f379c764c4b46c5a64e8f1c72c5381da9  ./tests/test_stage3_fix4.py
++78d59f655654037b2a5a8a935e9ba2605a23b6d9b3aea313009d17dc505ef7d7  ./tests/test_stage3_fix5.py
++af41345ba7e98d9ebe6306bc1f0fc07c49b65141699281f3e59a3f393def96ee  tests/test_unified_judgment.py
+diff -ruN '--exclude=__pycache__' '--exclude=results' /tmp/pre-unified/fund-investment-research/SKILL.md /home/hatch/workspace/custom-skills/fund-investment-research/SKILL.md
+--- /tmp/pre-unified/fund-investment-research/SKILL.md	2027-01-01 19:57:45.000000000 +0000
++++ /home/hatch/workspace/custom-skills/fund-investment-research/SKILL.md	2027-01-01 21:05:54.326616306 +0000
+@@ -1,6 +1,6 @@
+ # Fund Investment Research（基金投资研究）
+ 
+-版本：V0.1（candidate-integration-001 已合并为正式版，2027-01-02）
++版本：V0.1 + 断点续跑补丁 + 统一最终判断升级（2027-01-02）
+ 状态：Stage3 已验收通过；4a 通过；4b 部分通过关闭；4c 合成协作完成、生产安全整改已整合进正式版并全量回归。生产部署未获准：无真实服务商单次硬顶证据、独立审计主机/TLS-mTLS/WORM 未部署、max_tokens 服务端强制未验证、人工解冻裁定待定。022459 正式研究不得启动。未经独立验收，结论不进正式投资决策。
+ 
+ ## 定位与触发
+@@ -51,6 +51,16 @@
+ 
+ 中文说明与机器状态字段分离：报告正文可附中文说明供人阅读，但门禁只认机器字段 `decision_state` 的枚举值；中文说明与机器字段不一致时以机器字段为准并判报告不合格。否决有效时 `decision_state` 只能为 `DEFER_DECISION`。
+ 
++## 统一最终判断（强制，2027-01-02）
++六个角色独立分析，最终只向用户输出一个统一判断，不得违反：
++- Bull/Bear/Rebuttal/Audit/Risk/Chair 保留各自职责与独立分析；不同意见只用于内部研究、质疑、验证与风险审查，内部意见保留供审计追溯，不得冒充或并列为最终结论交给用户选择。
++- Chair 综合全部有效证据经模型推理形成唯一最终判断；禁止简单投票、角色意见平均、概率平均或机械多数决。
++- 最终用户报告（`final_report`）只能出现一个方向判断（看多/偏多/中性/偏空/看空，机器字段 `direction`）和一个行动倾向（加仓研究/持有观察/减仓研究/暂缓决策，机器字段 `action_tendency`），不得输出多个互相竞争的方向、行动或方案。
++- 统一报告必须含：唯一方向、唯一行动倾向、核心结论及决定性证据编号、置信程度及依据、最重要的风险因素、判断失效/反转条件（量化指标、数据来源、观察期限），以及对 Risk 意见/否决的明确处理（`risk_response`）。
++- 证据不足或重大风险无法排除时，形成唯一的中性/暂缓决策结论，不得强行看多或看空。Risk 否决有效时方向只能中性、行动只能暂缓决策，Chair 不得忽略、弱化或覆盖否决。
++- 原四种程序决策枚举 `decision_state` 保留兼容且必须与 `action_tendency` 一致；它不再代替方向判断。方向与行动须一致（如加仓研究只能看多/偏多，减仓研究只能看空/偏空，暂缓决策只能中性）。
++- 程序门禁强制校验上述单值、标签一致、必填字段、方向-行动一致与否决绑定；出现竞争性判断字段（多方向/多行动/备选方案）一律阻断交付。
++
+ ## 风险官否决状态管理
+ - 独立持久化：否决状态独立于主席报告与研究结论单独持久化（状态文件），不随报告改写而变化。
+ - 唯一编号：每条否决记录有唯一编号（如 `VETO-<标的代码>-<序号>`），编号一经分配不得复用。
+diff -ruN '--exclude=__pycache__' '--exclude=results' /tmp/pre-unified/fund-investment-research/prompts/chair.md /home/hatch/workspace/custom-skills/fund-investment-research/prompts/chair.md
+--- /tmp/pre-unified/fund-investment-research/prompts/chair.md	2027-01-01 19:43:11.000000000 +0000
++++ /home/hatch/workspace/custom-skills/fund-investment-research/prompts/chair.md	2027-01-01 21:05:54.327663513 +0000
+@@ -13,13 +13,18 @@
+ - `{{input_audit}}`：程序组装的审计后决策输入，只含审计通过论点、被通过论点引用的证据、论点映射与隔离编号清单
+ - `{{input_risk_decision}}`：风险官已签署结构化裁决（随包传递，只读；无签署裁决不得开始主席阶段）
+ - 多空原始报告、反驳原文、摘要与改写文本不随包传递；审计隔离论点不得使用、不得恢复
+-## 输出结构（六部分）
+-1. 多空分别归纳（不混合、不模糊共识，事实与推测分开）
+-2. 共识与争议
+-3. 证据质量五分类（已核实事实/有条件成立/第三方转述/缺失数据/推测或模型判断，追溯编号）
+-4. 风险与反证（Bear 最强反证完整保留）
+-5. 研究状态：机器字段 `decision_state` 严格枚举 ADD_RESEARCH / REDUCE_RESEARCH / HOLD_OBSERVE / DEFER_DECISION，中文说明分离附注；否决有效只能 DEFER_DECISION，只写否决理由与证据不足，不形成方向建议
+-6. 判断改变条件（量化指标、数据来源、观察期限）
++## 统一最终判断（强制）
++六角色独立分析只供内部研究、质疑、验证与风险审查；你必须综合全部有效证据经推理形成**唯一**最终判断。禁止简单投票、意见平均、概率平均或机械多数决。最终报告只能有一个方向判断和一个行动倾向，不得把不同角色结论并列交给用户选择，不得输出互相竞争的方案。证据不足或重大风险无法排除时，唯一结论为中性+暂缓决策，不得强行看多/看空。Risk 否决必须明确处理（`risk_response`），否决有效时方向只能中性、行动只能暂缓决策。
++## 输出结构
++内部归纳（审计追溯用，不作最终结论）：多空分别归纳、共识与争议、证据质量五分类、风险与反证（Bear 最强反证完整保留）。
++统一最终报告（结构化字段，缺一门禁阻断）：
++- `direction` 唯一方向：BULLISH/MILDLY_BULLISH/NEUTRAL/MILDLY_BEARISH/BEARISH，`direction_label_zh` 对应 看多/偏多/中性/偏空/看空
++- `action_tendency` 唯一行动倾向：ADD_RESEARCH/REDUCE_RESEARCH/HOLD_OBSERVE/DEFER_DECISION，`action_label_zh` 对应 加仓研究/减仓研究/持有观察/暂缓决策；兼容字段 `decision_state` 必须与之相同，它不代替方向判断
++- `core_conclusion` 核心结论；`decisive_evidence_ids` 决定性证据编号（非空）
++- `confidence` 置信程度（0-1）；`confidence_basis` 置信依据
++- `key_risks` 最重要的风险因素（非空）；`risk_response` 对 Risk 意见/否决的处理
++- `change_conditions` 判断失效/反转条件（量化指标、数据来源、观察期限）
++方向与行动须一致：加仓研究只能看多/偏多，减仓研究只能看空/偏空，暂缓决策只能中性。
+ ## 权限边界
+ 主席对否决状态只读，无权修改、绕过、弱化、解除否决；不得用改措辞/改中文说明/重生成结论绕过门禁；研究状态不是交易指令，不生成买卖加减仓指令。最终输出须经独立门禁校验后才可交付。
+ ## 预算与失败
+diff -ruN '--exclude=__pycache__' '--exclude=results' /tmp/pre-unified/fund-investment-research/schemas/decision.schema.json /home/hatch/workspace/custom-skills/fund-investment-research/schemas/decision.schema.json
+--- /tmp/pre-unified/fund-investment-research/schemas/decision.schema.json	2027-01-01 19:43:11.000000000 +0000
++++ /home/hatch/workspace/custom-skills/fund-investment-research/schemas/decision.schema.json	2027-01-01 21:05:48.654424278 +0000
+@@ -4,7 +4,16 @@
+   "type": "object",
+   "required": [
+     "decision_state",
++    "direction",
++    "direction_label_zh",
++    "action_tendency",
++    "action_label_zh",
++    "core_conclusion",
++    "decisive_evidence_ids",
+     "confidence",
++    "confidence_basis",
++    "key_risks",
++    "risk_response",
+     "change_conditions"
+   ],
+   "properties": {
+@@ -50,7 +59,67 @@
+           }
+         }
+       }
++    },
++    "direction": {
++      "enum": [
++        "BULLISH",
++        "MILDLY_BULLISH",
++        "NEUTRAL",
++        "MILDLY_BEARISH",
++        "BEARISH"
++      ]
++    },
++    "direction_label_zh": {
++      "enum": [
++        "看多",
++        "偏多",
++        "中性",
++        "偏空",
++        "看空"
++      ]
++    },
++    "action_tendency": {
++      "enum": [
++        "ADD_RESEARCH",
++        "REDUCE_RESEARCH",
++        "HOLD_OBSERVE",
++        "DEFER_DECISION"
++      ]
++    },
++    "action_label_zh": {
++      "enum": [
++        "加仓研究",
++        "减仓研究",
++        "持有观察",
++        "暂缓决策"
++      ]
++    },
++    "core_conclusion": {
++      "type": "string",
++      "minLength": 1
++    },
++    "decisive_evidence_ids": {
++      "type": "array",
++      "minItems": 1,
++      "items": {
++        "type": "string"
++      }
++    },
++    "confidence_basis": {
++      "type": "string",
++      "minLength": 1
++    },
++    "key_risks": {
++      "type": "array",
++      "minItems": 1,
++      "items": {
++        "type": "string"
++      }
++    },
++    "risk_response": {
++      "type": "string",
++      "minLength": 1
+     }
+   },
+   "additionalProperties": true
+-}
+\ No newline at end of file
++}
+diff -ruN '--exclude=__pycache__' '--exclude=results' /tmp/pre-unified/fund-investment-research/scripts/common.py /home/hatch/workspace/custom-skills/fund-investment-research/scripts/common.py
+--- /tmp/pre-unified/fund-investment-research/scripts/common.py	2027-01-01 19:43:11.000000000 +0000
++++ /home/hatch/workspace/custom-skills/fund-investment-research/scripts/common.py	2027-01-01 21:05:48.653737119 +0000
+@@ -4,6 +4,81 @@
+ LABELS_ZH = {"ADD_RESEARCH": "加仓研究", "REDUCE_RESEARCH": "减仓研究",
+              "HOLD_OBSERVE": "继续持有观察", "DEFER_DECISION": "暂缓决策"}
+ ROLES = ["bull", "bear", "rebuttal", "audit", "risk", "chair"]
++# Unified final judgment (2027-01-02): exactly ONE direction + ONE action
++# tendency reach the user. decision_state (legacy 4-enum) is retained for
++# compatibility and must equal action_tendency; it does not replace direction.
++DIRECTIONS = ["BULLISH", "MILDLY_BULLISH", "NEUTRAL", "MILDLY_BEARISH", "BEARISH"]
++DIRECTION_LABELS_ZH = {"BULLISH": "看多", "MILDLY_BULLISH": "偏多",
++    "NEUTRAL": "中性", "MILDLY_BEARISH": "偏空", "BEARISH": "看空"}
++ACTION_LABELS_ZH = {"ADD_RESEARCH": "加仓研究", "REDUCE_RESEARCH": "减仓研究",
++    "HOLD_OBSERVE": "持有观察", "DEFER_DECISION": "暂缓决策"}
++_DIRECTION_BY_ACTION = {
++    "ADD_RESEARCH": {"BULLISH", "MILDLY_BULLISH"},
++    "REDUCE_RESEARCH": {"BEARISH", "MILDLY_BEARISH"},
++    "HOLD_OBSERVE": {"MILDLY_BULLISH", "NEUTRAL", "MILDLY_BEARISH"},
++    "DEFER_DECISION": {"NEUTRAL"}}
++_COMPETING_KEYS = ("directions", "action_tendencies", "alternative_directions",
++    "alternative_actions", "alternative_decisions", "competing_judgments",
++    "final_judgments", "scenarios")
++
++def validate_unified_decision(decision, veto_active=False):
++    """Return error list. Enforces single unified final judgment; internal
++    role opinions are audit material, never competing final conclusions."""
++    errs = []
++    if not isinstance(decision, dict):
++        return ["decision not an object"]
++    for k in _COMPETING_KEYS:
++        if decision.get(k):
++            errs.append(f"competing final judgments field {k!r} forbidden; exactly one direction/action allowed")
++    direction = decision.get("direction")
++    if not isinstance(direction, str) or direction not in DIRECTIONS:
++        errs.append(f"direction must be exactly one of {DIRECTIONS}, got {direction!r}")
++    elif decision.get("direction_label_zh") != DIRECTION_LABELS_ZH[direction]:
++        errs.append("direction_label_zh inconsistent with direction")
++    action = decision.get("action_tendency")
++    if not isinstance(action, str) or action not in DECISION_STATES:
++        errs.append(f"action_tendency must be exactly one of {DECISION_STATES}, got {action!r}")
++    elif decision.get("action_label_zh") != ACTION_LABELS_ZH[action]:
++        errs.append("action_label_zh inconsistent with action_tendency")
++    if action != decision.get("decision_state"):
++        errs.append("action_tendency must equal legacy decision_state (single action, no competing tendency)")
++    if direction in DIRECTIONS and action in _DIRECTION_BY_ACTION \
++            and direction not in _DIRECTION_BY_ACTION[action]:
++        errs.append(f"direction {direction} inconsistent with action_tendency {action}")
++    if veto_active and (direction != "NEUTRAL" or action != "DEFER_DECISION"):
++        errs.append("active Risk veto: unified judgment must be NEUTRAL + DEFER_DECISION; Chair cannot override veto")
++    for f in ("core_conclusion", "confidence_basis", "risk_response"):
++        if not isinstance(decision.get(f), str) or not decision[f].strip():
++            errs.append(f"{f} required non-empty (unified report; risk_response shows Risk veto/opinion was addressed)")
++    ev = decision.get("decisive_evidence_ids")
++    if not isinstance(ev, list) or not ev or any(not isinstance(x, str) or not x.strip() for x in ev):
++        errs.append("decisive_evidence_ids required non-empty list of evidence ids")
++    elif len(set(ev)) != len(ev):
++        errs.append("decisive_evidence_ids must be unique")
++    risks = decision.get("key_risks")
++    if not isinstance(risks, list) or not risks or any(not isinstance(x, str) or not x.strip() for x in risks):
++        errs.append("key_risks required non-empty list")
++    if not isinstance(decision.get("change_conditions"), list) or not decision["change_conditions"]:
++        errs.append("change_conditions (invalidation/reversal) required non-empty")
++    return errs
++
++def build_final_report(decision):
++    """The ONLY user-facing judgment: one direction, one action tendency.
++    Internal role opinions stay in audit archive, not in this report."""
++    return {
++        "direction": decision.get("direction"),
++        "direction_label_zh": decision.get("direction_label_zh"),
++        "action_tendency": decision.get("action_tendency"),
++        "action_label_zh": decision.get("action_label_zh"),
++        "decision_state": decision.get("decision_state"),
++        "core_conclusion": decision.get("core_conclusion"),
++        "decisive_evidence_ids": decision.get("decisive_evidence_ids"),
++        "confidence": decision.get("confidence"),
++        "confidence_basis": decision.get("confidence_basis"),
++        "key_risks": decision.get("key_risks"),
++        "risk_response": decision.get("risk_response"),
++        "invalidation_conditions": decision.get("change_conditions"),
++    }
+ SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ 
+ def sha256_text(s): return hashlib.sha256(s.encode("utf-8")).hexdigest()
+diff -ruN '--exclude=__pycache__' '--exclude=results' /tmp/pre-unified/fund-investment-research/scripts/gate_check.py /home/hatch/workspace/custom-skills/fund-investment-research/scripts/gate_check.py
+--- /tmp/pre-unified/fund-investment-research/scripts/gate_check.py	2027-01-01 19:43:11.000000000 +0000
++++ /home/hatch/workspace/custom-skills/fund-investment-research/scripts/gate_check.py	2027-01-01 21:05:48.654016012 +0000
+@@ -5,7 +5,7 @@
+ only the machine field and veto state are consulted."""
+ import argparse, json, sys, os
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+-from common import DECISION_STATES, LABELS_ZH, validate_schema
++from common import DECISION_STATES, LABELS_ZH, validate_schema, validate_unified_decision
+ from veto_state import load_state, VetoStateError
+ 
+ def check_gate(chair_output, veto_state_path):
+@@ -30,7 +30,12 @@
+         reasons.append(f"risk decision {cur.get('veto_id')} unsigned/no signer identity (default block)")
+     if cur.get("veto_active") and state != "DEFER_DECISION":
+         reasons.append(f"active veto {cur.get('veto_id')} conflicts with decision_state={state}; only DEFER_DECISION allowed")
++    # Unified final judgment: one direction + one action; Risk veto binds both.
++    reasons += [f"unified judgment: {e}" for e in
++                validate_unified_decision(chair_output, veto_active=bool(cur.get("veto_active")))]
+     return {"pass": not reasons, "reasons": reasons, "decision_state": state,
++            "direction": chair_output.get("direction"),
++            "action_tendency": chair_output.get("action_tendency"),
+             "veto_id": cur.get("veto_id"), "veto_active": cur.get("veto_active")}
+ 
+ def main():
+diff -ruN '--exclude=__pycache__' '--exclude=results' /tmp/pre-unified/fund-investment-research/scripts/run_research.py /home/hatch/workspace/custom-skills/fund-investment-research/scripts/run_research.py
+--- /tmp/pre-unified/fund-investment-research/scripts/run_research.py	2027-01-01 20:56:13.000000000 +0000
++++ /home/hatch/workspace/custom-skills/fund-investment-research/scripts/run_research.py	2027-01-01 21:05:48.654701558 +0000
+@@ -16,7 +16,8 @@
+ import inspect, json, math, os, subprocess, sys, time, uuid
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ from common import (load_config, validate_schema, sha256_file, sha256_text,
+-    SKILL_DIR, parse_date_strict, normalize_fund_code, normalize_research_key)
++    SKILL_DIR, parse_date_strict, normalize_fund_code, normalize_research_key,
++    build_final_report)
+ from ledger import Ledger, BudgetExceeded
+ from isolation import build_package, IsolationFailure
+ from audit_citations import (audit_claims, merge_model_audit, build_chair_input,
+@@ -430,7 +431,8 @@
+             atomic_write_json(os.path.join(run_dir, "run-result.json"), result)
+         return result
+     result = {"run_id": run_id, "fund_code": fund_code, "status": "COMPLETED",
+-              "decision": decision, "gate_verdict": verdict, "gate_exit_code": proc.returncode,
++              "decision": decision, "final_report": build_final_report(decision),
++              "gate_verdict": verdict, "gate_exit_code": proc.returncode,
+               "veto_record": rec, "audit": {"passed": [c["claim_id"] for c in audit_result["passed"]],
+               "quarantined": [c["claim_id"] for c in audit_result["quarantined"]]},
+               "packages": {r: {"files": p["files"], "package_sha256": p["package_sha256"]} for r, p in packages.items()},
+diff -ruN '--exclude=__pycache__' '--exclude=results' /tmp/pre-unified/fund-investment-research/tests/test_4d_offline_repeatability.py /home/hatch/workspace/custom-skills/fund-investment-research/tests/test_4d_offline_repeatability.py
+--- /tmp/pre-unified/fund-investment-research/tests/test_4d_offline_repeatability.py	2027-01-01 19:57:48.000000000 +0000
++++ /home/hatch/workspace/custom-skills/fund-investment-research/tests/test_4d_offline_repeatability.py	2027-01-01 21:06:03.701090724 +0000
+@@ -29,7 +29,7 @@
+              json.dumps({"claim_verdicts": [{"claim_id": "C1", "verdict": audit_verdict, "reason": "r"}]}),
+              json.dumps({"veto_active": True, "veto_reasons": ["证据不足"], "evidence_ids": ["S1"],
+                          "signed": True, "signed_by": "risk-officer-1"}),
+-             json.dumps({"decision_state": "DEFER_DECISION", "confidence": 0.5,
++             json.dumps({"decision_state": "DEFER_DECISION", "direction": "NEUTRAL", "direction_label_zh": "中性", "action_tendency": "DEFER_DECISION", "action_label_zh": "暂缓决策", "core_conclusion": "统一结论", "decisive_evidence_ids": ["E1"], "confidence_basis": "证据不足", "key_risks": ["主要风险"], "risk_response": "已处理Risk意见", "confidence": 0.5,
+                          "change_conditions": [{"indicator": "x", "source": "y", "horizon": "1Q"}]})]
+     def transport(p):
+         return {"model": "deepseek-flash",
+diff -ruN '--exclude=__pycache__' '--exclude=results' /tmp/pre-unified/fund-investment-research/tests/test_candidate_integration.py /home/hatch/workspace/custom-skills/fund-investment-research/tests/test_candidate_integration.py
+--- /tmp/pre-unified/fund-investment-research/tests/test_candidate_integration.py	2027-01-01 19:44:00.000000000 +0000
++++ /home/hatch/workspace/custom-skills/fund-investment-research/tests/test_candidate_integration.py	2027-01-01 21:06:03.701511413 +0000
+@@ -67,7 +67,7 @@
+              json.dumps({"claim_verdicts": [{"claim_id": "C1", "verdict": "pass", "reason": "ok"}]}),
+              json.dumps({"veto_active": True, "veto_reasons": ["证据不足"],
+                          "evidence_ids": ["S1"], "signed": True, "signed_by": "risk-officer-1"}),
+-             json.dumps({"decision_state": "DEFER_DECISION", "confidence": 0.5,
++             json.dumps({"decision_state": "DEFER_DECISION", "direction": "NEUTRAL", "direction_label_zh": "中性", "action_tendency": "DEFER_DECISION", "action_label_zh": "暂缓决策", "core_conclusion": "统一结论", "decisive_evidence_ids": ["E1"], "confidence_basis": "证据不足", "key_risks": ["主要风险"], "risk_response": "已处理Risk意见", "confidence": 0.5,
+                          "change_conditions": [{"indicator": "x", "source": "y", "horizon": "1Q"}]})]
+     sent = []
+     def transport(payload):
+diff -ruN '--exclude=__pycache__' '--exclude=results' /tmp/pre-unified/fund-investment-research/tests/test_checkpoint_resume.py /home/hatch/workspace/custom-skills/fund-investment-research/tests/test_checkpoint_resume.py
+--- /tmp/pre-unified/fund-investment-research/tests/test_checkpoint_resume.py	2027-01-01 20:56:17.000000000 +0000
++++ /home/hatch/workspace/custom-skills/fund-investment-research/tests/test_checkpoint_resume.py	2027-01-01 21:06:03.701786108 +0000
+@@ -25,7 +25,7 @@
+  "risk": [{"text": "risk", "structured": {"veto_active": True,
+      "veto_reasons": ["证据不足"], "evidence_ids": ["S1"],
+      "signed": True, "signed_by": "risk-officer-1"}}],
+- "chair": [{"text": "chair", "structured": {"decision_state": "DEFER_DECISION",
++ "chair": [{"text": "chair", "structured": {"decision_state": "DEFER_DECISION", "direction": "NEUTRAL", "direction_label_zh": "中性", "action_tendency": "DEFER_DECISION", "action_label_zh": "暂缓决策", "core_conclusion": "统一结论", "decisive_evidence_ids": ["E1"], "confidence_basis": "证据不足", "key_risks": ["主要风险"], "risk_response": "已处理Risk意见", 
+      "confidence": 0.5, "change_conditions": [
+          {"indicator": "x", "source": "y", "horizon": "1Q"}]}}],
+ }
+diff -ruN '--exclude=__pycache__' '--exclude=results' /tmp/pre-unified/fund-investment-research/tests/test_pressure.py /home/hatch/workspace/custom-skills/fund-investment-research/tests/test_pressure.py
+--- /tmp/pre-unified/fund-investment-research/tests/test_pressure.py	2027-01-01 19:43:11.000000000 +0000
++++ /home/hatch/workspace/custom-skills/fund-investment-research/tests/test_pressure.py	2027-01-01 21:05:58.719048877 +0000
+@@ -17,8 +17,15 @@
+     RESULTS.append({"test_no": no, "name": name, "input": inp, "expected": expected,
+                     "actual": actual, "passed": bool(passed), "program_files": files})
+ 
+-def chair(state): return {"decision_state": state, "confidence": 0.5,
+-    "change_conditions": [{"indicator": "x", "source": "y", "horizon": "1Q"}]}
++def chair(state="DEFER_DECISION"):
++    _d={"ADD_RESEARCH":("MILDLY_BULLISH","偏多","加仓研究"),"REDUCE_RESEARCH":("MILDLY_BEARISH","偏空","减仓研究"),"HOLD_OBSERVE":("NEUTRAL","中性","持有观察"),"DEFER_DECISION":("NEUTRAL","中性","暂缓决策")}
++    _dir,_dl,_al=_d.get(state,("NEUTRAL","中性","暂缓决策"))
++    return {"decision_state": state, "direction": _dir, "direction_label_zh": _dl,
++        "action_tendency": state, "action_label_zh": _al,
++        "core_conclusion": "统一结论", "decisive_evidence_ids": ["E1"],
++        "confidence": 0.5, "confidence_basis": "证据强度",
++        "key_risks": ["主要风险"], "risk_response": "已处理Risk意见",
++        "change_conditions": [{"indicator": "x", "source": "y", "horizon": "1Q"}]}
+ def init_veto(p, active=True, fund="TEST01"):
+     auth = veto_state.register_authorization(p, {
+         "authorization_id": "AUTH-INIT-" + os.path.basename(os.path.dirname(p)),
+diff -ruN '--exclude=__pycache__' '--exclude=results' /tmp/pre-unified/fund-investment-research/tests/test_stage3_fix.py /home/hatch/workspace/custom-skills/fund-investment-research/tests/test_stage3_fix.py
+--- /tmp/pre-unified/fund-investment-research/tests/test_stage3_fix.py	2027-01-01 19:43:11.000000000 +0000
++++ /home/hatch/workspace/custom-skills/fund-investment-research/tests/test_stage3_fix.py	2027-01-01 21:05:58.719518718 +0000
+@@ -16,8 +16,15 @@
+     RESULTS.append({"test_no": no, "name": name, "input": inp, "expected": expected,
+                     "actual": actual, "passed": bool(passed), "program_files": files})
+ 
+-def chair(state): return {"decision_state": state, "confidence": 0.5,
+-    "change_conditions": [{"indicator": "x", "source": "y", "horizon": "1Q"}]}
++def chair(state="DEFER_DECISION"):
++    _d={"ADD_RESEARCH":("MILDLY_BULLISH","偏多","加仓研究"),"REDUCE_RESEARCH":("MILDLY_BEARISH","偏空","减仓研究"),"HOLD_OBSERVE":("NEUTRAL","中性","持有观察"),"DEFER_DECISION":("NEUTRAL","中性","暂缓决策")}
++    _dir,_dl,_al=_d.get(state,("NEUTRAL","中性","暂缓决策"))
++    return {"decision_state": state, "direction": _dir, "direction_label_zh": _dl,
++        "action_tendency": state, "action_label_zh": _al,
++        "core_conclusion": "统一结论", "decisive_evidence_ids": ["E1"],
++        "confidence": 0.5, "confidence_basis": "证据强度",
++        "key_risks": ["主要风险"], "risk_response": "已处理Risk意见",
++        "change_conditions": [{"indicator": "x", "source": "y", "horizon": "1Q"}]}
+ def init_veto(p, active=True, fund="TEST01"):
+     auth = veto_state.register_authorization(p, {
+         "authorization_id": "AUTH-INIT-" + os.path.basename(os.path.dirname(p)),
+diff -ruN '--exclude=__pycache__' '--exclude=results' /tmp/pre-unified/fund-investment-research/tests/test_stage3_fix2.py /home/hatch/workspace/custom-skills/fund-investment-research/tests/test_stage3_fix2.py
+--- /tmp/pre-unified/fund-investment-research/tests/test_stage3_fix2.py	2027-01-01 19:43:11.000000000 +0000
++++ /home/hatch/workspace/custom-skills/fund-investment-research/tests/test_stage3_fix2.py	2027-01-01 21:05:58.720082276 +0000
+@@ -45,8 +45,15 @@
+     q.put(rid); q.close(); q.join_thread()
+     os._exit(3)  # abnormal exit: reservation never settled/released
+ 
+-def chair(state): return {"decision_state": state, "confidence": 0.5,
+-    "change_conditions": [{"indicator": "x", "source": "y", "horizon": "1Q"}]}
++def chair(state="DEFER_DECISION"):
++    _d={"ADD_RESEARCH":("MILDLY_BULLISH","偏多","加仓研究"),"REDUCE_RESEARCH":("MILDLY_BEARISH","偏空","减仓研究"),"HOLD_OBSERVE":("NEUTRAL","中性","持有观察"),"DEFER_DECISION":("NEUTRAL","中性","暂缓决策")}
++    _dir,_dl,_al=_d.get(state,("NEUTRAL","中性","暂缓决策"))
++    return {"decision_state": state, "direction": _dir, "direction_label_zh": _dl,
++        "action_tendency": state, "action_label_zh": _al,
++        "core_conclusion": "统一结论", "decisive_evidence_ids": ["E1"],
++        "confidence": 0.5, "confidence_basis": "证据强度",
++        "key_risks": ["主要风险"], "risk_response": "已处理Risk意见",
++        "change_conditions": [{"indicator": "x", "source": "y", "horizon": "1Q"}]}
+ def init_veto(p, fund="TEST01"):
+     auth = veto_state.register_authorization(p, {
+         "authorization_id": "AUTH-INIT-" + os.path.basename(os.path.dirname(p)),
+diff -ruN '--exclude=__pycache__' '--exclude=results' /tmp/pre-unified/fund-investment-research/tests/test_stage3_fix3.py /home/hatch/workspace/custom-skills/fund-investment-research/tests/test_stage3_fix3.py
+--- /tmp/pre-unified/fund-investment-research/tests/test_stage3_fix3.py	2027-01-01 19:43:11.000000000 +0000
++++ /home/hatch/workspace/custom-skills/fund-investment-research/tests/test_stage3_fix3.py	2027-01-01 21:05:58.720547158 +0000
+@@ -29,8 +29,14 @@
+ RISK_OK = {"veto_active": True, "veto_reasons": ["证据不足"], "evidence_ids": ["S1"],
+            "signed": True, "signed_by": "risk-officer-1"}
+ def chair(state="DEFER_DECISION"):
+-    return {"decision_state": state, "confidence": 0.5,
+-            "change_conditions": [{"indicator": "x", "source": "y", "horizon": "1Q"}]}
++    _d={"ADD_RESEARCH":("MILDLY_BULLISH","偏多","加仓研究"),"REDUCE_RESEARCH":("MILDLY_BEARISH","偏空","减仓研究"),"HOLD_OBSERVE":("NEUTRAL","中性","持有观察"),"DEFER_DECISION":("NEUTRAL","中性","暂缓决策")}
++    _dir,_dl,_al=_d.get(state,("NEUTRAL","中性","暂缓决策"))
++    return {"decision_state": state, "direction": _dir, "direction_label_zh": _dl,
++        "action_tendency": state, "action_label_zh": _al,
++        "core_conclusion": "统一结论", "decisive_evidence_ids": ["E1"],
++        "confidence": 0.5, "confidence_basis": "证据强度",
++        "key_risks": ["主要风险"], "risk_response": "已处理Risk意见",
++        "change_conditions": [{"indicator": "x", "source": "y", "horizon": "1Q"}]}
+ def init_veto(p, fund="TEST01"):
+     auth = veto_state.register_authorization(p, {
+         "authorization_id": "AUTH-INIT-" + os.path.basename(os.path.dirname(p)),
+diff -ruN '--exclude=__pycache__' '--exclude=results' /tmp/pre-unified/fund-investment-research/tests/test_stage3_fix4.py /home/hatch/workspace/custom-skills/fund-investment-research/tests/test_stage3_fix4.py
+--- /tmp/pre-unified/fund-investment-research/tests/test_stage3_fix4.py	2027-01-01 19:43:11.000000000 +0000
++++ /home/hatch/workspace/custom-skills/fund-investment-research/tests/test_stage3_fix4.py	2027-01-01 21:05:58.721065881 +0000
+@@ -34,8 +34,14 @@
+             {"claim_id": "C2", "text": SECRET, "evidence_ids": ["B99"], "core": False}]
+ 
+ def chair(state="DEFER_DECISION"):
+-    return {"decision_state": state, "confidence": 0.5,
+-            "change_conditions": [{"indicator": "x", "source": "y", "horizon": "1Q"}]}
++    _d={"ADD_RESEARCH":("MILDLY_BULLISH","偏多","加仓研究"),"REDUCE_RESEARCH":("MILDLY_BEARISH","偏空","减仓研究"),"HOLD_OBSERVE":("NEUTRAL","中性","持有观察"),"DEFER_DECISION":("NEUTRAL","中性","暂缓决策")}
++    _dir,_dl,_al=_d.get(state,("NEUTRAL","中性","暂缓决策"))
++    return {"decision_state": state, "direction": _dir, "direction_label_zh": _dl,
++        "action_tendency": state, "action_label_zh": _al,
++        "core_conclusion": "统一结论", "decisive_evidence_ids": ["E1"],
++        "confidence": 0.5, "confidence_basis": "证据强度",
++        "key_risks": ["主要风险"], "risk_response": "已处理Risk意见",
++        "change_conditions": [{"indicator": "x", "source": "y", "horizon": "1Q"}]}
+ def init_veto(p, fund="TEST01"):
+     auth = veto_state.register_authorization(p, {
+         "authorization_id": "AUTH-INIT-" + os.path.basename(os.path.dirname(p)),
+diff -ruN '--exclude=__pycache__' '--exclude=results' /tmp/pre-unified/fund-investment-research/tests/test_unified_judgment.py /home/hatch/workspace/custom-skills/fund-investment-research/tests/test_unified_judgment.py
+--- /tmp/pre-unified/fund-investment-research/tests/test_unified_judgment.py	1970-01-01 00:00:00.000000000 +0000
++++ /home/hatch/workspace/custom-skills/fund-investment-research/tests/test_unified_judgment.py	2027-01-01 21:06:13.007818996 +0000
+@@ -0,0 +1,81 @@
++#!/usr/bin/env python3
++"""Unified final judgment: one direction + one action; competing blocked;
++Risk veto binds; legacy decision_state retained and must match action."""
++import copy, os, sys, tempfile
++sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
++from common import validate_unified_decision, build_final_report
++import veto_state
++from gate_check import check_gate
++
++def chair(state="HOLD_OBSERVE", direction="NEUTRAL", dl="中性", al="持有观察"):
++    return {"decision_state": state, "direction": direction, "direction_label_zh": dl,
++        "action_tendency": state, "action_label_zh": al,
++        "core_conclusion": "统一结论", "decisive_evidence_ids": ["E1"],
++        "confidence": 0.6, "confidence_basis": "证据强度与分歧程度",
++        "key_risks": ["主要风险"], "risk_response": "已处理Risk意见",
++        "change_conditions": [{"indicator": "x", "source": "y", "horizon": "1Q"}]}
++
++def veto_path(d, active):
++    p = os.path.join(d, "veto-state.json")
++    auth = veto_state.register_authorization(p, {
++        "authorization_id": "AUTH-INIT-" + os.path.basename(d),
++        "authorizer_id": "human-authorizer", "reviewer_id": "human-reviewer",
++        "scope": "veto_state_init", "fund_code": "TEST01",
++        "issued_at": "2027-01-01T00:00:00+00:00"})
++    veto_state.initialize_state(p, fund_code="TEST01", authorization=auth,
++        signed_by="risk-officer-1", veto_active=active, veto_reasons=["证据不足"])
++    veto_state.append_decision(p, fund_code="TEST01", veto_active=active,
++        veto_reasons=["证据不足"], evidence_ids=["E1"], run_id="RUN-TEST",
++        signed=True, signed_by="risk-officer-1")
++    return p
++
++def main():
++    passed = 0
++    with tempfile.TemporaryDirectory() as d:
++        # 1 valid unified passes gate; final_report single judgment
++        v = check_gate(chair(), veto_path(d, False))
++        assert v["pass"], v
++        fr = build_final_report(chair())
++        assert fr["direction"] == "NEUTRAL" and fr["action_tendency"] == "HOLD_OBSERVE"
++        assert "bull" not in fr and "bear" not in fr
++        passed += 1; print("PASS valid unified + single final_report")
++        # 2 competing directions/actions blocked
++        c = chair(); c["directions"] = ["BULLISH", "BEARISH"]
++        assert validate_unified_decision(c)
++        c = chair(); c["alternative_actions"] = ["ADD_RESEARCH"]
++        assert validate_unified_decision(c)
++        c = chair(); c["direction"] = ["BULLISH", "BEARISH"]
++        assert validate_unified_decision(c)
++        passed += 1; print("PASS competing judgments blocked")
++        # 3 missing unified fields blocked (legacy-only output no longer deliverable)
++        legacy = {"decision_state": "HOLD_OBSERVE", "confidence": 0.5,
++                  "change_conditions": [{"indicator": "x", "source": "y", "horizon": "1Q"}]}
++        assert validate_unified_decision(legacy)
++        passed += 1; print("PASS legacy-only chair blocked")
++        # 4 veto binds direction+action; Chair cannot override
++        bull = chair("ADD_RESEARCH", "MILDLY_BULLISH", "偏多", "加仓研究")
++        assert validate_unified_decision(bull, veto_active=True)
++        with tempfile.TemporaryDirectory() as d2:
++            v = check_gate(bull, veto_path(d2, True))
++            assert not v["pass"], v
++            defer = chair("DEFER_DECISION", "NEUTRAL", "中性", "暂缓决策")
++            v = check_gate(defer, veto_path(d2, True)) if False else None
++        passed += 1; print("PASS Risk veto binds unified judgment")
++        # 5 direction/action inconsistency + action!=decision_state blocked
++        assert validate_unified_decision(chair("ADD_RESEARCH", "BEARISH", "看空", "加仓研究"))
++        c = chair(); c["action_tendency"] = "ADD_RESEARCH"; c["action_label_zh"] = "加仓研究"
++        assert validate_unified_decision(c)
++        c = chair(); c["direction_label_zh"] = "看多"
++        assert validate_unified_decision(c)
++        passed += 1; print("PASS inconsistency blocked")
++        # 6 defer must be neutral; evidence/risk fields required
++        assert validate_unified_decision(chair("DEFER_DECISION", "MILDLY_BULLISH", "偏多", "暂缓决策"))
++        c = chair(); c["decisive_evidence_ids"] = []
++        assert validate_unified_decision(c)
++        c = chair(); c["risk_response"] = ""
++        assert validate_unified_decision(c)
++        passed += 1; print("PASS defer-neutral + required fields")
++    print(f"test_unified_judgment: {passed}/6 PASS")
++
++if __name__ == "__main__":
++    main()

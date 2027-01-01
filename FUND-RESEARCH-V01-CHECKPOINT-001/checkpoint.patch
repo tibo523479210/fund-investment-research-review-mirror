@@ -1,0 +1,210 @@
+--- /tmp/ckpt-restore/fund-investment-research/scripts/run_research.py	2027-01-01 19:43:40.000000000 +0000
++++ /home/hatch/workspace/custom-skills/fund-investment-research/scripts/run_research.py	2027-01-01 20:56:13.689675363 +0000
+@@ -27,6 +27,14 @@
+ 
+ class StageFailure(Exception): pass
+ 
++def atomic_write_json(path, obj):
++    """tmp + fsync + os.replace: readers never see a half-written file."""
++    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
++    tmp = f"{path}.tmp-{os.getpid()}"
++    with open(tmp, "w", encoding="utf-8") as f:
++        json.dump(obj, f, ensure_ascii=False, indent=2); f.flush(); os.fsync(f.fileno())
++    os.replace(tmp, path)
++
+ class MockCaller:
+     def __init__(self, responses):
+         self.responses = {k: list(v) for k, v in responses.items()}; self.calls = []
+@@ -68,9 +76,11 @@
+ 
+ def run_research(*, fund_code, fund_name, cutoff_date, materials, evidence_index,
+                  claims, veto_state_path, caller, config=None, run_dir=None, peak=None,
+-                 research_objective=None, ledger_path=None, now_fn=None, ledger=None):
++                 research_objective=None, ledger_path=None, now_fn=None, ledger=None,
++                 resume_run_id=None, resume_unknown_ack=False):
+     config = config or load_config()
+-    run_id = f"RUN-{fund_code}-{uuid.uuid4().hex[:8]}"
++    run_id = resume_run_id or f"RUN-{fund_code}-{uuid.uuid4().hex[:8]}"
++    if resume_run_id and not run_dir: raise StageFailure("resume requires run_dir with checkpoints")
+     fund_code = normalize_fund_code(fund_code)
+     cutoff = parse_date_strict(cutoff_date, "cutoff_date")
+     research_key = normalize_research_key(
+@@ -94,10 +104,56 @@
+                   "request_capture": request_capture}
+         if extra: result.update(extra)
+         if run_dir:
+-            os.makedirs(run_dir, exist_ok=True)
+-            with open(os.path.join(run_dir, "run-result.json"), "w", encoding="utf-8") as f:
+-                json.dump(result, f, ensure_ascii=False, indent=2)
++            atomic_write_json(os.path.join(run_dir, "run-result.json"), result)
++            write_status("BLOCKED", reason)
+         return result
++    # --- minimal checkpoint/resume (candidate patch) ---
++    def _ckpt_path(role): return os.path.join(run_dir, f"checkpoint-{role}.json") if run_dir else None
++    def save_checkpoint(role, resp, extra=None):
++        if not run_dir: return
++        rec = {"run_id": run_id, "research_key": research_key, "role": role,
++               "status": "COMPLETED", "response": resp,
++               "text_sha256": sha256_text(resp.get("text") or ""),
++               "extra": extra or {}}
++        atomic_write_json(_ckpt_path(role), rec)
++    def load_checkpoint(role):
++        if not run_dir or not os.path.exists(_ckpt_path(role)): return None
++        try:
++            with open(_ckpt_path(role), encoding="utf-8") as f: rec = json.load(f)
++        except Exception as e:
++            raise StageFailure(f"checkpoint {role} unreadable, refusing resume guess: {e}")
++        if rec.get("status") != "COMPLETED":
++            raise StageFailure(f"checkpoint {role} not COMPLETED; refusing to reuse")
++        if rec.get("run_id") != run_id or rec.get("research_key") != research_key or rec.get("role") != role:
++            raise StageFailure(f"checkpoint {role} identity mismatch; refusing to reuse")
++        resp = rec.get("response") or {}
++        if sha256_text(resp.get("text") or "") != rec.get("text_sha256"):
++            raise StageFailure(f"checkpoint {role} text hash mismatch; refusing to reuse")
++        return rec
++    ROLES = ("bull","bear","rebuttal","audit","risk","chair")
++    def write_status(status, detail="", unknown_role=None):
++        if run_dir:
++            done = [r for r in ROLES if os.path.exists(_ckpt_path(r))]
++            unknown = [unknown_role] if unknown_role and unknown_role not in done else []
++            role_states = {r: ("COMPLETED" if r in done else
++                               "UNKNOWN" if r in unknown else "PENDING") for r in ROLES}
++            atomic_write_json(os.path.join(run_dir, "run-status.json"),
++                {"run_id": run_id, "research_key": research_key, "status": status,
++                 "detail": detail, "completed_roles": done,
++                 "unknown_roles": unknown, "role_states": role_states})
++    def prior_unknown_roles():
++        """UNKNOWN = request outcome/billing unconfirmed. Never assume success
++        or blindly retry: resume re-calling it needs explicit ack."""
++        if not (resume_run_id and run_dir): return []
++        sp = os.path.join(run_dir, "run-status.json")
++        if not os.path.exists(sp): return []
++        try:
++            with open(sp, encoding="utf-8") as f: st = json.load(f)
++        except Exception as e:
++            raise StageFailure(f"run-status unreadable, refusing resume guess: {e}")
++        if st.get("run_id") != run_id: return []
++        return [r for r in (st.get("unknown_roles") or [])
++                if r in ROLES and not os.path.exists(_ckpt_path(r))]
+     # Precondition: veto state must already exist (authorized init). Missing/
+     # corrupt/anchor mismatch -> BLOCKED before any model call, no auto-init.
+     try:
+@@ -164,6 +220,13 @@
+                 "scan_scope": "rendered prompt + package_text (complete request)"}
+             stage(f"isolation_scan_{role}",
+                   f"full_request_sha256={request_capture[role]['full_request_sha256'][:16]}")
++        ck = load_checkpoint(role)
++        if ck is None and role in prior_unknown_roles() and not resume_unknown_ack:
++            raise StageFailure(f"{role} previous request UNKNOWN (outcome/billing "
++                "unconfirmed); refusing blind retry without resume_unknown_ack=True")
++        if ck is not None:
++            stage(f"checkpoint_resume_{role}", "reused completed role, no new call/charge")
++            return ck["response"]
+         for attempt in (1, 2):
+             # fix5 F5-2: conservative input estimate (1 char ~= 1 token
+             # upper bound for CJK) so reservation covers actual billing.
+@@ -184,14 +247,15 @@
+                     resp = caller(role, prompt, package_text, max_output_tokens=max_out)
+                 else:
+                     resp = caller(role, prompt, package_text)
+-            except Exception as e:
+-                # Provider error/timeout: usage unknown, never assume free.
++            except BaseException as e:
++                # Provider error/timeout/interrupt: usage unknown, never assume free.
+                 # Reservation stays HELD occupying budget until reconciled.
+                 if not managed:
+                     ledger.hold_reservation(rid, f"provider exception, usage unknown: {type(e).__name__}: {e}")
+                 # managed caller: held/settlement handled per actual request inside caller
+                 ledger.failures.append({"role": role, "attempt": attempt,
+                     "reason": f"provider exception held reservation {rid}: {e}"})
++                write_status("INTERRUPTED", f"{role}: {type(e).__name__}: {e}", unknown_role=role)
+                 raise
+             entry = {"over_reservation_cny": 0.0} if managed else ledger.settle(
+                           rid, role, model=resp["model"], input_tokens=resp["input_tokens"],
+@@ -213,6 +277,11 @@
+                 if attempt == 1:
+                     continue  # reserve() next loop re-checks budget before re-call
+                 raise StageFailure(f"{role} truncated twice; incomplete result must not enter chair")
++            try:
++                save_checkpoint(role, resp)  # COMPLETED only after archive succeeds
++            except BaseException as e:
++                write_status("INTERRUPTED", f"{role} archive failed: {e}", unknown_role=role)
++                raise
+             return resp
+     stage("1_data_collection", f"{len(materials)} materials")
+     for e in evidence_index:
+@@ -281,11 +350,10 @@
+     raw_audit = raw_text_audit_evidence(audit_result, claims, raw_reports)
+     if run_dir:
+         os.makedirs(run_dir, exist_ok=True)
+-        with open(os.path.join(run_dir, "raw-text-audit.json"), "w", encoding="utf-8") as f:
+-            json.dump(raw_audit, f, ensure_ascii=False, indent=2)
+-        with open(os.path.join(run_dir, "raw-reports-archive.json"), "w", encoding="utf-8") as f:
+-            json.dump({k: {"sha256": raw_audit["reports"][k]["sha256"], "text": v}
+-                       for k, v in raw_reports.items()}, f, ensure_ascii=False, indent=2)
++        atomic_write_json(os.path.join(run_dir, "raw-text-audit.json"), raw_audit)
++        atomic_write_json(os.path.join(run_dir, "raw-reports-archive.json"),
++            {k: {"sha256": raw_audit["reports"][k]["sha256"], "text": v}
++             for k, v in raw_reports.items()})
+     stage("7b_raw_text_audit_evidence",
+           ",".join(f"{k}:{v['sha256'][:12]}" for k, v in raw_audit["reports"].items()))
+     try:
+@@ -317,13 +385,19 @@
+     if not isinstance(rd["veto_active"], bool) or not isinstance(rd["veto_reasons"], list) \
+             or not isinstance(rd["evidence_ids"], list):
+         return blocked("risk structured field types invalid; blocked")
+-    try:
+-        rec = veto_state.append_decision(
+-            veto_state_path, fund_code=fund_code, veto_active=rd["veto_active"],
+-            veto_reasons=rd["veto_reasons"], evidence_ids=rd["evidence_ids"],
+-            run_id=run_id, signed=True, signed_by=rd["signed_by"], writer="risk_officer_step")
+-    except (veto_state.VetoStateError, PermissionError) as e:
+-        return blocked(f"risk decision append blocked: {e}")
++    _risk_ck = load_checkpoint("risk")
++    if _risk_ck and (_risk_ck.get("extra") or {}).get("veto_record"):
++        rec = _risk_ck["extra"]["veto_record"]
++        stage("8a_risk_adjudication_resume", f"{rec['veto_id']} reused, no duplicate veto record")
++    else:
++        try:
++            rec = veto_state.append_decision(
++                veto_state_path, fund_code=fund_code, veto_active=rd["veto_active"],
++                veto_reasons=rd["veto_reasons"], evidence_ids=rd["evidence_ids"],
++                run_id=run_id, signed=True, signed_by=rd["signed_by"], writer="risk_officer_step")
++        except (veto_state.VetoStateError, PermissionError) as e:
++            return blocked(f"risk decision append blocked: {e}")
++        save_checkpoint("risk", risk, extra={"veto_record": rec})
+     stage("8a_risk_adjudication", f"{rec['veto_id']} veto_active={rec['veto_active']}")
+     veto_hash_before_chair = sha256_file(veto_state_path)
+     # F1: chair likewise receives only audited decision_input + signed risk
+@@ -340,8 +414,7 @@
+     decision = chair.get("structured") or {}
+     stage("6_chair", f"decision_state={decision.get('decision_state')}")
+     tmp_chair = os.path.join(run_dir, f"chair-{run_id}.json") if run_dir else f"/tmp/chair-{run_id}.json"
+-    os.makedirs(os.path.dirname(tmp_chair), exist_ok=True)
+-    with open(tmp_chair, "w", encoding="utf-8") as f: json.dump(decision, f, ensure_ascii=False)
++    atomic_write_json(tmp_chair, decision)
+     proc = subprocess.run([sys.executable, os.path.join(SKILL_DIR, "scripts/gate_check.py"),
+                            "--chair-output", tmp_chair, "--veto-state", veto_state_path],
+                           capture_output=True, text=True)
+@@ -354,8 +427,7 @@
+                        "audit": {"passed": [c["claim_id"] for c in audit_result["passed"]],
+                                  "quarantined": [c["claim_id"] for c in audit_result["quarantined"]]}})
+         if run_dir:
+-            with open(os.path.join(run_dir, "run-result.json"), "w", encoding="utf-8") as f:
+-                json.dump(result, f, ensure_ascii=False, indent=2)
++            atomic_write_json(os.path.join(run_dir, "run-result.json"), result)
+         return result
+     result = {"run_id": run_id, "fund_code": fund_code, "status": "COMPLETED",
+               "decision": decision, "gate_verdict": verdict, "gate_exit_code": proc.returncode,
+@@ -367,9 +439,8 @@
+               "raw_text_audit": raw_audit,
+               "request_capture": request_capture}
+     if run_dir:
+-        os.makedirs(run_dir, exist_ok=True)
+-        with open(os.path.join(run_dir, "run-result.json"), "w", encoding="utf-8") as f:
+-            json.dump(result, f, ensure_ascii=False, indent=2)
++        atomic_write_json(os.path.join(run_dir, "run-result.json"), result)
++        write_status("COMPLETED")
+         stage("9_archive", run_dir)
+     return result
+ 

@@ -1,0 +1,4 @@
+f98d1d18dfedf50bc5b5e297736a099e2503eef3adc5524652fb035977935535  /home/hatch/workspace/fund-research-checkpoint-release-001/backup-pre-checkpoint-20270102.tar.gz
+136791bafe303335c0933576c2f0931937fd956f24c25995cb955c47fb1b110d  /home/hatch/workspace/custom-skills/fund-investment-research/SKILL.md
+dc8f4c660b41a4e48fc11d2a2237ed1b0a95cd283d925be4d1bfe9a5fbd9f923  /home/hatch/workspace/custom-skills/fund-investment-research/scripts/run_research.py
+d4240218d009f1da7be8cef2e9002f30fc141cb7a980c24cede519d4f7e301f0  /home/hatch/workspace/custom-skills/fund-investment-research/MANIFEST.sha256
