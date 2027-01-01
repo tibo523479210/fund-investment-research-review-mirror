@@ -1,0 +1,15 @@
+[Unit]
+Description=Fund Research independent audit service (append-only, mTLS)
+After=network-online.target
+[Service]
+User=audit-svc
+ExecStart=/usr/bin/python3 /opt/fund-research/audit_service.py --host 0.0.0.0 --identities /etc/fund-audit/identities.json --tls-cert /etc/fund-audit/server.crt --tls-key /etc/fund-audit/server.key --client-ca /etc/fund-audit/ca.crt /var/lib/fund-audit 8443
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/fund-audit
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target
+# NOTE: /var/lib/fund-audit must be WORM/object-lock backed in production;
+# a plain mutable disk is NOT WORM. Verify flags against audit_service.py --help before deploy.

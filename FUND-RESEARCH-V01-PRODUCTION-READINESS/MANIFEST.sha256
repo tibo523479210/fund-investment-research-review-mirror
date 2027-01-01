@@ -1,0 +1,5 @@
+bfc7f6df2070067b1d9f416ddbaf056f2da7ab8da617164027b0433e35a89cdd  ./REPORT.md
+5b09a0d1d93f5ae4f632b01fbb5d7ee526e0d08eca4e6eff239cb773f8b4e86f  ./deployment/audit-service.service
+6505103bf6b6e622b98f55628a400072e3a29cbc6d95232f34de9625a6d39eb3  ./deployment/gen-certs.sh
+5fed814cf10e4aeba117bc13151340e087b0b899cc0488608feaf8fedeaf6073  ./preflight.py
+f454bcab6c38b60fd4cacc132249571684f8f8838896f08d29f1ac09fc722d30  ./test_preflight.py
