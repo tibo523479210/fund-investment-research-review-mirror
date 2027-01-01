@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Evidence",
+  "type": "object",
+  "required": [
+    "id",
+    "claim",
+    "source_original",
+    "stat_period",
+    "disclosure_date",
+    "available_date",
+    "caliber",
+    "grade",
+    "revision_status",
+    "missing_estimate_mark"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[BSC][0-9]+$"
+    },
+    "claim": {
+      "type": "string"
+    },
+    "source_original": {
+      "type": "string"
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "stat_period": {
+      "type": "string"
+    },
+    "disclosure_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+      "description": "strict YYYY-MM-DD real calendar date (fix5; program also parses)"
+    },
+    "available_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+      "description": "strict YYYY-MM-DD real calendar date (fix5; program also parses)"
+    },
+    "caliber": {
+      "type": "string"
+    },
+    "grade": {
+      "enum": [
+        "已核实事实",
+        "有条件成立",
+        "第三方转述",
+        "缺失数据",
+        "推测或模型判断"
+      ]
+    },
+    "reprint_chain": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "revision_status": {
+      "enum": [
+        "原始值",
+        "已修订",
+        "待修订"
+      ]
+    },
+    "missing_estimate_mark": {
+      "enum": [
+        "无",
+        "缺失",
+        "估算"
+      ]
+    }
+  }
+}
