@@ -1,0 +1,10 @@
+{
+ "anchor_version": 1,
+ "anchored_at_utc": "2027-01-01T20:24:43.112633+00:00",
+ "entries": 6,
+ "seq": 6,
+ "entry_hash": "9f60509c981a23a56461a0ce679231070c2230032aa148f3af8a08fa44d8c130",
+ "prev_hash": "4db6bcd35e0273b6310fe4e7589c5560ef4f3d58f21f5e1f960e74114d9e4f1f",
+ "log_sha256": "398ce1b8849ef1abf93ba748bded7c77b855b0d9c865caf37f753f0fc8f3602e",
+ "chain_verified": true
+}
