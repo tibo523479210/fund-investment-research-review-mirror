@@ -1,0 +1,4 @@
+{"at": "2027-01-01T20:12:29+08:00", "event": "authorization_rejected", "task_id": "B-VERIFY-20270101-002", "detail": "no signed authorization record for task (source field does not authorize)"}
+{"at": "2027-01-01T20:12:36+08:00", "event": "authorization_verified", "task_id": "B-VERIFY-20270101-002", "detail": "AUTH-B523BC2B8F004321"}
+{"at": "2027-01-01T20:12:36+08:00", "event": "authorization_consumed", "event_id": "EVT-0FDD5FABF7DF4558", "task_id": "B-VERIFY-20270101-002", "auth_id": "AUTH-B523BC2B8F004321", "content_sha256": "ef41463c6528909aff67ac310475ebe3ac3451d4113fe1e44e3bd0a17b0b1663", "consumed_at": "2027-01-01T20:12:36+08:00", "executor_id": "muse-poller@htch-runtime", "authorization_verification_result": "verified", "execution_scope": "harmless_report"}
+{"at": "2027-01-01T20:12:44+08:00", "event": "rejected_already_processed", "task_id": "B-VERIFY-20270101-002", "detail": "REVIEW_PENDING"}
