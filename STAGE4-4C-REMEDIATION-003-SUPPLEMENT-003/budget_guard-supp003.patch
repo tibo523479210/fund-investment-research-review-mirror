@@ -1,0 +1,151 @@
+--- STAGE4-4C-REMEDIATION-003-SUPPLEMENT-002/code/budget_guard.py	2027-01-01 19:02:58.891372859 +0000
++++ STAGE4-4C-REMEDIATION-003-SUPPLEMENT-003/code/budget_guard.py	2027-01-01 19:07:40.459236392 +0000
+@@ -96,39 +96,113 @@
+ 
+ class TrustedConfigError(Exception): pass
+ 
++_PROTECTED_LOAD_TOKEN = object()  # only from_protected_file holds this
++
+ class TrustedBudgetConfig:
+     """Hash-pinned protected config; immutable; no caller setters.
+-    Direct construction is test-only (trusted=False)."""
++    SUPPLEMENT-003 F2: trusted=True can ONLY be minted by
++    from_protected_file (private load token); direct construction with
++    trusted=True is refused. Provenance (source path + pinned/source
++    SHA256) is recorded and re-verifiable: verify_provenance() re-reads
++    the file, so post-load replacement is detected. Direct construction
++    is test-only (trusted=False, no provenance)."""
+     __slots__ = ("template_overhead_tokens", "max_input_token_bound",
+-                 "provider_hidden_prompt_allowance_tokens", "trusted", "_frozen")
++                 "provider_hidden_prompt_allowance_tokens", "trusted",
++                 "_source_path", "_source_sha256", "_pinned_sha256", "_frozen")
+     def __init__(self, template_overhead_tokens, max_input_token_bound=10000,
+-                 provider_hidden_prompt_allowance_tokens=None, trusted=False):
++                 provider_hidden_prompt_allowance_tokens=None, trusted=False,
++                 _load_token=None, _source_path=None, _source_sha256=None,
++                 _pinned_sha256=None):
++        if trusted is True and _load_token is not _PROTECTED_LOAD_TOKEN:
++            raise TrustedConfigError(
++                "trusted=True only via from_protected_file; direct "
++                "construction refused")
++        if trusted not in (True, False):
++            raise TrustedConfigError("trusted must be bool")
+         for name, v in (("template_overhead_tokens", template_overhead_tokens),
+                         ("max_input_token_bound", max_input_token_bound)):
+             if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+                 raise TrustedConfigError(f"{name} must be non-negative int")
++        if max_input_token_bound <= 0:
++            raise TrustedConfigError("max_input_token_bound must be > 0")
++        if provider_hidden_prompt_allowance_tokens is not None and (
++                not isinstance(provider_hidden_prompt_allowance_tokens, int)
++                or isinstance(provider_hidden_prompt_allowance_tokens, bool)
++                or provider_hidden_prompt_allowance_tokens < 0):
++            raise TrustedConfigError(
++                "provider_hidden_prompt_allowance_tokens must be "
++                "non-negative int or None")
+         self.template_overhead_tokens = template_overhead_tokens
+         self.max_input_token_bound = max_input_token_bound
+         # None => unknown hidden prompt => -1 sentinel, fail closed
+         self.provider_hidden_prompt_allowance_tokens = \
+             -1 if provider_hidden_prompt_allowance_tokens is None \
+             else provider_hidden_prompt_allowance_tokens
+-        self.trusted = trusted; self._frozen = True
++        self.trusted = trusted
++        self._source_path = _source_path
++        self._source_sha256 = _source_sha256
++        self._pinned_sha256 = _pinned_sha256
++        self._frozen = True
+     def __setattr__(self, k, v):
+         if getattr(self, "_frozen", False):
+             raise TrustedConfigError("TrustedBudgetConfig is immutable")
+         object.__setattr__(self, k, v)
+     @classmethod
+     def from_protected_file(cls, path, pinned_sha256):
+-        raw = open(path, "rb").read()
+-        if not hmac.compare_digest(hashlib.sha256(raw).hexdigest(),
+-                                   pinned_sha256.lower()):
++        if not pinned_sha256 or not isinstance(pinned_sha256, str):
++            raise TrustedConfigError("pinned_sha256 required; refusing")
++        try:
++            raw = open(path, "rb").read()
++        except OSError as e:
++            raise TrustedConfigError(f"trusted config unreadable ({e}); refusing")
++        digest = hashlib.sha256(raw).hexdigest()
++        if not hmac.compare_digest(digest, pinned_sha256.lower()):
+             raise TrustedConfigError("trusted config hash mismatch; refusing")
+-        d = json.loads(raw.decode("utf-8"))
++        try:
++            d = json.loads(raw.decode("utf-8"))
++        except Exception as e:
++            raise TrustedConfigError(f"trusted config unparseable ({e}); refusing")
++        if not isinstance(d, dict) or "template_overhead_tokens" not in d:
++            raise TrustedConfigError("trusted config missing fields; refusing")
+         return cls(d["template_overhead_tokens"],
+                    d.get("max_input_token_bound", 10000),
+                    d.get("provider_hidden_prompt_allowance_tokens"),
+-                   trusted=True)
++                   trusted=True, _load_token=_PROTECTED_LOAD_TOKEN,
++                   _source_path=os.path.abspath(path),
++                   _source_sha256=digest,
++                   _pinned_sha256=pinned_sha256.lower())
++    def verify_provenance(self):
++        """Re-read source file; raise unless trusted, provenance present,
++        file hash still == pinned == source, and parsed fields still
++        equal this object's values (post-load replacement detected)."""
++        if self.trusted is not True:
++            raise TrustedConfigError("config not trusted (test-only); refusing")
++        if not (self._source_path and self._source_sha256
++                and self._pinned_sha256):
++            raise TrustedConfigError("config provenance missing; refusing")
++        if not hmac.compare_digest(self._source_sha256, self._pinned_sha256):
++            raise TrustedConfigError("config source/pinned hash differ; refusing")
++        try:
++            raw = open(self._source_path, "rb").read()
++        except OSError as e:
++            raise TrustedConfigError(f"trusted config gone ({e}); refusing")
++        if not hmac.compare_digest(hashlib.sha256(raw).hexdigest(),
++                                   self._pinned_sha256):
++            raise TrustedConfigError(
++                "trusted config file replaced/hash mismatch; refusing")
++        d = json.loads(raw.decode("utf-8"))
++        cur = {"template_overhead_tokens": self.template_overhead_tokens,
++               "max_input_token_bound": self.max_input_token_bound,
++               "provider_hidden_prompt_allowance_tokens":
++                   None if self.provider_hidden_prompt_allowance_tokens < 0
++                   else self.provider_hidden_prompt_allowance_tokens}
++        file_vals = {"template_overhead_tokens": d.get("template_overhead_tokens"),
++                     "max_input_token_bound": d.get("max_input_token_bound", 10000),
++                     "provider_hidden_prompt_allowance_tokens":
++                         d.get("provider_hidden_prompt_allowance_tokens")}
++        if cur != file_vals:
++            raise TrustedConfigError("config values != protected file; refusing")
++        return True
+ 
+ AUTH_FIELDS = ("authorization_id", "authorizer_id", "reviewer_id",
+                "executor_id", "scope", "research_key", "freeze_id",
+@@ -287,9 +361,13 @@
+         if not os.path.isfile(self.path): return []
+         return [json.loads(l) for l in open(self.path, encoding="utf-8") if l.strip()]
+     def append(self, event):
++        if not isinstance(event, dict) or any(
++                not isinstance(k, str) or k.startswith("_") or k in
++                ("seq", "prev_hash", "entry_hash", "signature") for k in event):
++            raise AuditSinkError("audit event contains reserved fields; refusing")
+         ents = self.entries()
+         prev = ents[-1]["entry_hash"] if ents else "GENESIS"
+-        body = {"seq": len(ents) + 1, "prev_hash": prev, **event}
++        body = {**event, "seq": len(ents) + 1, "prev_hash": prev}
+         body["entry_hash"] = hashlib.sha256(json.dumps(body,
+             ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+         body["signature"] = self._sign(
+@@ -385,6 +463,10 @@
+         except Exception: return False
+         return any(ed25519_verify(pk, self._msg(e), sig) for pk in self.pinned)
+     def append(self, event):
++        if not isinstance(event, dict) or any(
++                not isinstance(k, str) or k.startswith("_") or k in
++                ("seq", "prev_hash", "entry_hash", "signature") for k in event):
++            raise AuditSinkError("audit event contains reserved fields; refusing")
+         r = self._req("POST", "/append", {"event": event})
+         if not self._sig_ok(r):
+             raise AuditSinkError("audit receipt signature invalid (forged receipt); refusing")

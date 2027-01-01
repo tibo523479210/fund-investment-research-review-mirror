@@ -1,0 +1,25 @@
+--- STAGE4-4C-REMEDIATION-003-SUPPLEMENT-002/code/ledger.py	2027-01-01 19:03:05.524166952 +0000
++++ STAGE4-4C-REMEDIATION-003-SUPPLEMENT-003/code/ledger.py	2027-01-01 19:07:40.460878598 +0000
+@@ -436,15 +436,20 @@
+         full rewrite) PLUS external signed audit sink anchor (002 F1-3).
+         The ledger stores only the sink receipt anchor; rewriting the
+         whole local chain cannot reproduce it."""
++        if not isinstance(event, dict) or any(
++                not isinstance(k, str) or k.startswith("_") or k in
++                ("seq", "prev_hash", "entry_hash", "signature",
++                 "research_key", "local_entry_hash") for k in event):
++            raise BudgetExceeded("freeze audit event reserved fields; refusing")
+         hist = rec.setdefault("freeze_history", [])
+         prev = hist[-1]["entry_hash"] if hist else "GENESIS"
+-        body = {"seq": len(hist) + 1, "prev_hash": prev, **event}
++        body = {**event, "seq": len(hist) + 1, "prev_hash": prev}
+         body["entry_hash"] = hashlib.sha256(
+             json.dumps(body, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+         hist.append(body)
+         if self.audit_sink is not None:
+             receipt = self.audit_sink.append(
+-                {"research_key": self.research_key, **event,
++                {**event, "research_key": self.research_key,
+                  "local_entry_hash": body["entry_hash"]})
+             rec["audit_anchor"] = {"seq": receipt["seq"],
+                                    "entry_hash": receipt["entry_hash"]}

@@ -1,0 +1,31 @@
+--- STAGE4-4C-REMEDIATION-003-SUPPLEMENT-002/test_supplement002.py	2027-01-01 19:03:42.945866643 +0000
++++ STAGE4-4C-REMEDIATION-003-SUPPLEMENT-003/test_supplement002.py	2027-01-01 19:07:48.336732046 +0000
+@@ -1,4 +1,7 @@
+-"""SUPPLEMENT-002 attack tests. Local stub only, zero real API/fees."""
++"""SUPPLEMENT-002 attack tests (003 regression copy). Local stub only.
++Adaptation for 003 F2: production=True callers now load config via
++from_protected_file+pinned SHA256 (direct test config refused in
++production); all other assertions unchanged."""
+ import datetime, hashlib, json, os, socket, subprocess, sys, tempfile
+ import threading, time, urllib.request, urllib.error
+ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "code"))
+@@ -72,8 +75,17 @@
+     if expected:
+         kw.update(expected_provider="deepseek", expected_account_id_hash=ACCT,
+                   expected_subkey_id_hash=SUB)
+-    return PerRequestCaller(led, transport, TrustedBudgetConfig(256, 10000, 128),
+-                            **kw), led
++    if production:
++        cfgp = f"{TMP}/trusted-cfg-{os.urandom(4).hex()}.json"
++        raw = json.dumps({"template_overhead_tokens": 256,
++            "max_input_token_bound": 10000,
++            "provider_hidden_prompt_allowance_tokens": 128}).encode()
++        open(cfgp, "wb").write(raw)
++        cfg = TrustedBudgetConfig.from_protected_file(
++            cfgp, hashlib.sha256(raw).hexdigest())
++    else:
++        cfg = TrustedBudgetConfig(256, 10000, 128)
++    return PerRequestCaller(led, transport, cfg, **kw), led
+ def ok_transport(sent, usage=(100, 50)):
+     def tr(payload):
+         sent.append(payload)

@@ -1,0 +1,34 @@
+{
+  "total": 7,
+  "passed": 7,
+  "results": [
+    {
+      "name": "F1 reserved fields rejected store/sink, chain+replay intact",
+      "pass": true
+    },
+    {
+      "name": "F1 reserved fields HTTP 403 zero pollution; broken chain refuses",
+      "pass": true
+    },
+    {
+      "name": "F3 cross-process append seq/nonce races exactly-once",
+      "pass": true
+    },
+    {
+      "name": "F3 rotation: history receipts verify, re-pin required",
+      "pass": true
+    },
+    {
+      "name": "F2 production gate: test/wrong/missing config zero-send",
+      "pass": true
+    },
+    {
+      "name": "F2 config hash/replacement/deletion attacks zero-send",
+      "pass": true
+    },
+    {
+      "name": "F2/F3 test isolation + concurrent budget regression",
+      "pass": true
+    }
+  ]
+}
