@@ -1,0 +1,71 @@
+{
+  "passed": 13,
+  "total": 13,
+  "results": [
+    {
+      "name": "F1 RFC8032 test vectors via libsodium",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "F1 cross-implementation libsodium<->OpenSSL",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "F1 wrong key/sig/illegal encoding rejected",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "F3 hash-pinned trusted config, immutable",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "F4 signed cap ok; forged/tampered/unsigned/none refused zero-send",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "F4 scope/currency/expiry/cap>remaining/evidence/verifier refused",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "F3/F4 caller-declared overhead/cap parameters forbidden",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "F2 remote audit freeze/unfreeze, spent not reset",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "F2 FileAuditSink refused for production unfreeze",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "F2 WORM interface: update/delete 405",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "F2 audit tail truncation => unfreeze refused",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "F2 key rotation + restart recovery, old receipts verify",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "name": "F2 audit unavailable => unfreeze refused (fail closed)",
+      "ok": true,
+      "error": ""
+    }
+  ]
+}

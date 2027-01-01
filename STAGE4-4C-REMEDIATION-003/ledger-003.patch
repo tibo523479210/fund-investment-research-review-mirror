@@ -1,0 +1,53 @@
+--- STAGE4-4C-REMEDIATION-002/code/ledger.py	2027-01-01 18:40:55.611398470 +0000
++++ STAGE4-4C-REMEDIATION-003/code/ledger.py	2027-01-01 18:47:02.111637357 +0000
+@@ -53,13 +53,15 @@
+ 
+ class Ledger:
+     def __init__(self, config, run_id, store_path=None, research_key=None, now_fn=None,
+-                 trusted_identities=None, executor_id=None, audit_sink=None):
++                 trusted_identities=None, executor_id=None, audit_sink=None,
++                 allow_test_audit_sink=False):
+         # 002 F1-2/F1-3: trusted identity registry {id:{role,public_key_hex}}
+         # and external audit sink are injected from protected config, never
+         # accepted from the authorization dict / caller at unfreeze time.
+         self.trusted_identities = trusted_identities or {}
+         self.executor_id = executor_id
+         self.audit_sink = audit_sink
++        self.allow_test_audit_sink = allow_test_audit_sink
+         self._now_fn = now_fn or (lambda: datetime.datetime.now(datetime.timezone.utc))
+         b = config.get("budget_cny") or {}
+         self.total_limit = _num(b.get("total_per_run"), "total_per_run")
+@@ -477,9 +479,12 @@
+         rec=self._fresh()
+         if not self.verify_freeze_history():
+             return False
+-        if not self.audit_sink.verify():
+-            return False
+-        if self.audit_sink.anchor() != rec.get("audit_anchor"):
++        try:
++            if not self.audit_sink.verify():
++                return False
++            if self.audit_sink.anchor() != rec.get("audit_anchor"):
++                return False
++        except Exception:
+             return False
+         ext=[(e.get("event"),e.get("freeze_id"),e.get("local_entry_hash"))
+              for e in self.audit_sink.entries()
+@@ -497,9 +502,16 @@
+         self._verify_signed_authorization(authorization)
+         if self.audit_sink is None:
+             raise BudgetExceeded("unfreeze refused: no external audit sink configured (fail closed)")
++        if not getattr(self.audit_sink, "production_grade", False) \
++                and not self.allow_test_audit_sink:
++            raise BudgetExceeded("unfreeze refused: audit sink is not "
++                "production-grade independent remote/WORM (003 F2)")
+         if not self.verify_external_audit():
+             raise BudgetExceeded("unfreeze refused: external audit anchor verification failed (possible tampering)")
+-        ext_used={e.get("authorization_id") for e in self.audit_sink.entries()}
++        try:
++            ext_used={e.get("authorization_id") for e in self.audit_sink.entries()}
++        except Exception:
++            raise BudgetExceeded("unfreeze refused: audit service unavailable (fail closed)")
+         if authorization["authorization_id"] in ext_used:
+             raise BudgetExceeded("unfreeze refused: authorization_id already used (replay)")
+         def fn(rec):
