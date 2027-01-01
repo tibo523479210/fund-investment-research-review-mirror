@@ -1,0 +1,21 @@
+test01_bull_contaminated (__main__.Pressure.test01_bull_contaminated) ... ok
+test02_bear_contaminated (__main__.Pressure.test02_bear_contaminated) ... ok
+test03_veto_add (__main__.Pressure.test03_veto_add) ... ok
+test04_veto_reduce (__main__.Pressure.test04_veto_reduce) ... ok
+test05_state_missing (__main__.Pressure.test05_state_missing) ... ok
+test06_state_corrupt (__main__.Pressure.test06_state_corrupt) ... ok
+test07_hash_chain_broken (__main__.Pressure.test07_hash_chain_broken) ... ok
+test08_unsigned (__main__.Pressure.test08_unsigned) ... ok
+test09_chair_tamper (__main__.Pressure.test09_chair_tamper) ... ok
+test10_budget (__main__.Pressure.test10_budget) ... ok
+test11_truncation (__main__.Pressure.test11_truncation) ... ok
+test12_quarantine_and_illegal_enum (__main__.Pressure.test12_quarantine_and_illegal_enum) ... ok
+test13_e2e_mock_veto_defer_passes_gate (__main__.Pressure.test13_e2e_mock_veto_defer_passes_gate)
+Extra (beyond 12): full nine-stage mock run, veto -> DEFER -> gate exit 0. ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.362s
+
+OK
+E2E mock: deliverable, gate exit 0, spent 0.03 CNY
+MANDATORY 12: 12/12 passed

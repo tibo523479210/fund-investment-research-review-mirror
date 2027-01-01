@@ -1,0 +1,220 @@
+{
+  "supplementary_passed": 13,
+  "supplementary_total": 13,
+  "unittest_ok": true,
+  "results": [
+    {
+      "test_no": "A",
+      "name": "普通decision不能解除历史有效否决",
+      "input": "decision veto_active=false after active",
+      "expected": "PermissionError, veto stays active",
+      "actual": "ordinary decision cannot deactivate active historical veto; only verified release may",
+      "passed": true,
+      "program_files": [
+        "scripts/veto_state.py"
+      ]
+    },
+    {
+      "test_no": "B",
+      "name": "伪造非空authorization/reviewer不能解除",
+      "input": "bare strings + fabricated unregistered record",
+      "expected": "both denied, veto stays",
+      "actual": [
+        "denied: authorization must be a registered record object, not bare string (default block)",
+        "denied: authorization_id not in registry; forged/unregistered rejected (default block)"
+      ],
+      "passed": true,
+      "program_files": [
+        "scripts/veto_state.py"
+      ]
+    },
+    {
+      "test_no": "C",
+      "name": "signed字段缺失阻断",
+      "input": "risk structured without signed",
+      "expected": "run BLOCKED, no decision",
+      "actual": "risk structured field signed missing; blocked (no defaults)",
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py"
+      ]
+    },
+    {
+      "test_no": "D",
+      "name": "structured风险官结果缺失阻断",
+      "input": "risk structured=None",
+      "expected": "run BLOCKED, no decision",
+      "actual": "risk structured decision missing; blocked, no veto record written",
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py"
+      ]
+    },
+    {
+      "test_no": "E",
+      "name": "否决文件丢失不自动初始化",
+      "input": "run with missing veto file",
+      "expected": "BLOCKED, file not created, zero model calls",
+      "actual": {
+        "reason": "veto state precondition failed: veto state file missing: /tmp/tmp_n9wx9b7/gone.json (default block; normal flow must not auto-create GENESIS)",
+        "file_exists": false,
+        "model_calls": 0
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/veto_state.py"
+      ]
+    },
+    {
+      "test_no": "F",
+      "name": "整链重算篡改由锚点识别",
+      "input": "rewrite record + recompute chain, anchor untouched",
+      "expected": "gate blocks on anchor mismatch",
+      "actual": {
+        "pass": false,
+        "reasons": [
+          "veto state does not match trusted tail anchor; possible whole-chain rewrite (default block)"
+        ],
+        "decision_state": "HOLD_OBSERVE"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/veto_state.py",
+        "scripts/gate_check.py"
+      ]
+    },
+    {
+      "test_no": "G",
+      "name": "并发风险官写入不丢记录",
+      "input": "2 processes append simultaneously",
+      "expected": "both records present, chain+anchor valid",
+      "actual": {
+        "exitcodes": [
+          0,
+          0
+        ],
+        "records": 3,
+        "reasons": [
+          [
+            "证据不足"
+          ],
+          [
+            "w1"
+          ],
+          [
+            "w2"
+          ]
+        ]
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/veto_state.py"
+      ]
+    },
+    {
+      "test_no": "H",
+      "name": "重启后同一目标累计原预算",
+      "input": "new run_id, same research_key, persistent store",
+      "expected": "spent carried over, not reset",
+      "actual": {
+        "spent_run1": 0.1,
+        "spent_after_restart": 0.1,
+        "run_ids": [
+          "RUN-1",
+          "RUN-2-NEW-ID"
+        ]
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/ledger.py"
+      ]
+    },
+    {
+      "test_no": "I",
+      "name": "调用前预算不足不得调用模型",
+      "input": "bull role nearly exhausted by prior run; reserve est > remaining",
+      "expected": "StageFailure before caller, zero model calls",
+      "actual": {
+        "error": "pre-call reservation refused for bull: estimated 0.0329 CNY > remaining 0.0190 CNY (role limit 0.2, global limit 1.0, research_key=test01:2026-12-31); model NOT called",
+        "model_calls": 0
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/ledger.py",
+        "scripts/run_research.py"
+      ]
+    },
+    {
+      "test_no": "J",
+      "name": "角色预算独立超限+价格校验",
+      "input": "risk reserve>role limit; negative price; expired price",
+      "expected": "all denied pre-call",
+      "actual": [
+        "denied: pre-call reservation refused for risk: estimated 0.4010 CNY > remaining 0.1000 CNY (role limit 0.1, global limit 1.0, research_key=run-j); model NOT called",
+        "denied: pricing field input_offpeak must be positive",
+        "denied: pricing expired/stale: verified_at=2020-01-01 age=2557d > valid_days=90.0; refusing call"
+      ],
+      "passed": true,
+      "program_files": [
+        "scripts/ledger.py"
+      ]
+    },
+    {
+      "test_no": "K",
+      "name": "审计模型未通过不进Chair;全核心隔离BLOCKED(补充修复收紧)",
+      "input": "model audit quarantines sole core claim C1 (program audit passes it)",
+      "expected": "BLOCKED evidence-insufficient, chair/risk not called, quarantine list kept",
+      "actual": {
+        "audit": {
+          "passed": [],
+          "quarantined": [
+            {
+              "claim_id": "C1",
+              "reason": "model semantic audit quarantine: semantic"
+            }
+          ]
+        },
+        "status": "BLOCKED",
+        "roles_called": [
+          "bull",
+          "bear",
+          "rebuttal",
+          "audit"
+        ]
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/audit_citations.py",
+        "scripts/run_research.py"
+      ]
+    },
+    {
+      "test_no": "L",
+      "name": "门禁失败不交付正式决策",
+      "input": "active veto + chair ADD_RESEARCH",
+      "expected": "status BLOCKED, decision withheld (None)",
+      "actual": {
+        "status": "BLOCKED",
+        "decision": null,
+        "reason": "independent gate blocked delivery: ['active veto VETO-TEST01-002 conflicts with decision_state=ADD_RESEARCH; only DEFER_DECISION allowed']"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/gate_check.py"
+      ]
+    },
+    {
+      "test_no": "M",
+      "name": "合法注册授权可解除(机制可用性)",
+      "input": "registered single-use authorization + reviewer match",
+      "expected": "release succeeds, gate passes HOLD",
+      "actual": "VETO-TEST01-002",
+      "passed": true,
+      "program_files": [
+        "scripts/veto_state.py"
+      ]
+    }
+  ]
+}

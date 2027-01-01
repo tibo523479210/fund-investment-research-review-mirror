@@ -1,0 +1,32 @@
+testV1_full_request_capture_clean (__main__.Fix4.testV1_full_request_capture_clean) ... ok
+testV2_path_entrance_blocked (__main__.Fix4.testV2_path_entrance_blocked) ... ok
+testV3_rewrite_embedded_in_passed_claim_blocked (__main__.Fix4.testV3_rewrite_embedded_in_passed_claim_blocked) ... ok
+testV4_filename_read_instruction_in_evidence_blocked (__main__.Fix4.testV4_filename_read_instruction_in_evidence_blocked) ... ok
+testV5_unresolved_placeholder_blocked (__main__.Fix4.testV5_unresolved_placeholder_blocked) ... ok
+testW1_claims_empty (__main__.Fix4.testW1_claims_empty) ... ok
+testW2_core_ids_empty (__main__.Fix4.testW2_core_ids_empty) ... ok
+testW3_all_core_quarantined (__main__.Fix4.testW3_all_core_quarantined) ... ok
+testW4_audit_result_empty (__main__.Fix4.testW4_audit_result_empty) ... ok
+testW5_only_noncore_passed (__main__.Fix4.testW5_only_noncore_passed) ... ok
+testW6_core_invalid_evidence (__main__.Fix4.testW6_core_invalid_evidence) ... ok
+testW7_audit_exception (__main__.Fix4.testW7_audit_exception) ... ok
+testX1_explicit (__main__.Fix4.testX1_explicit) ... ok
+testX2_kwargs (__main__.Fix4.testX2_kwargs) ... ok
+testX3_unsupported (__main__.Fix4.testX3_unsupported) ... ok
+testY1_two_proc_different_roles (__main__.Fix4.testY1_two_proc_different_roles) ... ok
+testY2_multi_proc_reserve (__main__.Fix4.testY2_multi_proc_reserve) ... ok
+testY3_multi_proc_settle (__main__.Fix4.testY3_multi_proc_settle) ... ok
+testY4_old_instance_reads_latest (__main__.Fix4.testY4_old_instance_reads_latest) ... ok
+testY5_concurrent_exception_orphan_consistent (__main__.Fix4.testY5_concurrent_exception_orphan_consistent) ... ok
+testZ1_dual_proc_append (__main__.Fix4.testZ1_dual_proc_append) ... ok
+testZ2_multi_proc_continuous_append (__main__.Fix4.testZ2_multi_proc_continuous_append) ... ok
+testZ3_concurrent_read_write_no_intermediate (__main__.Fix4.testZ3_concurrent_read_write_no_intermediate) ... ok
+testZ4_write_exception_exit (__main__.Fix4.testZ4_write_exception_exit) ... ok
+testZ5_state_anchor_inconsistency (__main__.Fix4.testZ5_state_anchor_inconsistency) ... ok
+testZ6_g_pressure_100_rounds (__main__.Fix4.testZ6_g_pressure_100_rounds) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 3.146s
+
+OK
+FIX4: 26/26 passed

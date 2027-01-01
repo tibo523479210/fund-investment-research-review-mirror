@@ -1,0 +1,19 @@
+testA_decision_cannot_release (__main__.Fix.testA_decision_cannot_release) ... ok
+testB_forged_authorization (__main__.Fix.testB_forged_authorization) ... ok
+testC_signed_missing (__main__.Fix.testC_signed_missing) ... ok
+testD_structured_missing (__main__.Fix.testD_structured_missing) ... ok
+testE_missing_file_no_auto_init (__main__.Fix.testE_missing_file_no_auto_init) ... ok
+testF_whole_chain_rewrite_anchor (__main__.Fix.testF_whole_chain_rewrite_anchor) ... ok
+testG_concurrent_writes (__main__.Fix.testG_concurrent_writes) ... ok
+testH_restart_cumulative_budget (__main__.Fix.testH_restart_cumulative_budget) ... ok
+testI_pre_call_reservation_blocks_call (__main__.Fix.testI_pre_call_reservation_blocks_call) ... ok
+testJ_role_budget_independent (__main__.Fix.testJ_role_budget_independent) ... ok
+testK_audit_model_quarantine_not_chair (__main__.Fix.testK_audit_model_quarantine_not_chair) ... ok
+testL_gate_failure_no_delivery (__main__.Fix.testL_gate_failure_no_delivery) ... ok
+testM_legitimate_release (__main__.Fix.testM_legitimate_release) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.349s
+
+OK
+SUPPLEMENTARY A-M: 13/13 passed

@@ -1,0 +1,33 @@
+test_peak_plus_freeze_plus_identity (__main__.CrossImpact.test_peak_plus_freeze_plus_identity) ... ok
+test_auto_peak_weekday (__main__.F51Peak.test_auto_peak_weekday) ... ok
+test_ledger_auto_and_override (__main__.F51Peak.test_ledger_auto_and_override) ... ok
+test_weekend_holiday_utc (__main__.F51Peak.test_weekend_holiday_utc) ... ok
+test_over_global_freezes (__main__.F52Reserve.test_over_global_freezes) ... ok
+test_over_reservation_freezes (__main__.F52Reserve.test_over_reservation_freezes) ... ok
+test_within_reservation_not_frozen (__main__.F52Reserve.test_within_reservation_not_frozen) ... ok
+test_naive_expires_blocked (__main__.F53Dates.test_naive_expires_blocked) ... ok
+test_schema_and_pricing_reject (__main__.F53Dates.test_schema_and_pricing_reject) ... ok
+test_strict_date (__main__.F53Dates.test_strict_date) ... ok
+test_ts_requires_tz (__main__.F53Dates.test_ts_requires_tz) ... ok
+test_evidence_hashes_no_raw (__main__.F54RawAudit.test_evidence_hashes_no_raw) ... ok
+test_alias (__main__.F55Identity.test_alias) ... ok
+test_normalize_variants (__main__.F55Identity.test_normalize_variants) ... ok
+test_variant_shares_budget (__main__.F55Identity.test_variant_shares_budget) ... ok
+test_no_stale_stage1 (__main__.F56Docs.test_no_stale_stage1) ... /tmp/stage3-audit/skill/tests/test_stage3_fix5.py:120: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/stage3-audit/skill/tests/../README.md' mode='r' encoding='utf-8'>
+  t=open(os.path.join(base,f),encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/stage3-audit/skill/tests/test_stage3_fix5.py:120: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/stage3-audit/skill/tests/../SKILL.md' mode='r' encoding='utf-8'>
+  t=open(os.path.join(base,f),encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/stage3-audit/skill/tests/test_stage3_fix5.py:120: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/stage3-audit/skill/tests/../tests/README.md' mode='r' encoding='utf-8'>
+  t=open(os.path.join(base,f),encoding="utf-8").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/tmp/stage3-audit/skill/tests/test_stage3_fix5.py:123: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/stage3-audit/skill/tests/../README.md' mode='r' encoding='utf-8'>
+  self.assertIn("fix5",open(os.path.join(base,"README.md"),encoding="utf-8").read())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.088s
+
+OK

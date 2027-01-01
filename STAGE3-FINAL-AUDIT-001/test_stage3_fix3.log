@@ -1,0 +1,25 @@
+testR1_quarantined_in_bull_raw (__main__.Fix3.testR1_quarantined_in_bull_raw) ... ok
+testR2_quarantined_in_bear_raw (__main__.Fix3.testR2_quarantined_in_bear_raw) ... ok
+testR3_quarantined_in_rebuttal_raw (__main__.Fix3.testR3_quarantined_in_rebuttal_raw) ... ok
+testR4_rewrite_not_into_risk (__main__.Fix3.testR4_rewrite_not_into_risk) ... ok
+testR5_rewrite_not_into_chair (__main__.Fix3.testR5_rewrite_not_into_chair) ... ok
+testR6_risk_input_mapping_no_raw (__main__.Fix3.testR6_risk_input_mapping_no_raw) ... ok
+testR7_chair_input_no_raw (__main__.Fix3.testR7_chair_input_no_raw) ... ok
+testR8_unreliable_separation_blocked (__main__.Fix3.testR8_unreliable_separation_blocked) ... ok
+testS1_claims_empty (__main__.Fix3.testS1_claims_empty) ... ok
+testS2_core_ids_empty (__main__.Fix3.testS2_core_ids_empty) ... ok
+testS3_all_core_false (__main__.Fix3.testS3_all_core_false) ... ok
+testS4_all_core_quarantined (__main__.Fix3.testS4_all_core_quarantined) ... ok
+testS5_audit_result_empty (__main__.Fix3.testS5_audit_result_empty) ... ok
+testS6_no_valid_core (__main__.Fix3.testS6_no_valid_core) ... ok
+testT1_explicit_caller (__main__.Fix3.testT1_explicit_caller) ... ok
+testT2_kwargs_caller (__main__.Fix3.testT2_kwargs_caller) ... ok
+testT3_unsupported_caller (__main__.Fix3.testT3_unsupported_caller) ... ok
+testU1_two_instances_alternate_live_reads (__main__.Fix3.testU1_two_instances_alternate_live_reads) ... ok
+testU2_cross_process_live_read (__main__.Fix3.testU2_cross_process_live_read) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.890s
+
+OK
+FIX3: 19/19 passed

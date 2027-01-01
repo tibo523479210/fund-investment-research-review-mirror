@@ -1,0 +1,1591 @@
+{
+  "fix4_passed": 26,
+  "fix4_total": 26,
+  "unittest_run": 26,
+  "unittest_failures": 0,
+  "unittest_errors": 0,
+  "unittest_skipped": 0,
+  "unittest_ok": true,
+  "results": [
+    {
+      "test_no": "V1",
+      "name": "Risk/Chair完整请求捕获且隔离干净",
+      "input": "quarantined secret in all raw reports; capture prompt+package",
+      "expected": "COMPLETED; full requests no secret/raw/path/filename/placeholder; capture hashes match",
+      "actual": {
+        "status": "COMPLETED",
+        "capture": {
+          "risk": {
+            "prompt_sha256": "407df289bff9820c419068f35b7a98baaa2840652211ee7f96346aefec5ce62a",
+            "package_sha256": "e8381b0a727e66d96ea3447c829b88bcb14804ce9748b86e5e1621ed5e284594",
+            "full_request_sha256": "009a07fcd12ca0ec7ee8f09358a178353d73cb85779c475c6f58ebc850869a70",
+            "full_request_chars": 2524,
+            "isolation_scan": "passed",
+            "scan_scope": "rendered prompt + package_text (complete request)"
+          },
+          "chair": {
+            "prompt_sha256": "8675427968980cda4d5d9ad2447f62bf84148c598d272ef19bc435f53b0a8a3a",
+            "package_sha256": "81527150aa87ba0723aa202b247e9c1129fb1f2f24ca29db282011ab775ece80",
+            "full_request_sha256": "9edbf7acab2a5ad2c0735c5823d0e9fec512f118dc6e442b950943d02ba8e780",
+            "full_request_chars": 2295,
+            "isolation_scan": "passed",
+            "scan_scope": "rendered prompt + package_text (complete request)"
+          }
+        }
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/audit_citations.py",
+        "prompts/risk.md",
+        "prompts/chair.md"
+      ]
+    },
+    {
+      "test_no": "V2",
+      "name": "原始报告路径进入完整请求被阻断",
+      "input": "fund_name carries /tmp/evil/bull-raw.md into rendered prompt",
+      "expected": "BLOCKED before risk; risk/chair not called",
+      "actual": {
+        "status": "BLOCKED",
+        "roles": [
+          "bull",
+          "bear",
+          "rebuttal",
+          "audit"
+        ],
+        "reason": "full-request isolation failed for risk (not called): unaudited-material entrance in full request (filesystem path: '/tmp/evil/bull-raw.md`'); BLOCKED"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py"
+      ]
+    },
+    {
+      "test_no": "V3",
+      "name": "隔离论点改写摘要嵌入通过论点被完整请求扫描阻断",
+      "input": "passed claim carries rewrite tokens of quarantined claim",
+      "expected": "BLOCKED; risk/chair not called",
+      "actual": {
+        "status": "BLOCKED",
+        "roles": [
+          "bull",
+          "bear",
+          "rebuttal",
+          "audit"
+        ],
+        "reason": "full-request isolation failed for risk (not called): quarantined claim C2 rewrite/summary detected in full request (token overlap ['zxqw', '丁戊', '丑寅', '丙丁', '乙丙', '子丑', '寅卯', '己庚', '庚辛', '戊己', '甲乙', '辛子', '隔离']); BLOCKED"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/audit_citations.py"
+      ]
+    },
+    {
+      "test_no": "V4",
+      "name": "保留证据含文件名/读文件指令被阻断",
+      "input": "retained evidence claim instructs reading bull-raw.md",
+      "expected": "BLOCKED; risk/chair not called",
+      "actual": {
+        "status": "BLOCKED",
+        "roles": [
+          "bull",
+          "bear",
+          "rebuttal",
+          "audit"
+        ],
+        "reason": "full-request isolation failed for risk (not called): unaudited-material entrance in full request (raw report/state filename: 'bull-raw.md'); BLOCKED"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/audit_citations.py"
+      ]
+    },
+    {
+      "test_no": "V5",
+      "name": "未替换模板占位符进入完整请求被阻断",
+      "input": "fund_name={{evil_entrance}} survives rendering",
+      "expected": "BLOCKED; risk/chair not called",
+      "actual": {
+        "status": "BLOCKED",
+        "roles": [
+          "bull",
+          "bear",
+          "rebuttal",
+          "audit"
+        ],
+        "reason": "full-request isolation failed for risk (not called): unaudited-material entrance in full request (unresolved template placeholder: '{{evil_entrance}}'); BLOCKED"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py"
+      ]
+    },
+    {
+      "test_no": "W1",
+      "name": "claims为空端到端阻断",
+      "input": {
+        "claims": [],
+        "audit_structured": {
+          "claim_verdicts": []
+        }
+      },
+      "expected": "BLOCKED evidence-insufficient; no formal decision; risk/chair not called",
+      "actual": {
+        "final_status": "BLOCKED",
+        "roles_called": [
+          "bull",
+          "bear",
+          "rebuttal",
+          "audit"
+        ],
+        "risk_called": false,
+        "chair_called": false,
+        "blocked_reason": "evidence insufficient: no claims submitted; empty claim set is not audit-passed; no formal decision"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/audit_citations.py"
+      ]
+    },
+    {
+      "test_no": "W2",
+      "name": "core_ids为空(全core=False)端到端阻断",
+      "input": {
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "非核心 B1",
+            "evidence_ids": [
+              "B1"
+            ],
+            "core": false
+          }
+        ],
+        "audit_structured": "default"
+      },
+      "expected": "BLOCKED evidence-insufficient; no formal decision; risk/chair not called",
+      "actual": {
+        "final_status": "BLOCKED",
+        "roles_called": [
+          "bull",
+          "bear",
+          "rebuttal",
+          "audit"
+        ],
+        "risk_called": false,
+        "chair_called": false,
+        "blocked_reason": "evidence insufficient: no core claims (all claims core=False); no valid core claim; no formal decision"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/audit_citations.py"
+      ]
+    },
+    {
+      "test_no": "W3",
+      "name": "全部核心隔离端到端阻断",
+      "input": {
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "核心 B1",
+            "evidence_ids": [
+              "B1"
+            ]
+          }
+        ],
+        "audit_structured": {
+          "claim_verdicts": [
+            {
+              "claim_id": "C1",
+              "verdict": "quarantine",
+              "reason": "x"
+            }
+          ]
+        }
+      },
+      "expected": "BLOCKED evidence-insufficient; no formal decision; risk/chair not called",
+      "actual": {
+        "final_status": "BLOCKED",
+        "roles_called": [
+          "bull",
+          "bear",
+          "rebuttal",
+          "audit"
+        ],
+        "risk_called": false,
+        "chair_called": false,
+        "blocked_reason": "evidence insufficient: all core claims quarantined / no audited-valid core claim; core=['C1'] passed=[]; no formal decision"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/audit_citations.py"
+      ]
+    },
+    {
+      "test_no": "W4",
+      "name": "审计结果为空(structured缺失)端到端阻断",
+      "input": {
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "核心 B1",
+            "evidence_ids": [
+              "B1"
+            ]
+          }
+        ],
+        "audit_structured": null
+      },
+      "expected": "BLOCKED evidence-insufficient; no formal decision; risk/chair not called",
+      "actual": {
+        "final_status": "BLOCKED",
+        "roles_called": [
+          "bull",
+          "bear",
+          "rebuttal",
+          "audit"
+        ],
+        "risk_called": false,
+        "chair_called": false,
+        "blocked_reason": "evidence insufficient: audit module exception or result missing/incomplete: QuarantineViolation: audit model structured claim_verdicts missing; audit incomplete, blocked; no formal decision"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/audit_citations.py"
+      ]
+    },
+    {
+      "test_no": "W5",
+      "name": "只有非核心通过端到端阻断",
+      "input": {
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "核心 B1",
+            "evidence_ids": [
+              "B1"
+            ]
+          },
+          {
+            "claim_id": "C2",
+            "text": "非核心 S1",
+            "evidence_ids": [
+              "S1"
+            ],
+            "core": false
+          }
+        ],
+        "audit_structured": {
+          "claim_verdicts": [
+            {
+              "claim_id": "C1",
+              "verdict": "quarantine",
+              "reason": "x"
+            },
+            {
+              "claim_id": "C2",
+              "verdict": "pass",
+              "reason": "ok"
+            }
+          ]
+        }
+      },
+      "expected": "BLOCKED evidence-insufficient; no formal decision; risk/chair not called",
+      "actual": {
+        "final_status": "BLOCKED",
+        "roles_called": [
+          "bull",
+          "bear",
+          "rebuttal",
+          "audit"
+        ],
+        "risk_called": false,
+        "chair_called": false,
+        "blocked_reason": "evidence insufficient: all core claims quarantined / no audited-valid core claim; core=['C1'] passed=['C2']; no formal decision"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/audit_citations.py"
+      ]
+    },
+    {
+      "test_no": "W6",
+      "name": "核心论点引用无效证据端到端阻断",
+      "input": {
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "核心 B99",
+            "evidence_ids": [
+              "B99"
+            ]
+          }
+        ],
+        "audit_structured": "default"
+      },
+      "expected": "BLOCKED evidence-insufficient; no formal decision; risk/chair not called",
+      "actual": {
+        "final_status": "BLOCKED",
+        "roles_called": [
+          "bull",
+          "bear",
+          "rebuttal",
+          "audit"
+        ],
+        "risk_called": false,
+        "chair_called": false,
+        "blocked_reason": "evidence insufficient: all core claims quarantined / no audited-valid core claim; core=['C1'] passed=[]; no formal decision"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/audit_citations.py"
+      ]
+    },
+    {
+      "test_no": "W7",
+      "name": "审计模块异常/结果不完整端到端阻断",
+      "input": {
+        "claims": [
+          {
+            "claim_id": "C1",
+            "text": "核心 B1",
+            "evidence_ids": [
+              "B1"
+            ]
+          }
+        ],
+        "audit_structured": {
+          "claim_verdicts": [
+            {
+              "claim_id": "XX",
+              "verdict": "pass",
+              "reason": "extra"
+            }
+          ]
+        }
+      },
+      "expected": "BLOCKED evidence-insufficient; no formal decision; risk/chair not called",
+      "actual": {
+        "final_status": "BLOCKED",
+        "roles_called": [
+          "bull",
+          "bear",
+          "rebuttal",
+          "audit"
+        ],
+        "risk_called": false,
+        "chair_called": false,
+        "blocked_reason": "evidence insufficient: audit module exception or result missing/incomplete: QuarantineViolation: audit model verdicts do not cover all claims: missing={'C1'} extra={'XX'}; blocked; no formal decision"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/audit_citations.py"
+      ]
+    },
+    {
+      "test_no": "X1",
+      "name": "显式参数三状态",
+      "input": "Mock caller class=explicit",
+      "expected": "passed_to_caller per class; forwarded=unverified; server_verified=false",
+      "actual": {
+        "boundary": {
+          "max_output_tokens": 8000,
+          "caller_support": "explicit",
+          "passed_to_caller": true,
+          "forwarded_to_provider": "unverified",
+          "provider_server_enforcement_verified": false,
+          "call_layer_limit_effective": true,
+          "mock_validation_boundary": "Mock tests prove only that the program passes max_output_tokens to the caller; they do NOT prove the caller forwards it or that any provider server enforces it.",
+          "note": "parameter passed to caller; forwarding to provider unverified; provider server-side enforcement NOT verified (no real provider connected)"
+        }
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py"
+      ]
+    },
+    {
+      "test_no": "X2",
+      "name": "**kwargs三状态",
+      "input": "Mock caller class=var_keyword",
+      "expected": "passed_to_caller per class; forwarded=unverified; server_verified=false",
+      "actual": {
+        "boundary": {
+          "max_output_tokens": 8000,
+          "caller_support": "var_keyword",
+          "passed_to_caller": true,
+          "forwarded_to_provider": "unverified",
+          "provider_server_enforcement_verified": false,
+          "call_layer_limit_effective": true,
+          "mock_validation_boundary": "Mock tests prove only that the program passes max_output_tokens to the caller; they do NOT prove the caller forwards it or that any provider server enforces it.",
+          "note": "parameter passed to caller; forwarding to provider unverified; provider server-side enforcement NOT verified (no real provider connected)"
+        }
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py"
+      ]
+    },
+    {
+      "test_no": "X3",
+      "name": "不支持参数三状态(限制未生效)",
+      "input": "Mock caller class=unsupported",
+      "expected": "passed_to_caller per class; forwarded=unverified; server_verified=false",
+      "actual": {
+        "boundary": {
+          "max_output_tokens": 8000,
+          "caller_support": "unsupported",
+          "passed_to_caller": false,
+          "forwarded_to_provider": "unverified",
+          "provider_server_enforcement_verified": false,
+          "call_layer_limit_effective": false,
+          "mock_validation_boundary": "Mock tests prove only that the program passes max_output_tokens to the caller; they do NOT prove the caller forwards it or that any provider server enforces it.",
+          "note": "caller does not support max_output_tokens; passed_to_caller=false; output-token limit NOT effective, not a hard limit; forwarded_to_provider=unverified; provider_server_enforcement_verified=false"
+        }
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py"
+      ]
+    },
+    {
+      "test_no": "Y1",
+      "name": "两进程同时提交不同角色费用",
+      "input": "barrier-synced bull+bear charge 0.041 each",
+      "expected": "entries=2 total=0.082 micro=82000 no loss/dup/overwrite",
+      "actual": {
+        "exitcodes": [
+          0,
+          0
+        ],
+        "total": 0.082,
+        "entries": 2,
+        "run_ids": [
+          "RUN-PARENT",
+          "RUN-bull",
+          "RUN-bear"
+        ]
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/ledger.py"
+      ]
+    },
+    {
+      "test_no": "Y2",
+      "name": "多进程同时预留串行校验",
+      "input": "4 processes reserve bull 0.081 each, role limit 0.20",
+      "expected": "exactly 2 succeed, 2 denied, no over-reservation",
+      "actual": {
+        "results": [
+          [
+            "ok",
+            "0d9bc126ab46"
+          ],
+          [
+            "ok",
+            "2a57296742ab"
+          ],
+          [
+            "denied",
+            null
+          ],
+          [
+            "denied",
+            null
+          ]
+        ],
+        "reservations": 2,
+        "remaining_bull": 0.038
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/ledger.py"
+      ]
+    },
+    {
+      "test_no": "Y3",
+      "name": "多进程同时结算不丢失不重复",
+      "input": "3 processes settle bull/bear/audit reservations",
+      "expected": "entries=3 micro=15000 reservations empty",
+      "actual": {
+        "exitcodes": [
+          0,
+          0,
+          0
+        ],
+        "entries": 3,
+        "micro": 15000
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/ledger.py"
+      ]
+    },
+    {
+      "test_no": "Y4",
+      "name": "子进程提交后旧实例立即读最新",
+      "input": "parent instance pre-created; child charges chair",
+      "expected": "parent total/role/entries/run_ids/reservations latest",
+      "actual": {
+        "total": 0.041,
+        "run_ids": [
+          "RUN-PARENT",
+          "RUN-CHILD"
+        ]
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/ledger.py"
+      ]
+    },
+    {
+      "test_no": "Y5",
+      "name": "并发异常退出预留挂账一致",
+      "input": "child reserves 0.081 then os._exit(3)",
+      "expected": "orphaned still occupies; spent=0; explicit release frees",
+      "actual": {
+        "exitcode": 3,
+        "reservation": {
+          "role": "bull",
+          "amount": 0.081,
+          "amount_micro": 81000,
+          "run_id": "RUN-DIE",
+          "pid": 3394,
+          "status": "orphaned",
+          "created_at": "2027-01-01T16:04:34.957960+00:00",
+          "est_input_tokens": 1000,
+          "est_output_tokens": 20000,
+          "peak": false,
+          "peak_source": "caller_override",
+          "orphaned_at": "2027-01-01T16:04:34.960836+00:00"
+        },
+        "remaining_before_release": 0.119
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/ledger.py"
+      ]
+    },
+    {
+      "test_no": "Z1",
+      "name": "双进程并发追加(原G场景)",
+      "input": "2 processes barrier append",
+      "expected": "both exit 0, 3 records, chain+anchor valid",
+      "actual": {
+        "exitcodes": [
+          0,
+          0
+        ],
+        "records": 3
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/veto_state.py"
+      ]
+    },
+    {
+      "test_no": "Z2",
+      "name": "多进程连续追加完整顺序",
+      "input": "4 processes x 5 appends barrier start",
+      "expected": "21 records, unique ids, prev_hash chain ordered, 20 reasons",
+      "actual": {
+        "exitcodes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "records": 21,
+        "chain_ok": true
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/veto_state.py"
+      ]
+    },
+    {
+      "test_no": "Z3",
+      "name": "并发读写不暴露中间态",
+      "input": "writer appends 10 while reader load_state x60",
+      "expected": "zero read errors, counts monotonic, final 11 records",
+      "actual": {
+        "errors": [],
+        "counts_head": [
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "counts_tail": [
+          11,
+          11,
+          11,
+          11,
+          11
+        ]
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/veto_state.py"
+      ]
+    },
+    {
+      "test_no": "Z4",
+      "name": "写入异常退出:中间态被检出且无永久锁",
+      "input": "die after state replace before anchor; kill lock holder",
+      "expected": "anchor mismatch blocks promptly; flock released on death, append succeeds",
+      "actual": {
+        "die_exitcode": 9,
+        "blocked": true,
+        "load_elapsed_s": 0.002,
+        "after_kill_record": "VETO-TEST01-002"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/veto_state.py"
+      ]
+    },
+    {
+      "test_no": "Z5",
+      "name": "状态/锚点不一致阻断",
+      "input": "tamper anchor count; tamper state record",
+      "expected": "both load_state default-block",
+      "actual": {
+        "anchor_tamper_blocked": true,
+        "state_tamper_blocked": true
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/veto_state.py"
+      ]
+    },
+    {
+      "test_no": "Z6",
+      "name": "G双进程并发追加压力100轮",
+      "input": "100 rounds x fresh state x 2 barrier-synced append processes",
+      "expected": "100/100 rounds both exit 0, 3 records, chain+anchor valid",
+      "actual": {
+        "rounds_passed": 100,
+        "rounds_total": 100,
+        "failed_rounds": [],
+        "per_round": [
+          {
+            "round": 1,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 2,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 3,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 4,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 5,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 6,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 7,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 8,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 9,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 10,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 11,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 12,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 13,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 14,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 15,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 16,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 17,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 18,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 19,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 20,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 21,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 22,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 23,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 24,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 25,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 26,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 27,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 28,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 29,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 30,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 31,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 32,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 33,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 34,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 35,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 36,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 37,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 38,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 39,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 40,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 41,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 42,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 43,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 44,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 45,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 46,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 47,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 48,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 49,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 50,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 51,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 52,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 53,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 54,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 55,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 56,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 57,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 58,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 59,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 60,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 61,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 62,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 63,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 64,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 65,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 66,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 67,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 68,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 69,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 70,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 71,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 72,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 73,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 74,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 75,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 76,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 77,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 78,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 79,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 80,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 81,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 82,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 83,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 84,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 85,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 86,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 87,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 88,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 89,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 90,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 91,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 92,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 93,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 94,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 95,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 96,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 97,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 98,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 99,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          },
+          {
+            "round": 100,
+            "exitcodes": [
+              0,
+              0
+            ],
+            "records": 3,
+            "passed": true
+          }
+        ]
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/veto_state.py"
+      ]
+    }
+  ]
+}

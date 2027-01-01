@@ -1,0 +1,22 @@
+testN1_concurrent_reserve_same_remaining (__main__.Fix2.testN1_concurrent_reserve_same_remaining) ... ok
+testN2_concurrent_settle_no_loss (__main__.Fix2.testN2_concurrent_settle_no_loss) ... ok
+testN3_crash_orphan_recovery_and_release (__main__.Fix2.testN3_crash_orphan_recovery_and_release) ... ok
+testN4_orphan_ttl_sweep (__main__.Fix2.testN4_orphan_ttl_sweep) ... ok
+testN5_stale_snapshot_and_shared_roles (__main__.Fix2.testN5_stale_snapshot_and_shared_roles) ... ok
+testN6_final_ledger_integrity (__main__.Fix2.testN6_final_ledger_integrity) ... ok
+testO1_missing_expires (__main__.Fix2.testO1_missing_expires) ... ok
+testO2_expired_authorization (__main__.Fix2.testO2_expired_authorization) ... ok
+testO3_repeat_use (__main__.Fix2.testO3_repeat_use) ... ok
+testO4_wrong_reviewer (__main__.Fix2.testO4_wrong_reviewer) ... ok
+testO5_wrong_target_and_same_person (__main__.Fix2.testO5_wrong_target_and_same_person) ... ok
+testP_all_core_quarantined_program_audit (__main__.Fix2.testP_all_core_quarantined_program_audit) ... ok
+testQ1_output_over_max_tokens (__main__.Fix2.testQ1_output_over_max_tokens) ... ok
+testQ2_actual_cost_over_reservation (__main__.Fix2.testQ2_actual_cost_over_reservation) ... ok
+testQ3_provider_exception_held_not_free (__main__.Fix2.testQ3_provider_exception_held_not_free) ... ok
+testQ4_normal_run_max_tokens_passed (__main__.Fix2.testQ4_normal_run_max_tokens_passed) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.438s
+
+OK
+SUPPLEMENTARY2: 16/16 passed
