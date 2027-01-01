@@ -1,0 +1,125 @@
+--- /home/hatch/workspace/collab/fund-investment-research-collab/collaboration/evidence/STAGE4-4C-REMEDIATION-003-SUPPLEMENT-001/code/per_request_caller.py	2027-01-01 18:53:05.476590380 +0000
++++ /home/hatch/workspace/collab/fund-investment-research-collab/collaboration/evidence/STAGE4-4C-REMEDIATION-003-SUPPLEMENT-002/code/per_request_caller.py	2027-01-01 19:03:34.609714841 +0000
+@@ -4,11 +4,14 @@
+ (hash-pinned protected file in production). Caller-supplied overhead
+ parameter removed; passing one raises. Reserved text SHA256 must equal
+ payload content SHA256 (verified before transport).
+-F4: send requires signed provider hard-cap attestation verified
+-against trusted verifier registry, bound to research_key+model and
+-cap<=remaining. Unsigned/forged/tampered/expired/out-of-scope dicts
+-refused before reserve, zero send. No real provider evidence exists
+-in this environment => production sends refused (fail closed).
++F4 (SUPPLEMENT-002): production send requires evidence MATERIAL +
++trusted-verifier attestation + trusted expected provider/account/
++subkey + revocation registry + provider PER-REQUEST cap
++<=min(remaining,CNY1), checked ATOMICALLY with reservation under
++ledger lock. Cumulative caps / max_tokens / local reservation do
++NOT guarantee single request <=CNY1; post-hoc freeze != pre-hoc
++prevention. No real provider evidence here => production refused.
++Synthetic evidence only with explicit production_mode=False (stub).
+ Reservation peak-priced; each actual request reserved/settled alone.
+ """
+ import datetime, hashlib, json
+@@ -26,7 +29,11 @@
+     def __init__(self, ledger, transport, trusted_config,
+                  model="deepseek-flash", format_suffix=None,
+                  hard_cap_attestation=None, trusted_verifiers=None,
+-                 hard_cap_evidence_bytes=None, now_fn=None, **kw):
++                 hard_cap_evidence_bytes=None, now_fn=None,
++                 production_mode=True, expected_provider=None,
++                 expected_account_id_hash=None,
++                 expected_subkey_id_hash=None,
++                 revocation_registry=None, **kw):
+         if kw:
+             raise TypeError(
+                 f"caller-supplied budget parameters forbidden {sorted(kw)}; "
+@@ -37,16 +44,27 @@
+         self.hard_cap_attestation = hard_cap_attestation
+         self.trusted_verifiers = trusted_verifiers or {}
+         self.hard_cap_evidence_bytes = hard_cap_evidence_bytes
++        self.production_mode = production_mode
++        self.expected_provider = expected_provider
++        self.expected_account_id_hash = expected_account_id_hash
++        self.expected_subkey_id_hash = expected_subkey_id_hash
++        self.revocation_registry = revocation_registry
++        self._cap_info = None
+         self._now_fn = now_fn or (lambda: datetime.datetime.now(
+             datetime.timezone.utc))
+         self.actual_requests = 0; self.records = []
+-    def _check_hard_cap(self):
+-        remaining_micro = int(round(self.ledger.remaining() * 1_000_000))
+-        return verify_hard_cap_attestation(
++    def _check_hard_cap(self, remaining_micro):
++        self._cap_info = verify_hard_cap_attestation(
+             self.hard_cap_attestation, self.trusted_verifiers,
+             research_key=self.ledger.research_key, model=self.model,
+             remaining_micro=remaining_micro, now=self._now_fn(),
+-            evidence_bytes=self.hard_cap_evidence_bytes)
++            evidence_bytes=self.hard_cap_evidence_bytes,
++            production=self.production_mode,
++            expected_provider=self.expected_provider,
++            expected_account_id_hash=self.expected_account_id_hash,
++            expected_subkey_id_hash=self.expected_subkey_id_hash,
++            revocation_registry=self.revocation_registry)
++        return self._cap_info
+     def _once(self, role, full_text, max_output_tokens):
+         cfg = self.trusted_config
+         overhead = cfg.template_overhead_tokens
+@@ -61,9 +79,10 @@
+             raise TokenBoundError(
+                 f"input token upper bound {est_input} > trusted cap "
+                 f"{cfg.max_input_token_bound}; refusing")
+-        self._check_hard_cap()
+         text_hash = hashlib.sha256(full_text.encode("utf-8")).hexdigest()
+-        rid = self.ledger.reserve(role, est_input, max_output_tokens, peak=True)
++        # hard-cap verification + reservation atomic under ledger lock
++        rid = self.ledger.reserve_with_gate(
++            role, est_input, max_output_tokens, self._check_hard_cap, peak=True)
+         payload = build_payload(self.model, full_text, max_output_tokens)
+         payload_hash = hashlib.sha256(
+             payload["messages"][0]["content"].encode("utf-8")).hexdigest()
+@@ -78,13 +97,38 @@
+                 rid, f"transport exception, usage unknown: {e}")
+             raise
+         usage = out.get("usage", {})
+-        entry = self.ledger.settle(
+-            rid, role, model=out.get("model", self.model),
+-            input_tokens=usage.get("prompt_tokens", 0),
+-            output_tokens=usage.get("completion_tokens", 0),
+-            finish_reason=out["choices"][0].get("finish_reason") or "stop",
+-            peak=True)
++        try:
++            entry = self.ledger.settle(
++                rid, role, model=out.get("model", self.model),
++                input_tokens=usage.get("prompt_tokens", 0),
++                output_tokens=usage.get("completion_tokens", 0),
++                finish_reason=out["choices"][0].get("finish_reason") or "stop",
++                peak=True)
++        except Exception:
++            # settlement recorded + freeze may raise (over-limit): still
++            # record layer distinction from persisted ledger entry
++            ents = self.ledger.entries
++            entry = ents[-1] if ents else {"cost_cny": None,
++                                           "over_reservation_cny": None,
++                                           "reserved_cny": None}
++            self.records.append({"role": role, "usage": usage,
++                "budget_layers": {
++                    "local_reservation_cny": entry.get("reserved_cny"),
++                    "provider_per_request_cap_micro":
++                        (self._cap_info or {}).get("per_request_cap_micro"),
++                    "provider_cumulative_cap": None,
++                    "actual_settlement_cny": entry.get("cost_cny"),
++                    "production_mode": self.production_mode},
++                "cost_cny": entry.get("cost_cny")})
++            raise
+         rec = {"role": role, "payload_max_tokens": payload["max_tokens"],
++               "budget_layers": {
++                   "local_reservation_cny": entry.get("reserved_cny"),
++                   "provider_per_request_cap_micro":
++                       (self._cap_info or {}).get("per_request_cap_micro"),
++                   "provider_cumulative_cap": None,
++                   "actual_settlement_cny": entry["cost_cny"],
++                   "production_mode": self.production_mode},
+                "est_input_token_bound": est_input,
+                "reserved_text_sha256": text_hash,
+                "payload_text_sha256": payload_hash,

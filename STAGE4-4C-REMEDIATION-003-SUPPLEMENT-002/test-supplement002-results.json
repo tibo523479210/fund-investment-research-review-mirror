@@ -1,0 +1,42 @@
+{
+  "total": 9,
+  "passed": 9,
+  "results": [
+    {
+      "name": "audit unauth/role-separation/forged/replay/stale refused; rotate ok",
+      "pass": true
+    },
+    {
+      "name": "audit concurrent writes: seq unique gapless 1..24",
+      "pass": true
+    },
+    {
+      "name": "audit forged receipt/disconnect/plaintext-nonloopback refused",
+      "pass": true
+    },
+    {
+      "name": "audit persistence failure: no receipt, chain intact, seq resumes",
+      "pass": true
+    },
+    {
+      "name": "hardcap synthetic-prod/missing/hash/cumulative/>1 refused zero-send",
+      "pass": true
+    },
+    {
+      "name": "hardcap revoked/quota-changed/expired/no-trusted-expected refused",
+      "pass": true
+    },
+    {
+      "name": "concurrent hardcap-check+reserve atomic, total<=CNY1",
+      "pass": true
+    },
+    {
+      "name": "single over-limit: layers distinguished, actual recorded, freeze",
+      "pass": true
+    },
+    {
+      "name": "audit rate-limit/oversize + real mTLS ok, no-client-cert refused",
+      "pass": true
+    }
+  ]
+}

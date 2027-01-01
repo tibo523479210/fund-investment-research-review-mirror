@@ -1,0 +1,38 @@
+--- /home/hatch/workspace/collab/fund-investment-research-collab/collaboration/evidence/STAGE4-4C-REMEDIATION-003-SUPPLEMENT-001/code/ledger.py	2027-01-01 18:53:05.475863929 +0000
++++ /home/hatch/workspace/collab/fund-investment-research-collab/collaboration/evidence/STAGE4-4C-REMEDIATION-003-SUPPLEMENT-002/code/ledger.py	2027-01-01 19:03:05.524166952 +0000
+@@ -266,6 +266,35 @@
+         return self._remaining(self._fresh(), role)
+ 
+     # ---- operations ----
++    def reserve_with_gate(self, role, est_input_tokens, est_output_tokens,
++                          gate_fn, peak=None):
++        """SUPPLEMENT-002: hard-cap check + reservation ATOMIC under the
++        cross-process lock. gate_fn(remaining_micro_global) runs inside
++        the lock on the latest record; if it raises, no reservation is
++        persisted and caller must not send. Closes check-then-reserve
++        race between concurrent callers."""
++        if role not in self.role_limits: raise BudgetExceeded(f"unknown role {role}")
++        peak, peak_source = self.peak_now(peak)
++        est_micro = self.cost_micro(est_input_tokens, est_output_tokens, peak)
++        est = _from_micro(est_micro); rid = uuid.uuid4().hex[:12]
++        def fn(rec):
++            if rec.get("budget_frozen"):
++                raise BudgetExceeded("budget frozen; model NOT called")
++            gate_fn(self._remaining_micro(rec))  # raises => refuse, zero send
++            if est_micro > self._remaining_micro(rec, role):
++                raise BudgetExceeded(
++                    f"pre-call reservation refused for {role}: estimated {est:.4f} "
++                    f"> remaining {self._remaining(rec, role):.4f}; model NOT called")
++            rec.setdefault("reservations", {})[rid] = {
++                "role": role, "amount": est, "amount_micro": est_micro,
++                "run_id": self.run_id, "pid": os.getpid(), "status": "active",
++                "created_at": _now().isoformat(),
++                "est_input_tokens": est_input_tokens,
++                "est_output_tokens": est_output_tokens,
++                "peak": peak, "peak_source": peak_source}
++            return rid
++        return self._atomic(fn)
++
+     def reserve(self, role, est_input_tokens, est_output_tokens, peak=None):
+         """Persisted pre-call reservation, serialized across processes.
+         Raises BEFORE any model call if the shared remaining budget is short."""
