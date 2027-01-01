@@ -1,0 +1,137 @@
+{
+  "prompt": "Synthetic smoke test. Reply with exactly this JSON and nothing else: {\"status\":\"ok\",\"value\":42}",
+  "prompt_sha256": "cb3d143fee07f84b453d5b78de88225d232ae092b10a7c7f0496b719fba74e04",
+  "worst_4_requests_cny_peak": 0.016192,
+  "worst_usd_buffer7": 0.0170016,
+  "stub": [
+    {
+      "test": "budget_reject_at_0.049",
+      "pass": true
+    },
+    {
+      "test": "timeout/5xx",
+      "got": "transport_retry",
+      "pass": true
+    },
+    {
+      "test": "429",
+      "got": "transport_retry",
+      "pass": true
+    },
+    {
+      "test": "401",
+      "got": "auth_no_retry",
+      "pass": true
+    },
+    {
+      "test": "truncation",
+      "got": "schema_rerun",
+      "pass": true
+    },
+    {
+      "test": "schema_bad",
+      "got": "schema_rerun",
+      "pass": true
+    },
+    {
+      "test": "ok",
+      "got": "ok",
+      "pass": true
+    },
+    {
+      "test": "held_occupies",
+      "pass": true
+    }
+  ],
+  "requests": [
+    {
+      "attempt": 1,
+      "reserved_cny": 0.004048,
+      "http_status": 200,
+      "elapsed_s": 1.065,
+      "response": {
+        "id": "a7564ca3-30fe-42f1-ba0c-253481c078c1",
+        "object": "chat.completion",
+        "created": 1798821673,
+        "model": "deepseek-flash",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"status\":\"ok\",\"value\":42}",
+              "reasoning_content": "We need answer exactly JSON nothing else. Need comply."
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 53,
+          "completion_tokens": 21,
+          "total_tokens": 74,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 11,
+            "safety_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 53
+        },
+        "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397"
+      },
+      "usage": {
+        "prompt_tokens": 53,
+        "completion_tokens": 21,
+        "total_tokens": 74,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 11,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 53
+      },
+      "actual_cny_offpeak": 0.000137,
+      "actual_cny_peak_upper": 0.000274,
+      "finish_reason": "stop",
+      "schema_ok": true
+    }
+  ],
+  "stop": "success",
+  "ledger": {
+    "budget_cny": 0.05,
+    "reserved": 0.0,
+    "settled": 0.000137,
+    "held": 0,
+    "events": [
+      {
+        "type": "reserve",
+        "amount": 0.004048
+      },
+      {
+        "type": "held",
+        "amount": 0.004048
+      },
+      {
+        "type": "held_released_after_reconcile_stub",
+        "amount": 0.004048
+      },
+      {
+        "type": "reserve",
+        "amount": 0.004048
+      },
+      {
+        "type": "settle",
+        "reserved": 0.004048,
+        "actual": 0.000137
+      }
+    ]
+  },
+  "logical_calls": 1,
+  "actual_requests": 1
+}
