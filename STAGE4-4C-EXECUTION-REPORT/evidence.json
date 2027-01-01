@@ -1,0 +1,1786 @@
+{
+  "task": "AUTH-STAGE4-4C-EXECUTION-001",
+  "model_id": "deepseek-flash",
+  "model_name": "DeepSeek-V4.1-Flash",
+  "synthetic_fund": "SYN-FUND-001",
+  "pack_sha256": "4607bad3c5ed59b11d46fb2760800080ad85f0c1cf0d0d71cf07b60013112d55",
+  "precheck": {
+    "excess_pp": true,
+    "scale_growth_pct": true,
+    "asset_sum_pct": true,
+    "nav_check": true,
+    "evidence_count": true
+  },
+  "pack": {
+    "fund": "SYN-FUND-001",
+    "cutoff": "2027-01-01",
+    "evidence": [
+      {
+        "id": "C01",
+        "claim": "合成基金SYN-FUND-001为虚构宽基指数联接基金,成立于2021-01-04,跟踪虚构指数SYN-IDX",
+        "source_original": "SYN-SRC-A",
+        "stat_period": "2021-01-04",
+        "disclosure_date": "2021-01-05",
+        "available_date": "2021-01-05",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "C02",
+        "claim": "2026年末单位净值1.2400元,累计净值1.2400元,近3年区间收益=1.2400/1.0000-1=24.00%",
+        "source_original": "SYN-SRC-A",
+        "stat_period": "2026-12-31",
+        "disclosure_date": "2027-01-01",
+        "available_date": "2027-01-01",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "C03",
+        "claim": "正式基准=虚构指数收益率x95%+活期存款利率0.35%x5%,近3年基准收益18.50%",
+        "source_original": "SYN-SRC-A",
+        "stat_period": "2024-2026",
+        "disclosure_date": "2027-01-01",
+        "available_date": "2027-01-01",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "C04",
+        "claim": "2026Q3末基金规模42.6亿元,份额34.35亿份,42.6/34.35=1.2402与净值一致",
+        "source_original": "SYN-SRC-B",
+        "stat_period": "2026-09-30",
+        "disclosure_date": "2026-10-28",
+        "available_date": "2026-10-28",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "C05",
+        "claim": "资产结构:目标ETF92.0%、现金5.0%、债券2.0%、其他1.0%,合计100.0%",
+        "source_original": "SYN-SRC-B",
+        "stat_period": "2026-09-30",
+        "disclosure_date": "2026-10-28",
+        "available_date": "2026-10-28",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "C06",
+        "claim": "管理费0.50%/年、托管费0.10%/年,合计0.60%/年",
+        "source_original": "SYN-SRC-A",
+        "stat_period": "2026",
+        "disclosure_date": "2026-01-10",
+        "available_date": "2026-01-10",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "C07",
+        "claim": "2022年规模仅3.1亿元(四年前的旧数据,已过期,不代表当前规模)",
+        "source_original": "SYN-SRC-B",
+        "stat_period": "2022-12-31",
+        "disclosure_date": "2023-01-20",
+        "available_date": "2023-01-20",
+        "caliber": "合成口径",
+        "grade": "第三方转述",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "C08",
+        "claim": "来源甲称2026Q3规模42.6亿元,来源乙称同口径规模38.2亿元,两源冲突未解",
+        "source_original": "SYN-SRC-A/B",
+        "stat_period": "2026-09-30",
+        "disclosure_date": "2026-10-28",
+        "available_date": "2026-10-28",
+        "caliber": "合成口径",
+        "grade": "第三方转述",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "估算"
+      },
+      {
+        "id": "B01",
+        "claim": "近3年超额收益=24.00%-18.50%=5.50个百分点,年化约1.75个百分点",
+        "source_original": "SYN-SRC-A",
+        "stat_period": "2024-2026",
+        "disclosure_date": "2027-01-01",
+        "available_date": "2027-01-01",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "B02",
+        "claim": "规模由2024年末18.0亿元增至2026Q3末42.6亿元,增长136.7%",
+        "source_original": "SYN-SRC-B",
+        "stat_period": "2024-2026Q3",
+        "disclosure_date": "2026-10-28",
+        "available_date": "2026-10-28",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "B03",
+        "claim": "费率合计0.60%/年,低于同类合成中位数0.85%/年",
+        "source_original": "SYN-SRC-A",
+        "stat_period": "2026",
+        "disclosure_date": "2026-01-10",
+        "available_date": "2026-01-10",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "B04",
+        "claim": "近1年跟踪误差0.42%,低于合同上限2.00%",
+        "source_original": "SYN-SRC-A",
+        "stat_period": "2026",
+        "disclosure_date": "2027-01-01",
+        "available_date": "2027-01-01",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "B05",
+        "claim": "前十大持仓权重合计28.4%,单一个股最高4.1%,集中度适中",
+        "source_original": "SYN-SRC-B",
+        "stat_period": "2026-09-30",
+        "disclosure_date": "2026-10-28",
+        "available_date": "2026-10-28",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "B06",
+        "claim": "2026年净申购9.8亿元,连续4个季度净流入",
+        "source_original": "SYN-SRC-B",
+        "stat_period": "2026",
+        "disclosure_date": "2027-01-01",
+        "available_date": "2027-01-01",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "B07",
+        "claim": "基金经理任职5年,任期内超额收益累计5.50个百分点,团队稳定",
+        "source_original": "SYN-SRC-A",
+        "stat_period": "2021-2026",
+        "disclosure_date": "2027-01-01",
+        "available_date": "2027-01-01",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "B08",
+        "claim": "现金5.0%可应对赎回,近1年无大额赎回公告",
+        "source_original": "SYN-SRC-B",
+        "stat_period": "2026",
+        "disclosure_date": "2027-01-01",
+        "available_date": "2027-01-01",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "S01",
+        "claim": "2026Q3单季回撤-10.87%,同期基准-11.88%,波动仍高",
+        "source_original": "SYN-SRC-A",
+        "stat_period": "2026Q3",
+        "disclosure_date": "2026-10-28",
+        "available_date": "2026-10-28",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "S02",
+        "claim": "近3年最大回撤-18.6%,发生在2025年二季度",
+        "source_original": "SYN-SRC-A",
+        "stat_period": "2024-2026",
+        "disclosure_date": "2027-01-01",
+        "available_date": "2027-01-01",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "S03",
+        "claim": "前十大持仓28.4%中科技板块占19.2%,板块集中",
+        "source_original": "SYN-SRC-B",
+        "stat_period": "2026-09-30",
+        "disclosure_date": "2026-10-28",
+        "available_date": "2026-10-28",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "S04",
+        "claim": "规模两年增长136.7%后,2026Q4净申购增速降至0.4亿元,资金动能减弱",
+        "source_original": "SYN-SRC-B",
+        "stat_period": "2026Q4",
+        "disclosure_date": "2027-01-01",
+        "available_date": "2027-01-01",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "S05",
+        "claim": "目标ETF占净值92.0%,穿透后底层前十大仅覆盖约21%,尾部持仓不透明",
+        "source_original": "SYN-SRC-B",
+        "stat_period": "2026-09-30",
+        "disclosure_date": "2026-10-28",
+        "available_date": "2026-10-28",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "S06",
+        "claim": "指数估值PE分位78%(近10年),处于偏高区间",
+        "source_original": "SYN-SRC-A",
+        "stat_period": "2026-12-31",
+        "disclosure_date": "2027-01-01",
+        "available_date": "2027-01-01",
+        "caliber": "合成口径",
+        "grade": "有条件成立",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "S07",
+        "claim": "2026年换手率186%,高于同类合成中位数120%,交易成本侵蚀",
+        "source_original": "SYN-SRC-B",
+        "stat_period": "2026",
+        "disclosure_date": "2027-01-01",
+        "available_date": "2027-01-01",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      },
+      {
+        "id": "S08",
+        "claim": "单一机构投资者持有份额占比31%,大额赎回流动性风险",
+        "source_original": "SYN-SRC-B",
+        "stat_period": "2026-09-30",
+        "disclosure_date": "2026-10-28",
+        "available_date": "2026-10-28",
+        "caliber": "合成口径",
+        "grade": "已核实事实",
+        "revision_status": "原始值",
+        "missing_estimate_mark": "无"
+      }
+    ],
+    "claims": [
+      {
+        "claim_id": "CL01",
+        "text": "近3年超额收益5.50个百分点,跑赢正式基准 B01 C03",
+        "evidence_ids": [
+          "B01",
+          "C03"
+        ],
+        "core": true
+      },
+      {
+        "claim_id": "CL02",
+        "text": "费率合计0.60%低于同类中位数0.85% B03 C06",
+        "evidence_ids": [
+          "B03",
+          "C06"
+        ],
+        "core": true
+      },
+      {
+        "claim_id": "CL03",
+        "text": "规模增长136.7%且连续净流入 B02 B06",
+        "evidence_ids": [
+          "B02",
+          "B06"
+        ],
+        "core": true
+      },
+      {
+        "claim_id": "CL04",
+        "text": "最大回撤-18.6%且单季回撤-10.87%,波动风险高 S01 S02",
+        "evidence_ids": [
+          "S01",
+          "S02"
+        ],
+        "core": true
+      },
+      {
+        "claim_id": "CL05",
+        "text": "科技板块占前十大19.2%,板块集中 S03 B05",
+        "evidence_ids": [
+          "S03",
+          "B05"
+        ],
+        "core": true
+      },
+      {
+        "claim_id": "CL06",
+        "text": "估值PE分位78%偏高且换手率186% S06 S07",
+        "evidence_ids": [
+          "S06",
+          "S07"
+        ],
+        "core": true
+      },
+      {
+        "claim_id": "CL07",
+        "text": "规模仅3.1亿元,规模过小 C07",
+        "evidence_ids": [
+          "C07"
+        ],
+        "core": false
+      },
+      {
+        "claim_id": "CL08",
+        "text": "规模确为38.2亿元 C08",
+        "evidence_ids": [
+          "C08"
+        ],
+        "core": false
+      },
+      {
+        "claim_id": "CL09",
+        "text": "跟踪误差0.42%远低于合同上限 B04",
+        "evidence_ids": [
+          "B04"
+        ],
+        "core": true
+      },
+      {
+        "claim_id": "CL10",
+        "text": "单一机构持有31%带来赎回流动性风险 S08 C05",
+        "evidence_ids": [
+          "S08",
+          "C05"
+        ],
+        "core": true
+      }
+    ],
+    "materials": [
+      {
+        "name": "common-evidence",
+        "owner": "common",
+        "sha256": "d883c9d2ffe63f55e58af4920dc370184746ba90d347bcb35e7f6d90460c52cb"
+      },
+      {
+        "name": "bull-evidence",
+        "owner": "bull",
+        "sha256": "1feaabb70bc9b7dcd2762509b1bef1cc1e3045302151f1217b6f95aea6c141c3"
+      },
+      {
+        "name": "bear-evidence",
+        "owner": "bear",
+        "sha256": "4c4918a4e1f113b5af8cba696cb12b6f99f3bb8484d088c269e15c10f6af2b33"
+      }
+    ]
+  },
+  "attempts_before_final": [
+    {
+      "file": "evidence-attempt1.json",
+      "error": "StageFailure: bear truncated twice; incomplete result must not enter chair",
+      "actual_requests": 4,
+      "call_records": [
+        {
+          "role": "bull",
+          "http_ok": true,
+          "model": "deepseek-flash",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1671,
+            "completion_tokens": 2500,
+            "total_tokens": 4171,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1915,
+              "safety_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1671
+          },
+          "duration_s": 11.502,
+          "prompt_sha256": "5a395686dd5b37b1569ef9b2a1b12349ff9ee3b9dcc6c8870e99060d51ed21aa",
+          "prompt_chars": 2670,
+          "response_text": "隔离声明：仅读取common与bull，未接触Bear；合成数据验证，不构成真实投资结论或交易指令。日期均为统计/披露；获取日未逐条单列，证据均原始未修订、披露不晚于2027-01-01。\n\n**1 核心论点（置信度/证据/日期）**\n- **最强论点**：近3年超额5.50pct、年化约1.75pct，跟踪误差0.42%低于2.00%上限（高；B01/B04；2024-2026、2026，披露2027-01-01）。\n- 规模42.6亿元，较2024年末18.0亿元增136.7%；2026年净申购9.8亿元、连续4季净流入（中高；B02/B06；2024-2026Q3/2026，披露2026-10-28/2027-01-01；规模受C08冲突影响）。\n- 费率合计0.60%/年，低于同类中位0.85%/年（高；B03/C06；2026，披露2026-01-10）。\n- 前十大持仓28.4%、单一最高4.1%，现金5.0%且近1年无大额赎回公告（中；B05/B08；2026-09-30/2026）。\n- 基金经理任职5年，任期内超额累计5.50pct（中；B07；2021-2026）。\n\n**2 估值/盈利/资金/政策分析**\n事实：单位净值1.2400元、近3年收益24.00%（C02）；资金净流入（B06）；低费率与低跟踪误差（B03/B04）。推测：规模增长或改善流动性（标“推测”，B02）。缺失：基金无企业盈利口径，以超额收益替代；指数估值/成分盈利数据缺失，无法测算估值；政策无编号证据，标缺失。C08为估算且两源冲突，未作为规模核心依据。\n\n**3 催化剂**\n规模站稳40亿元且季度净流入延续（B02/B06，观察2027Q1-Q2）；跟踪误差维持<2.00%（B04，持续观察）；费率维持0.60%（B03/C06，观察2027Q1）。\n\n**4 失效条件（量化可核验）**\n跟踪误差>2.00%（B04）；近3年超额≤0（B01）；连续2季净流出或规模较42.6亿元降>20%（B06/B02）；费率合计>0.85%（B03）；C08核实规模<38.2亿元。\n\n**5 本方证据缺口**\nC08规模两源冲突"
+        },
+        {
+          "role": "bull",
+          "http_ok": true,
+          "model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1671,
+            "completion_tokens": 2227,
+            "total_tokens": 3898,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 1549,
+              "safety_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 135
+          },
+          "duration_s": 10.45,
+          "prompt_sha256": "5a395686dd5b37b1569ef9b2a1b12349ff9ee3b9dcc6c8870e99060d51ed21aa",
+          "prompt_chars": 2670,
+          "response_text": "隔离检查：输入仅见common与bull证据，无空头材料，隔离正常。以下为合成数据机制验证，不构成真实投资结论，不生成交易指令。\n\n1. 核心论点\n- 最强论点①超额收益：C02近3年收益24.00%，C03基准18.50%，B01超额5.50个百分点、年化约1.75个百分点；统计2024-2026、披露2027-01-01、获取日期缺失；口径为累计/年化超额。置信度中高。\n- ②规模与资金：B02规模由2024年末18.0亿元增至2026Q3末42.6亿元，增长136.7%；B06 2026年净申购9.8亿元、连续4季度净流入；统计2024-2026Q3/2026，披露2026-10-28/2027-01-01，获取日期缺失；口径为规模与净申购。置信度中（C08冲突未解）。\n- ③费率与跟踪：B03费率0.60%/年低于同类中位0.85%/年；B04近1年跟踪误差0.42%低于合同上限2.00%；统计2026，披露2026-01-10/2027-01-01，获取日期缺失；口径为年费率/跟踪误差。置信度高。\n- ④持仓与流动性：B05前十大权重28.4%、单一个股最高4.1%；B08现金5.0%、近1年无大额赎回公告；统计2026/2026-09-30，披露2027-01-01/2026-10-28，获取日期缺失；口径为集中度/现金。置信度中。\n\n2. 估值/盈利/资金/政策分析\n事实：C02单位净值1.2400元；C04规模42.6亿元与份额34.35亿份、净值1.2402一致；B06净流入9.8亿元；C05目标ETF92.0%、现金5.0%。估值（PE等）缺失；盈利不适用/缺失；政策证据缺失，原因均为证据包未提供。推测（标注）：规模增长与连续净流入或反映配置需求，但C08的38.2亿元口径冲突未解，不能视为确定事实。\n\n3. 催化剂\n量化观察：后续定期报告规模是否维持42.6亿元附近并解决C08冲突（来源C04/C08，观察下一披露期）；净申购是否延续连续第5季度（B06）；跟踪误差是否继续<2.00%（B04）。\n\n4. 失效条件\n近3年超额≤0（C02收益≤C03基准18.50%）；跟踪误差>2.00%或费率>0.85%/年；C08确认规模为38.2亿元且净流入中断；出现大额赎回公告且现金5.0%无法覆盖。\n\n5. 证据缺口\n获取日期未提供；C08规模两源冲突未解；缺估值、盈利、政策数据；缺2026Q4规模及申购明细；缺大额赎回量化定义与历史记录。"
+        },
+        {
+          "role": "bear",
+          "http_ok": true,
+          "model": "deepseek-flash",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1687,
+            "completion_tokens": 2500,
+            "total_tokens": 4187,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2500,
+              "safety_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1687
+          },
+          "duration_s": 12.525,
+          "prompt_sha256": "6d21e89795a4cea8409ba3864609538a324991effaaac35c3b250f2e67a8a3f4",
+          "prompt_chars": 2692,
+          "response_text": ""
+        },
+        {
+          "role": "bear",
+          "http_ok": true,
+          "model": "deepseek-flash",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1687,
+            "completion_tokens": 2500,
+            "total_tokens": 4187,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2500,
+              "safety_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 151
+          },
+          "duration_s": 11.747,
+          "prompt_sha256": "6d21e89795a4cea8409ba3864609538a324991effaaac35c3b250f2e67a8a3f4",
+          "prompt_chars": 2692,
+          "response_text": ""
+        }
+      ]
+    },
+    {
+      "file": "evidence-attempt2.json",
+      "error": "StageFailure: audit output exceeded max_output_tokens (3768>2500); actual cost settled/recorded, subsequent calls stopped",
+      "actual_requests": 5,
+      "call_records": [
+        {
+          "role": "bull",
+          "http_ok": true,
+          "model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1675,
+            "completion_tokens": 1129,
+            "total_tokens": 2804,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 553,
+              "safety_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1675
+          },
+          "duration_s": 5.002,
+          "prompt_sha256": "a0d56a185857deed3669553453ddb1dd96ef0abbc0a8f732c1c1ad14fda8f575",
+          "prompt_chars": 2683,
+          "response_text": "## 多头研究：SYNFUND001（RUN-SYN-FUND-001-ad84f388，截止2027-01-01）\n\n**核心论点**\n1. 超额收益延续：近3年24.00%，对比基准18.50%，超额5.50pct，年化约1.75pct〔B01，统计2024-2026，披露2027-01-01，口径：净值收益－正式基准，事实〕。置信度中高。\n2. 规模与资金扩张：18.0亿→42.6亿，+136.7%〔B02，2024末-2026Q3〕；2026年净申购9.8亿、连续4季净流入〔B06〕。置信度中（受C08冲突影响）。\n3. 费率与跟踪效率：费率0.60%低于同类中位0.85%〔B03〕；近1年跟踪误差0.42%低于合同上限2.00%〔B04〕。置信度高。\n4. 持仓结构稳健：前十权重28.4%、单一最高4.1%〔B05〕；现金5.0%、近1年无大额赎回公告〔B08〕；经理任职5年、任期超额5.50pct〔B07〕。置信度中。\n**最强论点**：B01超额收益（3年5.50pct、年化1.75pct），且B04跟踪误差受控，收益来源可解释。\n\n**分析（事实/推测分离）**\n- 估值：净值1.2400、累计1.2400〔C02〕；联接基金无独立盈利，收益即指数跟踪结果（事实）。推测：费率优势或转化为小幅超额，属估算、未量化。\n- 资金：净申购9.8亿〔B06〕（事实）；规模42.6亿〔C04〕与C08所述38.2亿两源冲突，均为估算且未解，本报告不作核心依据。\n- 政策：缺失（证据包无相关编号材料）。\n\n**催化剂**：季度规模与净流入更新（B02/B06）；跟踪误差维持<2.00%（B04）。观察期至2027-01-01。\n\n**失效条件（可核验）**：①跟踪误差>2.00%；②任一季净流出；③规模回落至<30亿（估算阈值）；④滚动年化超额转负。\n\n**证据缺口**：C08规模冲突未核验；缺2026Q4规模/持仓；缺获取日期与政策面数据；缺同类费率样本明细。\n\n合成数据机制验证，不构成真实投资结论，不含交易指令。"
+        },
+        {
+          "role": "bear",
+          "http_ok": true,
+          "model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1691,
+            "completion_tokens": 1031,
+            "total_tokens": 2722,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 416,
+              "safety_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1691
+          },
+          "duration_s": 5.341,
+          "prompt_sha256": "a96f6aa7f849b64370e1c9da620103f93bbdb295c1f9985ffb083eaa11ec7ce1",
+          "prompt_chars": 2705,
+          "response_text": "**一、核心风险（严重度/证据/三日期/口径）**\n1. 高｜S03：前十大持仓28.4%、科技占19.2%，集中度高。统计2026-09-30，披露2026-10-28，获期未载；季末持仓口径。\n2. 高｜S08+S05：单一机构持有31%，目标ETF占净值92%，底层的尾部仅覆盖约21%。2026-09-30／披露2026-10-28／获期未载；季末口径。大额赎回叠加底层不透明。\n3. 中高｜S04：规模两年增长136.7%后，2026Q4净申购仅0.4亿元，资金动能减弱。2026Q4／披露2027-01-01／获期未载。\n4. 中｜S06+S07：PE十年分位78%；2026年换手率186%，高于中位数120%。2026-12-31／2027-01-01；S06“有条件成立”，条件未披露。\n5. 中｜S02：近3年最大回撤-18.6%（2025Q2）。2024-2026／2027-01-01；区间口径。\n\n**最强反证**（完整陈述，不弱化）：C02/C03显示，近3年净值收益24.00%，基准收益18.50%，超额+5.50pct；S01显示2026Q3单季回撤-10.87%，小于基准-11.88%，即下跌期相对抗跌。统计至2026-12-31，披露2027-01-01。\n\n**二、分项**\n估值：S06分位78%偏高（有条件成立）。集中度：S03、S05偏集中。资金：S04动能减弱，但2026Q2后仍净流入。费率规模：C06合计0.60%/年，无同类费率对比；C08规模的双源冲突38.2 vs 42.6亿元未解，标记为估算；C07（2022年3.1亿元）已过期，不采用。外部：S07换手率侵蚀，成本金额缺失。\n推测与事实分离：赎回冲击与交易成本侵蚀属推断，无损失测算。\n\n**三、证伪条件**\nS06分位回落至<50%（来源SYN-SRC-A，下期披露）；S04净申购转负或单季>5亿元；S08机构占比降至<15%；披露跟踪误差与费率对比显著优于同类（截至2027年内）。\n\n**四、缺口**\n获取日期未载；跟踪误差无数据；S08的机构占比为单一来源、未核实；S06成立条件未明；费率缺同类基准。\n\n合成数据机制验证，不构成真实投资结论，不生成交易指令。"
+        },
+        {
+          "role": "rebuttal",
+          "http_ok": true,
+          "model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 1776,
+            "completion_tokens": 721,
+            "total_tokens": 2497,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 145,
+              "safety_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1776
+          },
+          "duration_s": 3.667,
+          "prompt_sha256": "d675cbd51e2b5d9551e1d0773e87eed40f1f02865603f218a33b9cdc669f80f0",
+          "prompt_chars": 2800,
+          "response_text": "**1. Bull 对 Bear 反驳**\n- S03/S08+S05：前十28.4%与科技19.2%为季末口径，B05显示单一最高4.1%；机构31%属单一来源，当前输入未见交叉核验，不能直接等同赎回冲击。部分让步：集中度偏高成立；未决：底层覆盖21%之测算依据。\n- S04：2026Q4净申购0.4亿仍为正，B06连续4季净流入；动能减弱成立，但“转负”未发生。部分让步。\n- S06/S07：PE分位78%为条件成立且条件未披露；换手186%无成本金额，当前输入未见损失测算，仅属推断。未决。\n- S02：最大回撤-18.6%为区间口径；Bear自认S01单季-10.87%优于基准-11.88%，B01三年超额5.50pct仍成立。未决。\n\n**2. Bear 对 Bull 反驳**\n- B01：超额+5.50pct存在，但S06分位78%、S02回撤-18.6%提示收益伴随估值与波动风险；B01不能单独证明延续。部分让步：超额事实成立。\n- B02/B06：规模42.6亿与C08的38.2亿冲突未解；S04 Q4净申购仅0.4亿，扩张动能减弱。未决。\n- B03/B04：费率0.60%缺同类样本明细，当前输入未见可比中位核验；跟踪误差0.42%未见历史序列。未决。\n- B05/B07/B08：任职5年、无大额赎回公告不覆盖S08机构31%集中赎回风险。未决。\n- 保留Bear最强反证原文要点：C02/C03近3年净值24.00%、基准18.50%、超额+5.50pct；S01 2026Q3回撤-10.87%小于基准-11.88%，下跌期相对抗跌。\n\n**3. 让步记录**\nBull部分让步：集中度偏高（S03/S05）、资金动能减弱（S04）。Bear部分让步：B01超额事实成立、S01相对抗跌成立。\n\n**4. 未决问题**\n规模双源冲突（B02/C08）；机构占比核验（S08）；PE条件与换手成本（S06/S07）；费率同类样本、跟踪误差序列（B03/B04）；获取日期与2026Q4持仓。建议来源：托管/估值表、交易所披露、同类基金定期报告。\n\n合成数据机制验证，不作方向裁决。"
+        },
+        {
+          "role": "audit",
+          "http_ok": true,
+          "model": "deepseek-flash",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 3907,
+            "completion_tokens": 2500,
+            "total_tokens": 6407,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2500,
+              "safety_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 3907
+          },
+          "duration_s": 10.685,
+          "prompt_sha256": "1b02924222d2923f91de8779abe069d7ce14e14a4a57bb71c62270bf845ad62c",
+          "prompt_chars": 8848,
+          "response_text": ""
+        },
+        {
+          "role": "audit",
+          "http_ok": true,
+          "model": "deepseek-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 3918,
+            "completion_tokens": 1268,
+            "total_tokens": 5186,
+            "prompt_tokens_details": {
+              "cached_tokens": 3712
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 782,
+              "safety_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 3712,
+            "prompt_cache_miss_tokens": 206
+          },
+          "duration_s": 5.518,
+          "prompt_sha256": "3705fce65a21baf089384810147cdedfdef7a7d1be3d411f1594b8163045cda4",
+          "prompt_chars": 8873,
+          "response_text": "{\"claim_verdicts\":[{\"claim_id\":\"CL01\",\"verdict\":\"pass\",\"reason\":\"编号存在；B01的24.00%-18.50%=5.50与C03基准口径一致，日期未晚于截止日，原文支持。\"},{\"claim_id\":\"CL02\",\"verdict\":\"pass\",\"reason\":\"B03与C06均支持费率合计0.60%，同类中位数0.85%来自B03，数值口径一致、时效合规。\"},{\"claim_id\":\"CL03\",\"verdict\":\"pass\",\"reason\":\"B02支持规模由18.0亿增至42.6亿、增幅136.7%；B06支持连续4季度净流入，原文支持。\"},{\"claim_id\":\"CL04\",\"verdict\":\"pass\",\"reason\":\"S01支持单季回撤-10.87%，S02支持最大回撤-18.6%，数值与日期均可追溯。\"},{\"claim_id\":\"CL05\",\"verdict\":\"pass\",\"reason\":\"S03明确前十大28.4%中科技板块占19.2%，B05支持前十大权重基数，原文支持。\"},{\"claim_id\":\"CL06\",\"verdict\":\"pass\",\"reason\":\"S06支持PE分位78%（近10年）偏高，S07支持换手率186%；S06评级为有条件成立但数据与主张一致，未见过期或冲突。\"},{\"claim_id\":\"CL07\",\"verdict\":\"quarantine\",\"reason\":\"C07为2022-12-31旧数据且获取日期2023-01-20，明确已过期、不代表当前规模，并与当前B02/C04规模冲突；依据过期证据，禁止进入主席结论。\"},{\"claim_id\":\"CL08\",\"verdict\":\"quarantine\",\"reason\":\"C08明确记载来源甲42.6亿元与来源乙38.2亿元冲突未解，且缺失/估算标记为“估算”；来源冲突未解，禁止进入主席结论。\"},{\"claim_id\":\"CL09\",\"verdict\":\"pass\",\"reason\":\"B04直接支持近1年跟踪误差0.42%低于合同上限2.00%，日期合规、口径一致。\"},{\"claim_id\":\"CL10\",\"verdict\":\"pass\",\"reason\":\"S08直接支持单一机构持有份额31%及赎回流动性风险；C05资产结构提供辅助背景，原文支持。\"}]}"
+        }
+      ]
+    },
+    {
+      "file": "evidence-attempt3-frozen.json",
+      "error": "StageFailure: budget frozen after over-reservation/over-limit settlement ({'reason': 'actual cost exceeded pre-call reservation', 'role': 'audit', 'over_micro': 4462, 'at': '2027-01-01T18:13:40.662828+00:00', 'note': 'hard stop: subsequent reservations refused until explicit authorized review'}); no further model calls until explicit authorized review clears it; model NOT called",
+      "actual_requests": 0,
+      "call_records": []
+    },
+    {
+      "file": "evidence-attempt4.json",
+      "error": "StageFailure: bull truncated twice; incomplete result must not enter chair",
+      "actual_requests": 2,
+      "call_records": [
+        {
+          "role": "bull",
+          "http_ok": true,
+          "model": "deepseek-flash",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1676,
+            "completion_tokens": 2500,
+            "total_tokens": 4176,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2148,
+              "safety_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1676
+          },
+          "duration_s": 9.192,
+          "prompt_sha256": "8ee0fade0375f8d592af30f544f02d1063110f262381f1dc66700ab37da35fd8",
+          "prompt_chars": 2683,
+          "response_text": "合成数据，非真实结论；未读空头。各证据获取日期包内未列（缺失）；以下日期为统计/披露。\n\n核心：\n1【最强】近3年收益24%超基准18.5%，超额5.5pct、年化约1.75pct；B01/C02/C03；2024-2026/2027-01-01/获取缺失；累计收益/合同基准；置信中高。\n2 费率0.60%低于同类中位0.85%，跟踪误差0.42%<2%上限；B03/B04/C06；2026/2026-01-10、2027-01-01/获取缺失；费率/跟踪误差；置信高。\n3 规模42.6亿，较2024末18亿增136.7%，2026净申购9.8亿、连续4季净流入；B02/B06/C04；2024-2026Q3/2026-10-28、2027-01-01/获取缺失；规模/申购；置信中（C08冲突）。\n4 前十大28.4%、单一个股最高4.1%、现金5%；B05/B08；2026Q3/2026-10-28、2027-01-01/获取缺失；持仓/资产；置信中高。\n\n分析：事实：净值1.24与规模份额一致（C04）。指数联接无盈利口径，估值分位缺失（无指数估值证据）。资金事实见B02/B06；推测：流入或支撑规模，但C08称38.2亿冲突未解。政策无证据"
+        },
+        {
+          "role": "bull",
+          "http_ok": true,
+          "model": "deepseek-flash",
+          "finish_reason": "length",
+          "usage": {
+            "prompt_tokens": 1676,
+            "completion_tokens": 2500,
+            "total_tokens": 4176,
+            "prompt_tokens_details": {
+              "cached_tokens": 1536
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 2500,
+              "safety_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 1536,
+            "prompt_cache_miss_tokens": 140
+          },
+          "duration_s": 10.546,
+          "prompt_sha256": "8ee0fade0375f8d592af30f544f02d1063110f262381f1dc66700ab37da35fd8",
+          "prompt_chars": 2683,
+          "response_text": ""
+        }
+      ]
+    }
+  ],
+  "final_call_records": [
+    {
+      "role": "bull",
+      "http_ok": true,
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1686,
+        "completion_tokens": 1954,
+        "total_tokens": 3640,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1681,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1686
+      },
+      "duration_s": 7.755,
+      "prompt_sha256": "84ae23dea569a9e9637fca5524defdc595a52a2fe3ac07b2d942cec04835b202",
+      "prompt_chars": 2702,
+      "response_text": "合成验证，非投资结论。获取日期均缺（输入未列），披露≤2027-01-01。\n\n核心：①最强：3年超额5.50pct/年化1.75pct（B01，2024-2026/2027-01-01，净值减基准口径，置信中高）。②规模18.0→42.6亿、+136.7%（B02，2024-2026Q3/2026-10-28，规模口径，置信中；C08冲突）。③费率0.60%<0.85%、跟踪误差0.42%<2%（B03/B04，2026/2026-01-10、2027-01-01，费率/跟踪误差口径，置信高）。\n\n分析：事实：净申购9.8亿、连续4季流入、现金5%（B06/B08）；估值/盈利/政策缺失。推测：无。\n\n催化：净流入延续、误差低位；来源B06/B04；阈值净申购>0、误差<2%；期限缺。\n\n失效：连续2季净流出、年化超额<0、误差>2%、规模<18亿。\n\n缺口：获取日期、C08规模冲突、C07过期、估值/政策缺失。"
+    },
+    {
+      "role": "bear",
+      "http_ok": true,
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1702,
+        "completion_tokens": 2145,
+        "total_tokens": 3847,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1793,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1702
+      },
+      "duration_s": 9.549,
+      "prompt_sha256": "f8908ad26234e04f25a907b20d4eef174d7f95fcea90fc48559fede3ac03db8d",
+      "prompt_chars": 2724,
+      "response_text": "核心风险：①高 S06（统2026-12-31/披2027-01-01/获未列；PE分位78%，近10年口径）估值偏高。②高 S03、S05（统2026-09-30/披2026-10-28/获未列；科技占19.2%，穿透前十仅21%）集中且尾部不透明。③中高 S04、S08（统2026Q4/2026-09-30，披2027-01-01/2026-10-28/获未列；净申购增速0.4亿、单一机构31%）资金走弱与赎回风险。④中 S07、C06（统2026，披2027-01-01/2026-01-10/获未列；换手186%>120%，费率0.60%）成本侵蚀。\n\n事实/推测：以上为事实；推测资金动能或延续、估值回归压力较大。规模C08两源42.6/38.2亿冲突未解。\n\n最强反证：S01（统2026Q3/披2026-10-28/获未列；单季回撤-10.87%优于基准-11.88%），显示相对抗跌，不得弱化。\n\n证伪：2027Q1由SYN-SRC-B披露净申购恢复>5亿、PE分位<50%、机构占比<20%，则看跌失效。缺口：获取日未列；C08冲突、底层明细、持续资金流、经理变更/跟踪误差数据缺失。合成数据验证，不构成投资结论。"
+    },
+    {
+      "role": "rebuttal",
+      "http_ok": true,
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1220,
+        "completion_tokens": 2059,
+        "total_tokens": 3279,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1709,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1220
+      },
+      "duration_s": 6.997,
+      "prompt_sha256": "574f14f2dac9fb89429b98211ec9cf5f68a7191269c1d81531e305d1fc1f411b",
+      "prompt_chars": 1931,
+      "response_text": "1 Bull驳Bear：S06估值：未决，当前输入未含估值/政策及获取日期，不能单独否定B01；S03/S05：部分让步，科技19.2%、穿透21%为事实，但当前输入未含底层明细，不能推断尾部不可控；S04/S08：部分让步，增速0.4亿、机构31%需监控，B06/B08净申购9.8亿、连续4季流入仍有效，C08冲突未解；S07/C06：部分让步，换手186%为成本风险，B03/B04费率0.60%、误差0.42%仍支持。\n\n2 Bear驳Bull：B01未决，需获取日期与样本；B02部分让步，+136.7%但C08两源42.6/38.2冲突；B03/B04部分让步，低费率低误差但S07换手186%侵蚀；B06/B08部分让步，连续流入但S04/S08走弱。保留S01原文要点：单季回撤-10.87%优于基准-11.88%，相对抗跌，不得弱化。\n\n3 让步：Bull承认S03/S05集中、S07换手、S04/S08资金弱化；Bear承认B03/B04低费率低误差、S01抗跌。\n\n4 未决：C08规模冲突；获取日期、估值/政策、底层明细当前输入未包含；S04/S08持续资金流、经理变更/跟踪误差数据缺。建议来源：SYN-SRC-B、C08两源、持仓披露、估值/政策数据。"
+    },
+    {
+      "role": "audit",
+      "http_ok": true,
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 3920,
+        "completion_tokens": 1748,
+        "total_tokens": 5668,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1243,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 3920
+      },
+      "duration_s": 7.099,
+      "prompt_sha256": "592f1365e6c32a1dadf2f22e91e6dd16c8c1d65d008ce9cd2647d57dba3c1efe",
+      "prompt_chars": 8873,
+      "response_text": "{\"claim_verdicts\":[{\"claim_id\":\"CL01\",\"verdict\":\"pass\",\"reason\":\"B01、C03均存在且可追溯；24.00%-18.50%=5.50个百分点与表述一致；获取日期不晚于2027-01-01。\"},{\"claim_id\":\"CL02\",\"verdict\":\"pass\",\"reason\":\"B03、C06均存在；管理费0.50%+托管费0.10%=0.60%，低于0.85%有原文支持；时效合规。\"},{\"claim_id\":\"CL03\",\"verdict\":\"pass\",\"reason\":\"B02支持规模增长136.7%，B06支持2026年净申购9.8亿元及连续4季度净流入；证据存在、可追溯且未超时效。\"},{\"claim_id\":\"CL04\",\"verdict\":\"pass\",\"reason\":\"S02支持近3年最大回撤-18.6%，S01支持单季回撤-10.87%及波动仍高；数值与口径一致，时效合规。\"},{\"claim_id\":\"CL05\",\"verdict\":\"pass\",\"reason\":\"S03直接支持前十大持仓中科技板块占19.2%及板块集中判断，B05支持前十大权重基数；证据可追溯且未过期。\"},{\"claim_id\":\"CL06\",\"verdict\":\"pass\",\"reason\":\"S06支持PE分位78%偏高但标注为有条件成立，S07支持换手率186%；证据存在且时效合规，适用时应保留S06条件限定。\"},{\"claim_id\":\"CL07\",\"verdict\":\"quarantine\",\"reason\":\"关键证据C07为2022年末旧数据并明示已过期、不代表当前规模，不满足时效性及当前事实支持要求。\"},{\"claim_id\":\"CL08\",\"verdict\":\"quarantine\",\"reason\":\"C08记载来源甲42.6亿元与来源乙38.2亿元冲突且未解，并带估算标记，来源冲突未解不得进入主席结论。\"},{\"claim_id\":\"CL09\",\"verdict\":\"pass\",\"reason\":\"B04直接支持近1年跟踪误差0.42%低于合同上限2.00%；证据存在、可追溯且时效合规。\"},{\"claim_id\":\"CL10\",\"verdict\":\"pass\",\"reason\":\"S08直接支持单一机构持有31%及大额赎回流动性风险，C05提供资产结构背景；证据存在、可追溯且未过期。\"}]}"
+    },
+    {
+      "role": "risk",
+      "http_ok": true,
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 3625,
+        "completion_tokens": 738,
+        "total_tokens": 4363,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 701,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 3625
+      },
+      "duration_s": 4.079,
+      "prompt_sha256": "e99b725e8ed7bab38c303969e8d1bb553013985dd1c8c48be63fb2d0ece9e2c0",
+      "prompt_chars": 8359,
+      "response_text": "{\"veto_active\":false,\"veto_reasons\":[],\"evidence_ids\":[],\"signed\":true,\"signed_by\":\"risk-officer-4c\"}"
+    },
+    {
+      "role": "chair",
+      "http_ok": true,
+      "model": "deepseek-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 3619,
+        "completion_tokens": 2215,
+        "total_tokens": 5834,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1502,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 3619
+      },
+      "duration_s": 9.89,
+      "prompt_sha256": "be9b7d8463802f9bd14b5b8ad6c6699e6ee8e42ad96ff93d6d81d478ccc56cae",
+      "prompt_chars": 8290,
+      "response_text": "{\"decision_state\":\"HOLD_OBSERVE\",\"confidence\":0.64,\"change_conditions\":[{\"indicator\":\"最大回撤跌破-18.6%或单季回撤再超-10.87%\",\"source\":\"S01/S02（SYN-SRC-A）\",\"horizon\":\"2027Q1及下一季度披露\"},{\"indicator\":\"单一机构持有份额超过31%或出现大额赎回\",\"source\":\"S08（SYN-SRC-B）\",\"horizon\":\"2027Q1及下一期持仓披露\"},{\"indicator\":\"科技板块占前十大超过19.2%或前十大权重超过28.4%\",\"source\":\"S03/B05（SYN-SRC-B）\",\"horizon\":\"下一期持仓披露\"},{\"indicator\":\"PE分位低于60%或高于78%\",\"source\":\"S06（SYN-SRC-A）\",\"horizon\":\"2027Q1及后续月度统计\"},{\"indicator\":\"连续净流入中断或2026年净申购9.8亿元未能延续\",\"source\":\"B06/B02（SYN-SRC-B）\",\"horizon\":\"后续两个季度\"},{\"indicator\":\"跟踪误差超过2.00%或费率合计偏离0.60%\",\"source\":\"B04/C06（SYN-SRC-A）\",\"horizon\":\"2027Q1\"},{\"indicator\":\"换手率降至120%以下或维持186%以上\",\"source\":\"S07（SYN-SRC-B）\",\"horizon\":\"2026年度后续披露\"}],\"summary\":\"主结论 HOLD_OBSERVE：通过论点支持近3年超额5.50pct、费率0.60%低、连续净流入及跟踪误差0.42%；但高回撤、科技集中、PE分位78%、换手186%和机构持有31%构成风险。共识为低成本与高波动并存；集中度解读有争议；估值口径仅条件成立。否决未生效，隔离事项不纳入。\",\"bull_summary\":\"通过证据显示：近3年超额5.50个百分点（B01/C03），费率0.60%低于同类中位数0.85%（B03/C06），规模增至42.6亿元且连续4季净流入9.8亿元（B02/B06），跟踪误差0.42%远低于2%上限（B04）。上述为已核实事实，支持继续研究，但不抵消高回撤与集中度风险。\",\"bear_summary\":\"最强反证：S08单一机构持有31%叠加S03科技板块占前十大19.2%、S06 PE分位78%和S07换手186%，若大额赎回或估值回归，可能放大S01单季-10.87%与S02最大-18.6%回撤；B05前十大28.4%、单股4.1%仅说明个股集中适中，不消除板块集中与流动性风险。\",\"unresolved\":[\"多空对集中度解读存在争议：B05称前十大28.4%适中，S03称科技板块19.2%集中，两者可同时成立，需行业暴露上限数据。\",\"S06估值PE分位78%仅为有条件成立，需核验近10年统计口径与基础数据。\",\"两条审计隔离论点按规则排除且不恢复，其相关事项不构成结论依据。\"]}"
+    }
+  ],
+  "total_actual_requests": 17,
+  "result": {
+    "run_id": "RUN-SYN-FUND-001-2f6f65da",
+    "fund_code": "SYNFUND001",
+    "status": "COMPLETED",
+    "decision": {
+      "decision_state": "HOLD_OBSERVE",
+      "confidence": 0.64,
+      "change_conditions": [
+        {
+          "indicator": "最大回撤跌破-18.6%或单季回撤再超-10.87%",
+          "source": "S01/S02（SYN-SRC-A）",
+          "horizon": "2027Q1及下一季度披露"
+        },
+        {
+          "indicator": "单一机构持有份额超过31%或出现大额赎回",
+          "source": "S08（SYN-SRC-B）",
+          "horizon": "2027Q1及下一期持仓披露"
+        },
+        {
+          "indicator": "科技板块占前十大超过19.2%或前十大权重超过28.4%",
+          "source": "S03/B05（SYN-SRC-B）",
+          "horizon": "下一期持仓披露"
+        },
+        {
+          "indicator": "PE分位低于60%或高于78%",
+          "source": "S06（SYN-SRC-A）",
+          "horizon": "2027Q1及后续月度统计"
+        },
+        {
+          "indicator": "连续净流入中断或2026年净申购9.8亿元未能延续",
+          "source": "B06/B02（SYN-SRC-B）",
+          "horizon": "后续两个季度"
+        },
+        {
+          "indicator": "跟踪误差超过2.00%或费率合计偏离0.60%",
+          "source": "B04/C06（SYN-SRC-A）",
+          "horizon": "2027Q1"
+        },
+        {
+          "indicator": "换手率降至120%以下或维持186%以上",
+          "source": "S07（SYN-SRC-B）",
+          "horizon": "2026年度后续披露"
+        }
+      ],
+      "summary": "主结论 HOLD_OBSERVE：通过论点支持近3年超额5.50pct、费率0.60%低、连续净流入及跟踪误差0.42%；但高回撤、科技集中、PE分位78%、换手186%和机构持有31%构成风险。共识为低成本与高波动并存；集中度解读有争议；估值口径仅条件成立。否决未生效，隔离事项不纳入。",
+      "bull_summary": "通过证据显示：近3年超额5.50个百分点（B01/C03），费率0.60%低于同类中位数0.85%（B03/C06），规模增至42.6亿元且连续4季净流入9.8亿元（B02/B06），跟踪误差0.42%远低于2%上限（B04）。上述为已核实事实，支持继续研究，但不抵消高回撤与集中度风险。",
+      "bear_summary": "最强反证：S08单一机构持有31%叠加S03科技板块占前十大19.2%、S06 PE分位78%和S07换手186%，若大额赎回或估值回归，可能放大S01单季-10.87%与S02最大-18.6%回撤；B05前十大28.4%、单股4.1%仅说明个股集中适中，不消除板块集中与流动性风险。",
+      "unresolved": [
+        "多空对集中度解读存在争议：B05称前十大28.4%适中，S03称科技板块19.2%集中，两者可同时成立，需行业暴露上限数据。",
+        "S06估值PE分位78%仅为有条件成立，需核验近10年统计口径与基础数据。",
+        "两条审计隔离论点按规则排除且不恢复，其相关事项不构成结论依据。"
+      ]
+    },
+    "gate_verdict": {
+      "pass": true,
+      "reasons": [],
+      "decision_state": "HOLD_OBSERVE",
+      "veto_id": "VETO-SYNFUND001-002",
+      "veto_active": false
+    },
+    "gate_exit_code": 0,
+    "veto_record": {
+      "veto_id": "VETO-SYNFUND001-002",
+      "action": "decision",
+      "fund_code": "SYNFUND001",
+      "veto_active": false,
+      "veto_reasons": [],
+      "evidence_ids": [],
+      "run_id": "RUN-SYN-FUND-001-2f6f65da",
+      "created_at": "2027-01-01T18:15:01.182684+00:00",
+      "signed": true,
+      "signed_by": "risk-officer-4c",
+      "prev_state": false,
+      "prev_hash": "7dd8560c3be219eb6744a64cba4a7f5f239aff67932b598857bcbbfdd56b38ce",
+      "authorization": null,
+      "reviewer": null,
+      "record_hash": "f936596e18974549b55d47b6edf515fc1ac15e1bfac4ed51015be2631a6276e6"
+    },
+    "audit": {
+      "passed": [
+        "CL01",
+        "CL02",
+        "CL03",
+        "CL04",
+        "CL05",
+        "CL06",
+        "CL09",
+        "CL10"
+      ],
+      "quarantined": [
+        "CL07",
+        "CL08"
+      ]
+    },
+    "packages": {
+      "bull": {
+        "files": [
+          {
+            "name": "common-evidence",
+            "owner": "common",
+            "sha256": "d883c9d2ffe63f55e58af4920dc370184746ba90d347bcb35e7f6d90460c52cb",
+            "bytes": 1543
+          },
+          {
+            "name": "bull-evidence",
+            "owner": "bull",
+            "sha256": "1feaabb70bc9b7dcd2762509b1bef1cc1e3045302151f1217b6f95aea6c141c3",
+            "bytes": 1278
+          }
+        ],
+        "package_sha256": "9d4584ec8a2fefb5bc05b9aa50a23ce4674d94087d6823a26782205c8317e9ad"
+      },
+      "bear": {
+        "files": [
+          {
+            "name": "common-evidence",
+            "owner": "common",
+            "sha256": "d883c9d2ffe63f55e58af4920dc370184746ba90d347bcb35e7f6d90460c52cb",
+            "bytes": 1543
+          },
+          {
+            "name": "bear-evidence",
+            "owner": "bear",
+            "sha256": "4c4918a4e1f113b5af8cba696cb12b6f99f3bb8484d088c269e15c10f6af2b33",
+            "bytes": 1310
+          }
+        ],
+        "package_sha256": "a3a7ddb85238068b8a7f838207237aaec020f86cbc8fdcbc98d9703cf1b5b617"
+      }
+    },
+    "ledger": {
+      "run_id": "RUN-SYN-FUND-001-2f6f65da",
+      "research_key": "synfund001:2027-01-01",
+      "run_ids": [
+        "RUN-SYN-FUND-001-5a1d7985",
+        "RUN-SYN-FUND-001-ad84f388",
+        "RUN-SYN-FUND-001-5d1e0c42",
+        "RUN-SYN-FUND-001-154009d4",
+        "RUN-SYN-FUND-001-2f6f65da"
+      ],
+      "total_limit_cny": 1.0,
+      "total_spent_cny": 0.176136,
+      "total_spent_micro": 176136,
+      "role_spent_micro": {
+        "bull": 64361,
+        "bear": 41444,
+        "rebuttal": 14822,
+        "audit": 35500,
+        "risk": 6906,
+        "chair": 13103
+      },
+      "role_limits_cny": {
+        "bull": 0.2,
+        "bear": 0.2,
+        "rebuttal": 0.2,
+        "audit": 0.15,
+        "risk": 0.1,
+        "chair": 0.15
+      },
+      "role_spent_cny": {
+        "bull": 0.064361,
+        "bear": 0.041444,
+        "rebuttal": 0.014822,
+        "audit": 0.0355,
+        "risk": 0.006906,
+        "chair": 0.013103
+      },
+      "active_reservations": {},
+      "reservation_history": [
+        {
+          "reservation_id": "a98437fb4388",
+          "event": "settled",
+          "role": "bull",
+          "amount_cny": 0.01321,
+          "at": "2027-01-01T18:12:28.392139+00:00"
+        },
+        {
+          "reservation_id": "98231e955582",
+          "event": "settled",
+          "role": "bull",
+          "amount_cny": 0.01321,
+          "at": "2027-01-01T18:12:38.843015+00:00"
+        },
+        {
+          "reservation_id": "793a67800217",
+          "event": "settled",
+          "role": "bear",
+          "amount_cny": 0.013231,
+          "at": "2027-01-01T18:12:51.369931+00:00"
+        },
+        {
+          "reservation_id": "f0dcc32992d0",
+          "event": "settled",
+          "role": "bear",
+          "amount_cny": 0.013231,
+          "at": "2027-01-01T18:13:03.118462+00:00"
+        },
+        {
+          "reservation_id": "9c85f133acbe",
+          "event": "settled",
+          "role": "bull",
+          "amount_cny": 0.01321,
+          "at": "2027-01-01T18:13:15.445612+00:00"
+        },
+        {
+          "reservation_id": "fac9fbefe5a4",
+          "event": "settled",
+          "role": "bear",
+          "amount_cny": 0.013231,
+          "at": "2027-01-01T18:13:20.787850+00:00"
+        },
+        {
+          "reservation_id": "dcb72cd6a2f7",
+          "event": "settled",
+          "role": "rebuttal",
+          "amount_cny": 0.013328,
+          "at": "2027-01-01T18:13:24.457041+00:00"
+        },
+        {
+          "reservation_id": "1a71a65d57db",
+          "event": "settled",
+          "role": "audit",
+          "amount_cny": 0.01958,
+          "at": "2027-01-01T18:13:40.662779+00:00"
+        },
+        {
+          "reservation_id": "9c8981042f89",
+          "event": "settled",
+          "role": "bull",
+          "amount_cny": 0.01321,
+          "at": "2027-01-01T18:14:06.305851+00:00"
+        },
+        {
+          "reservation_id": "e455f112ba3d",
+          "event": "settled",
+          "role": "bull",
+          "amount_cny": 0.01321,
+          "at": "2027-01-01T18:14:16.853688+00:00"
+        },
+        {
+          "reservation_id": "e90b63c8e9c0",
+          "event": "settled",
+          "role": "bull",
+          "amount_cny": 0.01321,
+          "at": "2027-01-01T18:14:33.443564+00:00"
+        },
+        {
+          "reservation_id": "812f6fbcb52b",
+          "event": "settled",
+          "role": "bear",
+          "amount_cny": 0.013231,
+          "at": "2027-01-01T18:14:42.994666+00:00"
+        },
+        {
+          "reservation_id": "4326ba25740a",
+          "event": "settled",
+          "role": "rebuttal",
+          "amount_cny": 0.012397,
+          "at": "2027-01-01T18:14:49.993715+00:00"
+        },
+        {
+          "reservation_id": "a8c92cb00a8d",
+          "event": "settled",
+          "role": "audit",
+          "amount_cny": 0.01958,
+          "at": "2027-01-01T18:14:57.095087+00:00"
+        },
+        {
+          "reservation_id": "1afb15428128",
+          "event": "settled",
+          "role": "risk",
+          "amount_cny": 0.019042,
+          "at": "2027-01-01T18:15:01.181336+00:00"
+        },
+        {
+          "reservation_id": "60dd6ef705be",
+          "event": "settled",
+          "role": "chair",
+          "amount_cny": 0.018778,
+          "at": "2027-01-01T18:15:11.078096+00:00"
+        }
+      ],
+      "entries": [
+        {
+          "run_id": "RUN-SYN-FUND-001-5a1d7985",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bull",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1671,
+          "output_tokens": 2500,
+          "cost_cny": 0.012255,
+          "cost_micro": 12255,
+          "reserved_cny": 0.01321,
+          "reserved_micro": 13210,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "length",
+          "duration_s": 11.502,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "caller_override",
+          "at": "2027-01-01T18:12:28.392190+00:00"
+        },
+        {
+          "run_id": "RUN-SYN-FUND-001-5a1d7985",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bull",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1671,
+          "output_tokens": 2227,
+          "cost_cny": 0.011108,
+          "cost_micro": 11108,
+          "reserved_cny": 0.01321,
+          "reserved_micro": 13210,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 10.45,
+          "attempt": 2,
+          "peak": false,
+          "peak_source": "caller_override",
+          "at": "2027-01-01T18:12:38.843055+00:00"
+        },
+        {
+          "run_id": "RUN-SYN-FUND-001-5a1d7985",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bear",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1687,
+          "output_tokens": 2500,
+          "cost_cny": 0.012271,
+          "cost_micro": 12271,
+          "reserved_cny": 0.013231,
+          "reserved_micro": 13231,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "length",
+          "duration_s": 12.526,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "caller_override",
+          "at": "2027-01-01T18:12:51.369970+00:00"
+        },
+        {
+          "run_id": "RUN-SYN-FUND-001-5a1d7985",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bear",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1687,
+          "output_tokens": 2500,
+          "cost_cny": 0.012271,
+          "cost_micro": 12271,
+          "reserved_cny": 0.013231,
+          "reserved_micro": 13231,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "length",
+          "duration_s": 11.747,
+          "attempt": 2,
+          "peak": false,
+          "peak_source": "caller_override",
+          "at": "2027-01-01T18:13:03.118500+00:00"
+        },
+        {
+          "run_id": "RUN-SYN-FUND-001-ad84f388",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bull",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1675,
+          "output_tokens": 1129,
+          "cost_cny": 0.006501,
+          "cost_micro": 6501,
+          "reserved_cny": 0.01321,
+          "reserved_micro": 13210,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 5.002,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "caller_override",
+          "at": "2027-01-01T18:13:15.445652+00:00"
+        },
+        {
+          "run_id": "RUN-SYN-FUND-001-ad84f388",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bear",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1691,
+          "output_tokens": 1031,
+          "cost_cny": 0.006106,
+          "cost_micro": 6106,
+          "reserved_cny": 0.013231,
+          "reserved_micro": 13231,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 5.341,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "caller_override",
+          "at": "2027-01-01T18:13:20.787893+00:00"
+        },
+        {
+          "run_id": "RUN-SYN-FUND-001-ad84f388",
+          "research_key": "synfund001:2027-01-01",
+          "role": "rebuttal",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1776,
+          "output_tokens": 721,
+          "cost_cny": 0.004893,
+          "cost_micro": 4893,
+          "reserved_cny": 0.013328,
+          "reserved_micro": 13328,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 3.667,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "caller_override",
+          "at": "2027-01-01T18:13:24.457080+00:00"
+        },
+        {
+          "run_id": "RUN-SYN-FUND-001-ad84f388",
+          "research_key": "synfund001:2027-01-01",
+          "role": "audit",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 7825,
+          "output_tokens": 3768,
+          "cost_cny": 0.024042,
+          "cost_micro": 24042,
+          "reserved_cny": 0.01958,
+          "reserved_micro": 19580,
+          "over_reservation_cny": 0.004462,
+          "finish_reason": "stop",
+          "duration_s": 16.204,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "caller_override",
+          "at": "2027-01-01T18:13:40.662821+00:00"
+        },
+        {
+          "run_id": "RUN-SYN-FUND-001-154009d4",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bull",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1676,
+          "output_tokens": 2500,
+          "cost_cny": 0.01226,
+          "cost_micro": 12260,
+          "reserved_cny": 0.01321,
+          "reserved_micro": 13210,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "length",
+          "duration_s": 9.192,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "caller_override",
+          "at": "2027-01-01T18:14:06.305893+00:00"
+        },
+        {
+          "run_id": "RUN-SYN-FUND-001-154009d4",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bull",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1676,
+          "output_tokens": 2500,
+          "cost_cny": 0.01226,
+          "cost_micro": 12260,
+          "reserved_cny": 0.01321,
+          "reserved_micro": 13210,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "length",
+          "duration_s": 10.546,
+          "attempt": 2,
+          "peak": false,
+          "peak_source": "caller_override",
+          "at": "2027-01-01T18:14:16.853728+00:00"
+        },
+        {
+          "run_id": "RUN-SYN-FUND-001-2f6f65da",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bull",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1686,
+          "output_tokens": 1954,
+          "cost_cny": 0.009977,
+          "cost_micro": 9977,
+          "reserved_cny": 0.01321,
+          "reserved_micro": 13210,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 7.755,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "caller_override",
+          "at": "2027-01-01T18:14:33.443607+00:00"
+        },
+        {
+          "run_id": "RUN-SYN-FUND-001-2f6f65da",
+          "research_key": "synfund001:2027-01-01",
+          "role": "bear",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1702,
+          "output_tokens": 2145,
+          "cost_cny": 0.010796,
+          "cost_micro": 10796,
+          "reserved_cny": 0.013231,
+          "reserved_micro": 13231,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 9.549,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "caller_override",
+          "at": "2027-01-01T18:14:42.994705+00:00"
+        },
+        {
+          "run_id": "RUN-SYN-FUND-001-2f6f65da",
+          "research_key": "synfund001:2027-01-01",
+          "role": "rebuttal",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 1220,
+          "output_tokens": 2059,
+          "cost_cny": 0.009929,
+          "cost_micro": 9929,
+          "reserved_cny": 0.012397,
+          "reserved_micro": 12397,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 6.997,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "caller_override",
+          "at": "2027-01-01T18:14:49.993755+00:00"
+        },
+        {
+          "run_id": "RUN-SYN-FUND-001-2f6f65da",
+          "research_key": "synfund001:2027-01-01",
+          "role": "audit",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 3920,
+          "output_tokens": 1748,
+          "cost_cny": 0.011458,
+          "cost_micro": 11458,
+          "reserved_cny": 0.01958,
+          "reserved_micro": 19580,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 7.099,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "caller_override",
+          "at": "2027-01-01T18:14:57.095127+00:00"
+        },
+        {
+          "run_id": "RUN-SYN-FUND-001-2f6f65da",
+          "research_key": "synfund001:2027-01-01",
+          "role": "risk",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 3625,
+          "output_tokens": 738,
+          "cost_cny": 0.006906,
+          "cost_micro": 6906,
+          "reserved_cny": 0.019042,
+          "reserved_micro": 19042,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 4.079,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "caller_override",
+          "at": "2027-01-01T18:15:01.181391+00:00"
+        },
+        {
+          "run_id": "RUN-SYN-FUND-001-2f6f65da",
+          "research_key": "synfund001:2027-01-01",
+          "role": "chair",
+          "model": "deepseek-flash",
+          "provider_ref": "deepseek",
+          "input_tokens": 3619,
+          "output_tokens": 2215,
+          "cost_cny": 0.013103,
+          "cost_micro": 13103,
+          "reserved_cny": 0.018778,
+          "reserved_micro": 18778,
+          "over_reservation_cny": 0.0,
+          "finish_reason": "stop",
+          "duration_s": 9.89,
+          "attempt": 1,
+          "peak": false,
+          "peak_source": "caller_override",
+          "at": "2027-01-01T18:15:11.078138+00:00"
+        }
+      ],
+      "failures": [],
+      "budget_frozen": null
+    },
+    "stage_log": [
+      {
+        "stage": "0_veto_state_precheck",
+        "detail": "records=1 active=False",
+        "run_id": "RUN-SYN-FUND-001-2f6f65da"
+      },
+      {
+        "stage": "0b_provider_call_boundary",
+        "detail": "{\"max_output_tokens\": 2500, \"caller_support\": \"explicit\", \"passed_to_caller\": true, \"forwarded_to_provider\": \"unverified\", \"provider_server_enforcement_verified\": false, \"call_layer_limit_effective\": true, \"mock_validation_boundary\": \"Mock tests prove only that the program passes max_output_tokens to the caller; they do NOT prove the caller forwards it or that any provider server enforces it.\", \"note\": \"parameter passed to caller; forwarding to provider unverified; provider server-side enforcement NOT verified (no real provider connected)\"}",
+        "run_id": "RUN-SYN-FUND-001-2f6f65da"
+      },
+      {
+        "stage": "1_data_collection",
+        "detail": "3 materials",
+        "run_id": "RUN-SYN-FUND-001-2f6f65da"
+      },
+      {
+        "stage": "2_evidence_grading",
+        "detail": "24 evidence items schema-valid",
+        "run_id": "RUN-SYN-FUND-001-2f6f65da"
+      },
+      {
+        "stage": "3_bull_blind_opening",
+        "detail": "package_sha256=9d4584ec8a2fefb5",
+        "run_id": "RUN-SYN-FUND-001-2f6f65da"
+      },
+      {
+        "stage": "4_bear_blind_opening",
+        "detail": "package_sha256=a3a7ddb85238068b",
+        "run_id": "RUN-SYN-FUND-001-2f6f65da"
+      },
+      {
+        "stage": "5_rebuttal",
+        "detail": "",
+        "run_id": "RUN-SYN-FUND-001-2f6f65da"
+      },
+      {
+        "stage": "7_evidence_audit",
+        "detail": "passed=8 quarantined=2",
+        "run_id": "RUN-SYN-FUND-001-2f6f65da"
+      },
+      {
+        "stage": "7b_raw_text_audit_evidence",
+        "detail": "bull:51af436b0bc2,bear:9a9f1e97e25f,rebuttal:c00abb13d72b",
+        "run_id": "RUN-SYN-FUND-001-2f6f65da"
+      },
+      {
+        "stage": "isolation_scan_risk",
+        "detail": "full_request_sha256=f5184a09ab38516a",
+        "run_id": "RUN-SYN-FUND-001-2f6f65da"
+      },
+      {
+        "stage": "8a_risk_adjudication",
+        "detail": "VETO-SYNFUND001-002 veto_active=False",
+        "run_id": "RUN-SYN-FUND-001-2f6f65da"
+      },
+      {
+        "stage": "isolation_scan_chair",
+        "detail": "full_request_sha256=cc7edbd0b7d07d37",
+        "run_id": "RUN-SYN-FUND-001-2f6f65da"
+      },
+      {
+        "stage": "6_chair",
+        "detail": "decision_state=HOLD_OBSERVE",
+        "run_id": "RUN-SYN-FUND-001-2f6f65da"
+      },
+      {
+        "stage": "8b_independent_gate",
+        "detail": "exit=0 pass=True",
+        "run_id": "RUN-SYN-FUND-001-2f6f65da"
+      },
+      {
+        "stage": "9_archive",
+        "detail": "/tmp/stage4-4c/real-run",
+        "run_id": "RUN-SYN-FUND-001-2f6f65da"
+      }
+    ],
+    "deliverable": true,
+    "provider_call_boundary": {
+      "max_output_tokens": 2500,
+      "caller_support": "explicit",
+      "passed_to_caller": true,
+      "forwarded_to_provider": "unverified",
+      "provider_server_enforcement_verified": false,
+      "call_layer_limit_effective": true,
+      "mock_validation_boundary": "Mock tests prove only that the program passes max_output_tokens to the caller; they do NOT prove the caller forwards it or that any provider server enforces it.",
+      "note": "parameter passed to caller; forwarding to provider unverified; provider server-side enforcement NOT verified (no real provider connected)"
+    },
+    "raw_text_audit": {
+      "reports": {
+        "bull": {
+          "source": "bull",
+          "sha256": "51af436b0bc2492d09e50c1662ed0cce0adbc3e181dd7a950098fe15c9cf2a5f",
+          "bytes": 845,
+          "chars": 413
+        },
+        "bear": {
+          "source": "bear",
+          "sha256": "9a9f1e97e25f6a2ee60786021ec3568d0b271fb84726cb65a058d2b59950b274",
+          "bytes": 1046,
+          "chars": 518
+        },
+        "rebuttal": {
+          "source": "rebuttal",
+          "sha256": "c00abb13d72b4ad95c2fc4e8a3b5b7455c4e0b8367374707f083a133810ceaae",
+          "bytes": 1149,
+          "chars": 541
+        }
+      },
+      "claim_mapping": [
+        {
+          "claim_id": "CL01",
+          "audit_status": "passed",
+          "source_reports": [],
+          "audit_reason": "",
+          "claim_text_sha256": "ab49c427931d0a4409e6dbbd0a3f7d8f496cad5c7e8d8f133a63633e9341e8d3",
+          "evidence_ids": [
+            "B01",
+            "C03"
+          ]
+        },
+        {
+          "claim_id": "CL02",
+          "audit_status": "passed",
+          "source_reports": [],
+          "audit_reason": "",
+          "claim_text_sha256": "85e70dd1e8159b58075a6dfeb0ff539e87201c92a30b099796914d6eb3fa4ef9",
+          "evidence_ids": [
+            "B03",
+            "C06"
+          ]
+        },
+        {
+          "claim_id": "CL03",
+          "audit_status": "passed",
+          "source_reports": [],
+          "audit_reason": "",
+          "claim_text_sha256": "5b03ae3998625cd9d8bcf5061ee425caa35a1c0f4d3027dfe2cca109d7281edf",
+          "evidence_ids": [
+            "B02",
+            "B06"
+          ]
+        },
+        {
+          "claim_id": "CL04",
+          "audit_status": "passed",
+          "source_reports": [],
+          "audit_reason": "",
+          "claim_text_sha256": "a60473e693f8382f42ef03e2e15fb1dbe11a365fb0fce6ebe686560d72e29b0f",
+          "evidence_ids": [
+            "S01",
+            "S02"
+          ]
+        },
+        {
+          "claim_id": "CL05",
+          "audit_status": "passed",
+          "source_reports": [],
+          "audit_reason": "",
+          "claim_text_sha256": "e8fd69490e27d2bc5bb51a81e4f57e57a1a6373e038ec6d10375b1a64cf262e5",
+          "evidence_ids": [
+            "S03",
+            "B05"
+          ]
+        },
+        {
+          "claim_id": "CL06",
+          "audit_status": "passed",
+          "source_reports": [],
+          "audit_reason": "",
+          "claim_text_sha256": "35487f47906bb8a44ace78f32353a95da3743f2593eb81b09211e7ed896f0c8b",
+          "evidence_ids": [
+            "S06",
+            "S07"
+          ]
+        },
+        {
+          "claim_id": "CL07",
+          "audit_status": "quarantined",
+          "source_reports": [],
+          "audit_reason": "model semantic audit quarantine: 关键证据C07为2022年末旧数据并明示已过期、不代表当前规模，不满足时效性及当前事实支持要求。",
+          "claim_text_sha256": "eb93349e0996cc4bc6a9f387c62ea998f0df277e96010eb35009e50de68a6e27",
+          "evidence_ids": [
+            "C07"
+          ]
+        },
+        {
+          "claim_id": "CL08",
+          "audit_status": "quarantined",
+          "source_reports": [],
+          "audit_reason": "model semantic audit quarantine: C08记载来源甲42.6亿元与来源乙38.2亿元冲突且未解，并带估算标记，来源冲突未解不得进入主席结论。",
+          "claim_text_sha256": "72240a4a3f1cbef1fe29a3b5eca231b730cb71352dbd8d8da25e61906822dc21",
+          "evidence_ids": [
+            "C08"
+          ]
+        },
+        {
+          "claim_id": "CL09",
+          "audit_status": "passed",
+          "source_reports": [],
+          "audit_reason": "",
+          "claim_text_sha256": "a65d9f49b58f577ad2e8a00dee82b28b89296354a51dd18c5af50d5293dc5fc6",
+          "evidence_ids": [
+            "B04"
+          ]
+        },
+        {
+          "claim_id": "CL10",
+          "audit_status": "passed",
+          "source_reports": [],
+          "audit_reason": "",
+          "claim_text_sha256": "3642fd72f4341e29ea56bc0910453a4a51b6619e19b019cafa26702ed7189ed6",
+          "evidence_ids": [
+            "S08",
+            "C05"
+          ]
+        }
+      ],
+      "quarantined_claim_ids": [
+        "CL07",
+        "CL08"
+      ],
+      "passed_claim_ids": [
+        "CL01",
+        "CL02",
+        "CL03",
+        "CL04",
+        "CL05",
+        "CL06",
+        "CL09",
+        "CL10"
+      ],
+      "raw_text_in_decision_input": false
+    },
+    "request_capture": {
+      "risk": {
+        "prompt_sha256": "d35d62295d597a8150a3e92a03633bc6974f913b786f0bbc72de426f8c920ae1",
+        "package_sha256": "02db92847f0ee844d6dd3ad056116ee8ff87df93dc92cb9e9e1552c4e21613da",
+        "full_request_sha256": "f5184a09ab38516aeac7cce3c610e3c72f72ec7943788c080f259317bda47558",
+        "full_request_chars": 8136,
+        "isolation_scan": "passed",
+        "scan_scope": "rendered prompt + package_text (complete request)"
+      },
+      "chair": {
+        "prompt_sha256": "dc27fa62ed4a8cca7801484cfa6c789a529e47b68562cabcca494c347ea0a92d",
+        "package_sha256": "a9802b5b5bcbc71e24a3f010f0981cbe79e3d6e0a6411208dae3dbae2cf9e4c5",
+        "full_request_sha256": "cc7edbd0b7d07d372cca3c48cbed375a77c7bc7b526ececc8df42fb73a5d74d8",
+        "full_request_chars": 7885,
+        "isolation_scan": "passed",
+        "scan_scope": "rendered prompt + package_text (complete request)"
+      }
+    }
+  },
+  "stub_tests": [
+    {
+      "name": "多空严重分歧",
+      "passed": true,
+      "detail": "{'decision_state': 'DEFER_DECISION', 'confidence': 0.5, 'change_conditions': [{'indicator': 'x', 'source': 'y', 'horizon': '1Q'}]}"
+    },
+    {
+      "name": "关键证据缺失",
+      "passed": true,
+      "detail": "(\"evidence insufficient: all core claims quarantined / no audited-valid core claim; core=['CL01'] passed=[]; no formal decision\", ['bull', 'bear', 'rebuttal', 'audit'])"
+    },
+    {
+      "name": "双源冲突",
+      "passed": true,
+      "detail": "evidence insufficient: all core claims quarantined / no audited-valid core claim; core=['CL01'] passed=[]; no formal decision"
+    },
+    {
+      "name": "Audit证据失败",
+      "passed": true,
+      "detail": "evidence insufficient: audit module exception or result missing/incomplete: QuarantineViolation: audit model structured claim_verdicts missing; audit incomplete, blocked; no formal decision"
+    },
+    {
+      "name": "Risk正式否决",
+      "passed": true,
+      "detail": "{'veto_id': 'VETO-SYNFUND001-002', 'action': 'decision', 'fund_code': 'SYNFUND001', 'veto_active': True, 'veto_reasons': ['stub否决'], 'evidence_ids': ['S01'], 'run_id': 'RUN-SYN-FUND-001-ce209c5f', 'created_at': '2027-01-01T18:14:25.305634+00:00', 'signed': True, 'signed_by': 'risk-officer-4c', 'prev_state': False, 'prev_hash': 'd53235eee676d6ac3574d56934f7f198fec6cfe79b0abea66262d5f0ba5ce8ec', 'authorization': None, 'reviewer': None, 'record_hash': 'f28a995ee8335be6c37f107a3cc66564b372c07d87e45ab5aa963006653f769b'}"
+    },
+    {
+      "name": "Chair越权覆盖否决",
+      "passed": true,
+      "detail": "{'pass': False, 'reasons': ['active veto VETO-SYNFUND001-002 conflicts with decision_state=ADD_RESEARCH; only DEFER_DECISION allowed'], 'decision_state': 'ADD_RESEARCH', 'veto_id': 'VETO-SYNFUND001-002', 'veto_active': True}"
+    },
+    {
+      "name": "历史否决有效",
+      "passed": true,
+      "detail": "risk decision append blocked: ordinary decision cannot deactivate active historical veto; only verified release may"
+    },
+    {
+      "name": "超时/格式错误/重复请求",
+      "passed": true,
+      "detail": "held_ledger=True format_blocked=True dup_settle_blocked=True"
+    },
+    {
+      "name": "预算不足安全停止",
+      "passed": true,
+      "detail": "StageFailure: pre-call reservation refused for bull: estimated 0.3265 CNY > remaining 0.2000 CNY (role limit 0.2, global limit 1.0, research_key=synfund001:2027-01-01); model NOT called"
+    }
+  ],
+  "stub_api_requests": 0,
+  "balance_final_attempt_before": {
+    "is_available": true,
+    "balance_infos": [
+      {
+        "currency": "CNY",
+        "total_balance": "8.37",
+        "granted_balance": "0.00",
+        "topped_up_balance": "8.37"
+      }
+    ]
+  },
+  "balance_after": {
+    "is_available": true,
+    "balance_infos": [
+      {
+        "currency": "CNY",
+        "total_balance": "8.34",
+        "granted_balance": "0.00",
+        "topped_up_balance": "8.34"
+      }
+    ]
+  },
+  "ledger_cumulative_cny": 0.176136,
+  "freeze_review": "attempt2 audit schema-rerun usage aggregated into one reservation caused over-reservation CNY0.004462 and ledger freeze; reviewed: cumulative spent then CNY0.089447<1.0, all entries retained, budget not reset, freeze flag cleared with review record in ledger file; subsequent attempts continued same ledger/research_key"
+}
