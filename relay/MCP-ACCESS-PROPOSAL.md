@@ -36,7 +36,8 @@
 - 风险：席位费用、管理员策略变更、OAuth 兼容性需实测（Bearer 是否被客户端接受，部署时验证，不行加 OAuth 前置）。
 
 ### B. 当前 Free 半自动（零费用，立即可用）
-- 做法：ChatGPT 读公开镜像审查 → 输出完整指令 JSON（task 字段齐全）→ 用户一次粘贴：或发给 Muse 落仓库，或 GitHub 网页建文件到 instructions 目录 → Muse 轮询自动执行 → 新批次同步公开镜像 → ChatGPT 读审查。循环往复。
+- 做法：ChatGPT 读公开镜像审查 → 输出完整指令 JSON → 用户一次粘贴发给 Muse 落仓库（或 GitHub 网页建文件）→ **人工授权**：Muse 向用户报 task_id 与内容 SHA256，用户明确确认后 Muse 本地运行 authorize_task.py 生成签名授权记录 → 轮询器验证签名授权后执行 → 新批次同步公开镜像 → ChatGPT 读审查。循环往复。
+- 授权链（2027-01-01 B 档整改）：完整性（SHA256 旁文件）、身份认证（本地密钥 HMAC-SHA256 签名，密钥存仓库外 ~/.config/collab-auth/secret、权限 600、不入仓库/镜像）、执行授权（签名记录绑定 task_id+内容哈希+scope+有效期+唯一 auth_id，一授权一任务一哈希）三者严格分离。ChatGPT 生成 JSON、GitHub 文件写入权限、authorization.source=chatgpt 均不构成执行授权；无有效签名授权一律拒绝并记审计事件（state/audit-log）。已执行 task_id 永久禁止重复，改哈希不能激活旧 ID，授权可撤销（revocations/）。
 - 费用：零。权限：无新增。用户每轮只粘贴一次，不逐段复制代码报告。
 - 风险：用户是中继点（不可消除，Free 权限所限）；指令完整性靠 Worker/轮询校验与哈希兜底；公开镜像只放审查材料，敏感扫描后同步。
 
@@ -49,7 +50,7 @@
 ## 四、部署步骤（A/B 共用 Worker）
 1. Cloudflare 免费账号，`wrangler deploy` 本目录 worker.js。
 2. 填两个 secret：RELAY_SHARED_SECRET（自编长随机串）、GITHUB_TOKEN（fine-grained PAT，仅协作仓库 Contents 读写）。密钥不进仓库、不发 ChatGPT 对话。
-3. B 档：无需连 ChatGPT，指令 JSON 经用户粘贴入仓库，轮询执行。
+3. B 档：无需连 ChatGPT；指令 JSON 经用户粘贴入仓库后，用户确认 task_id+SHA256，Muse 运行 authorize_task.py 生成签名授权，轮询验证后执行。
 4. A 档：Business 管理员/所有者在 ChatGPT 网页端 chatgpt.com/plugins → Add custom MCP server，填 Worker /mcp 地址与认证，发无害测试指令验证写入。移动端不能添加。
 
 ## 五、安全风险
@@ -66,7 +67,7 @@
 
 ## 七、安全审计整改（2027-01-01，代码级）
 
-- **完整性与授权分离**：SHA256 旁文件只证明文件写入后未被篡改，不证明任务经授权。授权来自两处独立机制：Worker 端 Bearer 共享密钥（写入前校验）+ 轮询端 authorization.source 白名单。任务体内的 authorization 字段是自述元数据，单独不构成授权。轮询现强制要求旁文件存在（完整性可证）且来源在白名单（授权可证），两者缺一拒绝。
+- **完整性与授权分离**：SHA256 旁文件只证明文件写入后未被篡改，不证明任务经授权。执行授权只来自用户人工确认后本地生成的 HMAC 签名授权记录（见 B 档授权链）；Worker Bearer 只证明写入通道身份，authorization.source 只是自述元数据，两者都不构成执行授权。轮询强制旁文件完整性 + 签名授权双过，缺一拒绝。
 - **防重放/有效期/幂等**：task_id 文件已存在时 Worker 返回 409 永不覆盖；轮询以持久化 task-index.json 记录已处理 task_id 与内容 SHA256，重启不重复执行，同 task_id 内容被改写判定为重放拒绝。任务有效期：expires_at 显式给出时 Worker 与轮询双重校验（过期、超 created_at 30 天拒绝）；未给出时轮询按 created_at+30 天默认过期。created_at 超前 24 小时以上拒绝。
 - **路径穿越/符号链接/参数注入**：task_id 正则白名单且文件名必须与 task_id 一致；指令文件或旁文件为符号链接直接拒绝，真实路径必须落在指令目录内；target_files 拒绝绝对路径、反斜杠与 `..` 段；task_type 字符白名单；执行器只认白名单类型、不执行任务内容中的任何 Shell。修复一处真问题：Worker 此前写入 authorization 为字符串、轮询期望对象格式，relay 任务会被误拒，现写入时统一规范化为 {source: chatgpt}。
 - **GitHub PAT 单仓库限定**：fine-grained PAT 只选协作仓库、只开 Contents 读写；Worker 代码中 owner/repo/branch 只来自部署变量、永不取自请求，并做格式校验防路径注入。代码无法验证 PAT 本身的授权范围，部署时须人工核对令牌页面只含该仓库。
