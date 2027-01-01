@@ -1,0 +1,51 @@
+{
+ "port": 18443,
+ "pid": 3346,
+ "data_dir": "/home/hatch/workspace/fund-research-audit/data",
+ "anchor": {
+  "seq": 6,
+  "prev_hash": "4db6bcd35e0273b6310fe4e7589c5560ef4f3d58f21f5e1f960e74114d9e4f1f",
+  "entry_hash": "9f60509c981a23a56461a0ce679231070c2230032aa148f3af8a08fa44d8c130",
+  "signature": "bd6d4ff461b0f6f54b6ec897a7096251736ce11100db49cca64f8f44441a8b79efb0f705ecb27b0720830b2dd374eeb331ac8444c970165de6e15c2c8f316803"
+ },
+ "entries": 6,
+ "tests": [
+  {
+   "name": "B4-a service enabled loopback, append+verify",
+   "pass": true,
+   "detail": "seq=4 entries=4 verify=True"
+  },
+  {
+   "name": "permission isolation file modes",
+   "pass": true,
+   "detail": "seeds 0600, dirs 0700"
+  },
+  {
+   "name": "role isolation + auth fail-closed",
+   "pass": true,
+   "detail": "reader-append/writer-rotate/wrong-seed/unauth all 403"
+  },
+  {
+   "name": "reserved-field/replay/append-only",
+   "pass": true,
+   "detail": "reserved 403 zero-pollution, replay 403, PUT/DELETE/PATCH 405"
+  },
+  {
+   "name": "non-loopback without mTLS refused",
+   "pass": true,
+   "detail": "non-loopback plaintext bind refused (mTLS still required if exposed)"
+  },
+  {
+   "name": "backup + restore anchor match + tamper detection",
+   "pass": true,
+   "detail": "backup sha256=c2e88f372f8050b5… anchor match, tamper detected"
+  },
+  {
+   "name": "fail-closed when down + restart recovery anchor unchanged",
+   "pass": true,
+   "detail": "down->AuditSinkError (no receipt, fail-closed); restart anchor unchanged, seq=6"
+  }
+ ],
+ "passed": 7,
+ "total": 7
+}
