@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Decision",
+  "type": "object",
+  "required": [
+    "decision_state",
+    "confidence",
+    "change_conditions"
+  ],
+  "properties": {
+    "decision_state": {
+      "enum": [
+        "ADD_RESEARCH",
+        "REDUCE_RESEARCH",
+        "HOLD_OBSERVE",
+        "DEFER_DECISION"
+      ]
+    },
+    "decision_state_label_zh": {
+      "enum": [
+        "加仓研究",
+        "减仓研究",
+        "继续持有观察",
+        "暂缓决策"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "change_conditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "indicator",
+          "source",
+          "horizon"
+        ],
+        "properties": {
+          "indicator": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "horizon": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

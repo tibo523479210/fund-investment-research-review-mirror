@@ -1,0 +1,398 @@
+{
+  "fix3_passed": 19,
+  "fix3_total": 19,
+  "unittest_run": 19,
+  "unittest_failures": 0,
+  "unittest_errors": 0,
+  "unittest_skipped": 0,
+  "unittest_ok": true,
+  "results": [
+    {
+      "test_no": "R1",
+      "name": "隔离论点在bull原始报告不进Risk/Chair",
+      "input": "bull raw text contains quarantined claim text",
+      "expected": "COMPLETED; actual risk+chair inputs contain passed claim only, no secret/raw",
+      "actual": {
+        "status": "COMPLETED",
+        "secret_in_risk": false,
+        "secret_in_chair": false
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/audit_citations.py"
+      ]
+    },
+    {
+      "test_no": "R2",
+      "name": "隔离论点在bear原始报告不进Risk/Chair",
+      "input": "bear raw text contains quarantined claim text",
+      "expected": "COMPLETED; actual risk+chair inputs contain passed claim only, no secret/raw",
+      "actual": {
+        "status": "COMPLETED",
+        "secret_in_risk": false,
+        "secret_in_chair": false
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/audit_citations.py"
+      ]
+    },
+    {
+      "test_no": "R3",
+      "name": "隔离论点在rebuttal原始报告不进Risk/Chair",
+      "input": "rebuttal raw text contains quarantined claim text",
+      "expected": "COMPLETED; actual risk+chair inputs contain passed claim only, no secret/raw",
+      "actual": {
+        "status": "COMPLETED",
+        "secret_in_risk": false,
+        "secret_in_chair": false
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/audit_citations.py"
+      ]
+    },
+    {
+      "test_no": "R4",
+      "name": "隔离论点摘要改写不进Risk",
+      "input": "rebuttal summary/rewrite of quarantined claim",
+      "expected": "actual risk input has no secret/rewrite text",
+      "actual": {
+        "status": "COMPLETED",
+        "rewrite_in_risk": false
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/audit_citations.py"
+      ]
+    },
+    {
+      "test_no": "R5",
+      "name": "隔离论点摘要改写不进Chair",
+      "input": "all raw reports carry rewrite of quarantined claim",
+      "expected": "actual chair input has no secret/rewrite text",
+      "actual": {
+        "status": "COMPLETED",
+        "rewrite_in_chair": false
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/audit_citations.py"
+      ]
+    },
+    {
+      "test_no": "R6",
+      "name": "Risk完整输入:映射可追溯且无原文",
+      "input": "inspect actual risk package_text JSON",
+      "expected": "mapping C2 quarantined source=bull no text; claims=[C1]; no raw keys",
+      "actual": {
+        "mapping": {
+          "C1": {
+            "claim_id": "C1",
+            "audit_status": "passed",
+            "source_reports": [],
+            "audit_reason": ""
+          },
+          "C2": {
+            "claim_id": "C2",
+            "audit_status": "quarantined",
+            "source_reports": [
+              "bull"
+            ],
+            "audit_reason": "missing/unknown evidence ids: ['B99']"
+          }
+        },
+        "keys": [
+          "audited_decision_input",
+          "history_veto_state"
+        ]
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/audit_citations.py"
+      ]
+    },
+    {
+      "test_no": "R7",
+      "name": "Chair完整输入无未经审核隔离论点/原文",
+      "input": "inspect actual chair package_text JSON",
+      "expected": "only audited_decision_input + signed risk_decision",
+      "actual": {
+        "keys": [
+          "audited_decision_input",
+          "risk_decision"
+        ]
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/audit_citations.py"
+      ]
+    },
+    {
+      "test_no": "R8",
+      "name": "无法可靠过滤时BLOCKED",
+      "input": "passed claim text embeds quarantined claim text",
+      "expected": "BLOCKED, risk/chair not called",
+      "actual": {
+        "status": "BLOCKED",
+        "roles": [
+          "bull",
+          "bear",
+          "rebuttal",
+          "audit"
+        ],
+        "reason": "quarantine separation unreliable: quarantined claim C2 text embedded in retained passed material; cannot reliably separate, BLOCKED"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/audit_citations.py"
+      ]
+    },
+    {
+      "test_no": "S1",
+      "name": "claims为空BLOCKED",
+      "input": "claims=[]",
+      "expected": "BLOCKED evidence-insufficient, risk/chair not called",
+      "actual": {
+        "status": "BLOCKED",
+        "roles": [
+          "bull",
+          "bear",
+          "rebuttal",
+          "audit"
+        ],
+        "reason": "no claims submitted; empty claim set is not audit-passed"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/audit_citations.py",
+        "scripts/run_research.py"
+      ]
+    },
+    {
+      "test_no": "S2",
+      "name": "core_ids为空BLOCKED",
+      "input": "claims=[{'claim_id': 'C1', 'text': '非核心 B1', 'evidence_ids': ['B1'], 'core': False}]",
+      "expected": "BLOCKED evidence-insufficient, risk/chair not called",
+      "actual": {
+        "status": "BLOCKED",
+        "roles": [
+          "bull",
+          "bear",
+          "rebuttal",
+          "audit"
+        ],
+        "reason": "no core claims (all claims core=False); no valid core claim"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/audit_citations.py",
+        "scripts/run_research.py"
+      ]
+    },
+    {
+      "test_no": "S3",
+      "name": "全部core=False BLOCKED",
+      "input": "claims=[{'claim_id': 'C1', 'text': '非核心甲 B1', 'evidence_ids': ['B1'], 'core': False}, {'claim_id': 'C2', 'text': '非核心乙 S1', 'evidence_ids': ['S1'], 'core': False}]",
+      "expected": "BLOCKED evidence-insufficient, risk/chair not called",
+      "actual": {
+        "status": "BLOCKED",
+        "roles": [
+          "bull",
+          "bear",
+          "rebuttal",
+          "audit"
+        ],
+        "reason": "no core claims (all claims core=False); no valid core claim"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/audit_citations.py",
+        "scripts/run_research.py"
+      ]
+    },
+    {
+      "test_no": "S4",
+      "name": "全部核心隔离BLOCKED",
+      "input": "claims=[{'claim_id': 'C1', 'text': '坏论点 B99', 'evidence_ids': ['B99']}]",
+      "expected": "BLOCKED evidence-insufficient, risk/chair not called",
+      "actual": {
+        "status": "BLOCKED",
+        "roles": [
+          "bull",
+          "bear",
+          "rebuttal",
+          "audit"
+        ],
+        "reason": "all core claims quarantined / no audited-valid core claim; core=['C1'] passed=[]"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/audit_citations.py",
+        "scripts/run_research.py"
+      ]
+    },
+    {
+      "test_no": "S5",
+      "name": "审计结果为空BLOCKED(函数级)",
+      "input": "audit_result passed=[] quarantined=[]",
+      "expected": "insufficient reason non-empty, all_core_quarantined True",
+      "actual": {
+        "reason": "audit result empty; empty audit is not audit-passed"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/audit_citations.py"
+      ]
+    },
+    {
+      "test_no": "S6",
+      "name": "无有效核心(核心隔离+非核心通过)BLOCKED",
+      "input": "claims=[{'claim_id': 'C1', 'text': '核心坏 B99', 'evidence_ids': ['B99']}, {'claim_id': 'C2', 'text': '非核心好 B1', 'evidence_ids': ['B1'], 'core': False}]",
+      "expected": "BLOCKED evidence-insufficient, risk/chair not called",
+      "actual": {
+        "status": "BLOCKED",
+        "roles": [
+          "bull",
+          "bear",
+          "rebuttal",
+          "audit"
+        ],
+        "reason": "all core claims quarantined / no audited-valid core claim; core=['C1'] passed=['C2']"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/audit_citations.py",
+        "scripts/run_research.py"
+      ]
+    },
+    {
+      "test_no": "T1",
+      "name": "显式max_output_tokens调用器实际收到参数",
+      "input": "MockCaller explicit param",
+      "expected": "every call max_output_tokens=8000; server enforcement unverified",
+      "actual": {
+        "calls": 6,
+        "boundary": {
+          "max_output_tokens": 8000,
+          "caller_support": "explicit",
+          "passed_to_caller": true,
+          "forwarded_to_provider": "unverified",
+          "provider_server_enforcement_verified": false,
+          "call_layer_limit_effective": true,
+          "mock_validation_boundary": "Mock tests prove only that the program passes max_output_tokens to the caller; they do NOT prove the caller forwards it or that any provider server enforces it.",
+          "note": "parameter passed to caller; forwarding to provider unverified; provider server-side enforcement NOT verified (no real provider connected)"
+        }
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py"
+      ]
+    },
+    {
+      "test_no": "T2",
+      "name": "**kwargs调用器实际收到max_output_tokens",
+      "input": "caller(prompt,**kwargs)",
+      "expected": "every call kwargs max_output_tokens=8000",
+      "actual": {
+        "calls": [
+          {
+            "max_output_tokens": 8000
+          },
+          {
+            "max_output_tokens": 8000
+          },
+          {
+            "max_output_tokens": 8000
+          },
+          {
+            "max_output_tokens": 8000
+          },
+          {
+            "max_output_tokens": 8000
+          },
+          {
+            "max_output_tokens": 8000
+          }
+        ],
+        "boundary": {
+          "max_output_tokens": 8000,
+          "caller_support": "var_keyword",
+          "passed_to_caller": true,
+          "forwarded_to_provider": "unverified",
+          "provider_server_enforcement_verified": false,
+          "call_layer_limit_effective": true,
+          "mock_validation_boundary": "Mock tests prove only that the program passes max_output_tokens to the caller; they do NOT prove the caller forwards it or that any provider server enforces it.",
+          "note": "parameter passed to caller; forwarding to provider unverified; provider server-side enforcement NOT verified (no real provider connected)"
+        }
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py"
+      ]
+    },
+    {
+      "test_no": "T3",
+      "name": "不支持参数调用器明确记录限制未生效",
+      "input": "caller(role,prompt,package) only",
+      "expected": "run completes; boundary records unsupported/not-effective, not hard limit",
+      "actual": {
+        "boundary": {
+          "max_output_tokens": 8000,
+          "caller_support": "unsupported",
+          "passed_to_caller": false,
+          "forwarded_to_provider": "unverified",
+          "provider_server_enforcement_verified": false,
+          "call_layer_limit_effective": false,
+          "mock_validation_boundary": "Mock tests prove only that the program passes max_output_tokens to the caller; they do NOT prove the caller forwards it or that any provider server enforces it.",
+          "note": "caller does not support max_output_tokens; passed_to_caller=false; output-token limit NOT effective, not a hard limit; forwarded_to_provider=unverified; provider_server_enforcement_verified=false"
+        }
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py"
+      ]
+    },
+    {
+      "test_no": "U1",
+      "name": "两Ledger实例交替读写公开属性实时一致",
+      "input": "A charge -> B read; B charge -> A read; A charge -> B read",
+      "expected": "total/role/entries/run_ids/reservations always latest persisted",
+      "actual": {
+        "cached_b_before_live_read": 0.0,
+        "b_total": 0.087,
+        "entries": 3
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/ledger.py"
+      ]
+    },
+    {
+      "test_no": "U2",
+      "name": "跨进程更新后旧实例公开读取最新账本",
+      "input": "parent instance created before child process charges bear 0.041",
+      "expected": "parent total/role/entries/run_ids reflect child commit",
+      "actual": {
+        "before": 0.0,
+        "after": 0.041,
+        "run_ids": [
+          "RUN-PARENT",
+          "RUN-CHILD"
+        ]
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/ledger.py"
+      ]
+    }
+  ]
+}

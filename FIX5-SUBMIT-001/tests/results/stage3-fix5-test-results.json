@@ -1,0 +1,5 @@
+{"task_id":"STAGE3-FIX5","version":"0.1.0-stage3-fix5",
+"reproduction_before_fix":{"F5-1":"cost default 1.0 vs peak 2.0 (manual flag only)","F5-2":"over_reservation 0.085 then reserve again allowed","F5-3":"impossible dates 2026-13-45 schema errors []","F5-5":"variant/alias key spent 0.0 vs original 0.1"},
+"fix5_tests":{"file":"tests/test_stage3_fix5.py","ran":16,"passed":16,"failed":0,"skipped":0},
+"regression":{"test_pressure.py":"12/12","test_stage3_fix.py":"13/13","test_stage3_fix2.py":"16/16","test_stage3_fix3.py":"19/19","test_stage3_fix4.py":"26/26","test_stage3_fix5.py":"16/16","total_ran":102,"total_passed":102,"failed":0,"skipped":0},
+"notes":"Old accounting tests pinned peak=False explicitly (assertions unchanged) so exact-amount checks are clock-independent; production path auto peak."}

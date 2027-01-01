@@ -1,0 +1,298 @@
+{
+  "supplementary2_passed": 16,
+  "supplementary2_total": 16,
+  "unittest_ok": true,
+  "results": [
+    {
+      "test_no": "N1",
+      "name": "两进程同时申请剩余预算",
+      "input": "2 procs reserve bull est0.121 vs limit0.20",
+      "expected": "exactly one ok, one denied, one persisted reservation",
+      "actual": [
+        [
+          "ok",
+          "bull",
+          "9d0ccafbfb0f"
+        ],
+        [
+          "denied",
+          "bull",
+          "pre-call reservation refused for bull: estimated 0.1210 CNY > remaining 0.0790 CNY (role limit 0.2, global limit 1.0, re"
+        ]
+      ],
+      "passed": true,
+      "program_files": [
+        "scripts/ledger.py"
+      ]
+    },
+    {
+      "test_no": "N2",
+      "name": "两进程同时结算不丢记录",
+      "input": "concurrent settle bull+bear 0.041 each",
+      "expected": "2 entries, total 0.082, no reservations left",
+      "actual": {
+        "outs": [
+          [
+            "settled",
+            "bull",
+            0.041
+          ],
+          [
+            "settled",
+            "bear",
+            0.041
+          ]
+        ],
+        "total": 0.082,
+        "entries": 2
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/ledger.py"
+      ]
+    },
+    {
+      "test_no": "N3",
+      "name": "预留后异常退出+新进程恢复挂账+显式释放",
+      "input": "child reserves 0.041 then os._exit(3)",
+      "expected": "orphaned still occupies; explicit release restores; history kept",
+      "actual": {
+        "exitcode": 3,
+        "status": "orphaned",
+        "remaining_before": 0.159,
+        "remaining_after": 0.2,
+        "history": [
+          "orphaned_detected",
+          "released"
+        ]
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/ledger.py"
+      ]
+    },
+    {
+      "test_no": "N4",
+      "name": "孤儿预留TTL过期释放(未到期不释放)",
+      "input": "sweep now vs sweep +7200s (TTL3600)",
+      "expected": "no early free; TTL sweep frees and records",
+      "actual": {
+        "freed_early": [],
+        "freed": [
+          "82c310ed31fd"
+        ]
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/ledger.py"
+      ]
+    },
+    {
+      "test_no": "N5",
+      "name": "过期快照不可覆盖+不同角色共用同一研究预算",
+      "input": "instance B created before A reserves; B retries bull, then bear",
+      "expected": "bull denied from fresh store; bear ok; global remaining 0.758",
+      "actual": {
+        "acts": [
+          "stale-snapshot reserve denied"
+        ],
+        "global_remaining": 0.758,
+        "reservations": 2
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/ledger.py"
+      ]
+    },
+    {
+      "test_no": "N6",
+      "name": "并发后最终账本完整无超额",
+      "input": "2 procs reserve different roles, then settle all",
+      "expected": "entries sum == total_spent, <=1.0, nothing lost",
+      "actual": {
+        "outs": [
+          "ok",
+          "ok"
+        ],
+        "entry_sum": 0.082,
+        "total": 0.082
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/ledger.py"
+      ]
+    },
+    {
+      "test_no": "O1",
+      "name": "veto_release缺expires_at阻断",
+      "input": "register w/o expires + forged registry w/o expires",
+      "expected": "both denied, veto stays",
+      "actual": [
+        "register denied: veto_release authorization MUST carry expires_at (default block)",
+        "release denied: veto_release authorization missing mandatory expires_at (default block)"
+      ],
+      "passed": true,
+      "program_files": [
+        "scripts/veto_state.py"
+      ]
+    },
+    {
+      "test_no": "O2",
+      "name": "过期授权阻断",
+      "input": "expires_at in the past",
+      "expected": "denied, veto stays",
+      "actual": [
+        "denied: authorization already expired at registration (default block)"
+      ],
+      "passed": true,
+      "program_files": [
+        "scripts/veto_state.py"
+      ]
+    },
+    {
+      "test_no": "O3",
+      "name": "授权重复使用阻断(单次)",
+      "input": "release ok, re-veto, reuse same authorization",
+      "expected": "denied single-use, veto stays",
+      "actual": "authorization already used; single-use (default block)",
+      "passed": true,
+      "program_files": [
+        "scripts/veto_state.py"
+      ]
+    },
+    {
+      "test_no": "O4",
+      "name": "错误审核者阻断",
+      "input": "reviewer != registered reviewer_id",
+      "expected": "denied, veto stays",
+      "actual": "reviewer does not match registered authorization",
+      "passed": true,
+      "program_files": [
+        "scripts/veto_state.py"
+      ]
+    },
+    {
+      "test_no": "O5",
+      "name": "错误目标否决+授权者=审核者阻断",
+      "input": "target_veto_id mismatch; authorizer_id==reviewer_id",
+      "expected": "both denied, veto stays",
+      "actual": [
+        "denied: authorization target_veto_id mismatch (default block)",
+        "denied: authorizer and reviewer must differ"
+      ],
+      "passed": true,
+      "program_files": [
+        "scripts/veto_state.py"
+      ]
+    },
+    {
+      "test_no": "P",
+      "name": "全部核心论点隔离(程序审计)BLOCKED",
+      "input": "sole core claim cites unknown evidence",
+      "expected": "BLOCKED evidence-insufficient, no chair/risk, audit kept",
+      "actual": {
+        "status": "BLOCKED",
+        "roles": [
+          "bull",
+          "bear",
+          "rebuttal",
+          "audit"
+        ],
+        "audit": {
+          "passed": [],
+          "quarantined": [
+            {
+              "claim_id": "C1",
+              "reason": "missing/unknown evidence ids: ['B9', 'B9']"
+            }
+          ]
+        }
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/audit_citations.py",
+        "scripts/run_research.py"
+      ]
+    },
+    {
+      "test_no": "Q1",
+      "name": "实际输出超max_output_tokens停后续",
+      "input": "bull returns 9000 output tokens, cap 8000 passed to caller",
+      "expected": "StageFailure, cost settled, no further calls",
+      "actual": {
+        "error": "bull output exceeded max_output_tokens (9000>8000); actual cost settled/recorded, subsequent calls stopped",
+        "calls": [
+          "bull"
+        ]
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/ledger.py"
+      ]
+    },
+    {
+      "test_no": "Q2",
+      "name": "实际计费超预留停后续",
+      "input": "bull actual input 100k tokens >> estimate",
+      "expected": "StageFailure after recording actual, no further calls",
+      "actual": {
+        "error": "bull actual billing exceeded reservation (+0.071081 CNY); recorded, subsequent calls stopped for budget review",
+        "calls": [
+          "bull"
+        ]
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/ledger.py"
+      ]
+    },
+    {
+      "test_no": "Q3",
+      "name": "Provider异常/超时预留挂账不默认免费",
+      "input": "caller raises TimeoutError on bull",
+      "expected": "reservation held occupying budget, recorded",
+      "actual": {
+        "error": "provider timeout",
+        "reservations": [
+          {
+            "role": "bull",
+            "amount": 0.032919,
+            "amount_micro": 32919,
+            "run_id": "RUN-TEST01-74d6dd47",
+            "pid": 2947,
+            "status": "held",
+            "created_at": "2027-01-01T10:58:07.962066+00:00",
+            "est_input_tokens": 919,
+            "est_output_tokens": 8000,
+            "peak": false,
+            "peak_source": "auto_clock",
+            "held_reason": "provider exception, usage unknown: TimeoutError: provider timeout",
+            "held_at": "2027-01-01T10:58:07.962417+00:00"
+          }
+        ]
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/ledger.py"
+      ]
+    },
+    {
+      "test_no": "Q4",
+      "name": "正常运行max_output_tokens传至调用层",
+      "input": "full mock nine-stage run",
+      "expected": "COMPLETED, cap passed every call, no dangling reservations",
+      "actual": {
+        "status": "COMPLETED",
+        "calls": 6,
+        "spent": 0.03
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py"
+      ]
+    }
+  ]
+}

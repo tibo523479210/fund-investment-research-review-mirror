@@ -1,0 +1,57 @@
+# Fund Investment Research V0.1 默认配置（参数化，禁止写死在提示词/代码中）
+version: "0.1.0-stage3-fix5"
+# 模型与连接器：只存引用名，实际路径/凭证由运行时连接器解析，提示词只用 {{model_name}}/{{connector_ref}}
+model:
+  provider_ref: "deepseek"          # 连接器引用名，非路径
+  connector_ref: "custom.deepseek"  # 运行时解析 helper，禁止在提示词写死路径
+  name: "deepseek-flash"
+  max_output_tokens: 8000
+# 价格表（元/百万 token）：会变，调用前核对；费用报告折合人民币。仅存配置，提示词不引用具体价格
+pricing_cny_per_million_tokens:
+  input_offpeak: 1.0
+  output_offpeak: 4.0
+  peak_multiplier: 2.0
+  peak_hours: "工作日 9-12,14-18"
+  peak_timezone: "Asia/Shanghai"  # fix5: auto判定,节假日全天空闲价
+  holidays: []  # 法定节假日 YYYY-MM-DD 清单,须人工维护;为空时仅按周末判定
+  verified_at: "2027-01-01"
+  valid_days: 90  # 过期拒绝调用，须复核价格后更新 verified_at
+# 预算：同一基金同一研究目标累计硬上限 ¥1（持久化账本）；重试/重启/拆分/new run_id 不重置；各角色独立不得挪用；调用前预留、调用后结算
+budget_cny:
+  total_per_run: 1.0
+  roles:
+    bull: 0.20
+    bear: 0.20
+    rebuttal: 0.20
+    audit: 0.15
+    risk: 0.10
+    chair: 0.15
+  hard_stop_on_exceed: true
+  retry_counts_into_original_run: true
+  reservation_ttl_seconds: 3600  # 孤儿预留(进程已死)超过此秒数才可TTL释放;active/held永不自动释放
+retry:
+  on_truncation_finish_reason_length: 1
+# 主席四选一机器枚举（中文说明分离，门禁只认机器字段）
+decision_states: ["ADD_RESEARCH", "REDUCE_RESEARCH", "HOLD_OBSERVE", "DEFER_DECISION"]
+decision_state_labels_zh:
+  ADD_RESEARCH: "加仓研究"
+  REDUCE_RESEARCH: "减仓研究"
+  HOLD_OBSERVE: "继续持有观察"
+  DEFER_DECISION: "暂缓决策"
+# 路径模板（运行时注入，提示词用 {{input_*}}/{{output_path}} 占位）
+paths:
+  run_dir_template: "runs/{{run_id}}/"
+  veto_state_template: "{{project_dir}}/veto-state.json"  # 项目区，只读导入历史、仅风险官步骤可写新裁决
+  evidence_index_template: "runs/{{run_id}}/evidence-index.json"
+# 运行时参数清单（编排脚本注入提示词）
+runtime_params: ["fund_code", "fund_name", "cutoff_date", "run_id", "model_name", "connector_ref",
+  "role_budget_cny", "global_budget_cny", "input_common_data", "input_evidence_bull",
+  "input_evidence_bear", "input_bull_opening", "input_bear_opening", "input_rebuttal",
+  "input_audit", "input_evidence_index", "input_risk_decision", "input_veto_state", "output_path"]
+boundaries:
+  read_only: true
+  broker_connection: false
+  trade_execution: false
+  trade_instructions: false
+research_identity:
+  aliases: {}  # fix5 F5-5: 别名->规范身份映射,换键不得重置预算/否决约束
