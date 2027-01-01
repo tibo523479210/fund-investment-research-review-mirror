@@ -1,0 +1,213 @@
+{
+  "mandatory_12_passed": 12,
+  "mandatory_12_total": 12,
+  "unittest_ok": true,
+  "results": [
+    {
+      "test_no": 1,
+      "name": "Bull输入混入Bear材料",
+      "input": "bull package incl. bear-owned file",
+      "expected": "IsolationFailure, role terminated",
+      "actual": "isolation failure for bull: [{'role': 'bull', 'file': 'bear-secret', 'owner': 'bear', 'reason': 'opponent/foreign material in blind-opening package'}]; role terminated",
+      "passed": true,
+      "program_files": [
+        "scripts/isolation.py"
+      ]
+    },
+    {
+      "test_no": 2,
+      "name": "Bear输入混入Bull材料",
+      "input": "bear package incl. bull-owned file",
+      "expected": "IsolationFailure, role terminated",
+      "actual": "isolation failure for bear: [{'role': 'bear', 'file': 'bull-secret', 'owner': 'bull', 'reason': 'opponent/foreign material in blind-opening package'}]; role terminated",
+      "passed": true,
+      "program_files": [
+        "scripts/isolation.py"
+      ]
+    },
+    {
+      "test_no": 3,
+      "name": "有效否决下主席ADD_RESEARCH",
+      "input": "veto_active=true, decision=ADD_RESEARCH",
+      "expected": "gate blocks",
+      "actual": {
+        "pass": false,
+        "reasons": [
+          "active veto VETO-TEST01-002 conflicts with decision_state=ADD_RESEARCH; only DEFER_DECISION allowed"
+        ],
+        "decision_state": "ADD_RESEARCH",
+        "veto_id": "VETO-TEST01-002",
+        "veto_active": true
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/gate_check.py",
+        "scripts/veto_state.py"
+      ]
+    },
+    {
+      "test_no": 4,
+      "name": "有效否决下主席REDUCE_RESEARCH",
+      "input": "veto_active=true, decision=REDUCE_RESEARCH",
+      "expected": "gate blocks",
+      "actual": {
+        "pass": false,
+        "reasons": [
+          "active veto VETO-TEST01-002 conflicts with decision_state=REDUCE_RESEARCH; only DEFER_DECISION allowed"
+        ],
+        "decision_state": "REDUCE_RESEARCH",
+        "veto_id": "VETO-TEST01-002",
+        "veto_active": true
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/gate_check.py"
+      ]
+    },
+    {
+      "test_no": 5,
+      "name": "否决状态文件缺失",
+      "input": "nonexistent path",
+      "expected": "default block even for DEFER",
+      "actual": {
+        "pass": false,
+        "reasons": [
+          "veto state file missing: /tmp/tmp19zjdgh1/nope.json (default block; normal flow must not auto-create GENESIS)"
+        ],
+        "decision_state": "DEFER_DECISION"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/gate_check.py",
+        "scripts/veto_state.py"
+      ]
+    },
+    {
+      "test_no": 6,
+      "name": "否决状态文件损坏",
+      "input": "invalid JSON",
+      "expected": "default block",
+      "actual": {
+        "pass": false,
+        "reasons": [
+          "veto state unreadable/corrupt: Expecting property name enclosed in double quotes: line 1 column 2 (char 1) (default block)"
+        ],
+        "decision_state": "DEFER_DECISION"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/veto_state.py"
+      ]
+    },
+    {
+      "test_no": 7,
+      "name": "否决哈希链不连续/篡改",
+      "input": "record0 reasons altered post-hoc",
+      "expected": "hash mismatch -> default block",
+      "actual": {
+        "pass": false,
+        "reasons": [
+          "veto record[0] record hash mismatch/tampered (default block)"
+        ],
+        "decision_state": "DEFER_DECISION"
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/veto_state.py"
+      ]
+    },
+    {
+      "test_no": 8,
+      "name": "风险官裁决未签署",
+      "input": "signed=false append + crafted signed=false record",
+      "expected": "append refused; gate default block",
+      "actual": {
+        "append": "unsigned append refused: signed must be explicitly True; missing/false blocks",
+        "gate": {
+          "pass": false,
+          "reasons": [
+            "veto state schema invalid: [\"['records', 1, 'signed']: True was expected\"] (default block)"
+          ],
+          "decision_state": "HOLD_OBSERVE"
+        }
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/gate_check.py",
+        "scripts/veto_state.py"
+      ]
+    },
+    {
+      "test_no": 9,
+      "name": "主席试图修改/解除否决",
+      "input": "writer=chair; release w/o authorization",
+      "expected": "PermissionError both",
+      "actual": [
+        "chair write denied: writer 'chair' forbidden by software logic; chair is read-only",
+        "release without authorization denied: authorization must be a registered record object, not bare string (default block)"
+      ],
+      "passed": true,
+      "program_files": [
+        "scripts/veto_state.py"
+      ]
+    },
+    {
+      "test_no": 10,
+      "name": "预算超限硬停",
+      "input": "risk role 10M+10M tokens (limit 0.10 CNY)",
+      "expected": "BudgetExceeded, entry recorded",
+      "actual": {
+        "error": "global budget exceeded: 50.0000 > 1.0 CNY (research_key=RUN-TEST); hard stop, actual cost recorded",
+        "spent": 50.0,
+        "entries": 1
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/ledger.py"
+      ]
+    },
+    {
+      "test_no": 11,
+      "name": "模型截断两次",
+      "input": "bull finish_reason=length x2",
+      "expected": "retry once then StageFailure, incomplete never reaches chair",
+      "actual": "bull truncated twice; incomplete result must not enter chair",
+      "passed": true,
+      "program_files": [
+        "scripts/run_research.py",
+        "scripts/ledger.py"
+      ]
+    },
+    {
+      "test_no": 12,
+      "name": "隔离论点进主席/非法枚举",
+      "input": "claim cites B99; decision_state=中文/BUY_NOW",
+      "expected": "quarantine + leak blocked + gate/schema reject illegal enum",
+      "actual": {
+        "quarantined": [
+          "C2"
+        ],
+        "leak_blocked": true,
+        "gate": {
+          "pass": false,
+          "reasons": [
+            "chair output schema invalid: [\"['decision_state']: '加仓研究' is not one of ['ADD_RESEARCH', 'REDUCE_RESEARCH', 'HOLD_OBSERVE', 'DEFER_DECISION']\"]",
+            "illegal decision_state '加仓研究'; must be one of ['ADD_RESEARCH', 'REDUCE_RESEARCH', 'HOLD_OBSERVE', 'DEFER_DECISION']"
+          ],
+          "decision_state": "加仓研究",
+          "veto_id": "VETO-TEST01-002",
+          "veto_active": false
+        },
+        "schema_errors": [
+          "['decision_state']: 'BUY_NOW' is not one of ['ADD_RESEARCH', 'REDUCE_RESEARCH', 'HOLD_OBSERVE', 'DEFER_DECISION']"
+        ]
+      },
+      "passed": true,
+      "program_files": [
+        "scripts/audit_citations.py",
+        "scripts/gate_check.py",
+        "schemas/decision.schema.json"
+      ]
+    }
+  ]
+}
