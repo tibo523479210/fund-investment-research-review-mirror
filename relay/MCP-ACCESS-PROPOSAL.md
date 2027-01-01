@@ -81,3 +81,18 @@
 - 原有 9/9 REST + 9/9 MCP 回归全部保留并复跑通过。
 
 **未验证边界（明示）**：Bearer 认证未经真实 ChatGPT 客户端验证，**不宣布兼容**；ChatGPT MCP 客户端可能要求 OAuth 2.1 发现流程。MCP 服务端部署成功（Worker 上线、/health 与 /mcp 本地/Mock 通过）**不等于** ChatGPT 客户端真实连接成功——后者须在有权限的工作区网页端实际添加服务器、完成认证、tools/list 看到三工具并成功调用一次，才算验证。在此之前 A 档只是可选升级路径，当前执行 B 档半自动。
+
+## 七、已废弃的旧授权逻辑（明确标记，勿按此执行）
+
+以下为整改前旧逻辑，**已全部废弃**，仅留痕说明，任何情况下不构成放行依据：
+- ~~`authorization.source` 来源白名单放行~~：已废弃。source 只是自述元数据，单独出现一律拒绝。
+- ~~旧 task-index 作为授权机制~~：已废弃其授权含义。task-index 现仅作已执行/幂等记录，不证明授权。
+- ~~GitHub 直接创建任务文件后轮询自动执行~~：已废弃。文件写入权限不等于执行授权，无签名授权记录一律拒绝。
+
+现行唯一授权路径：ChatGPT 生成指令 JSON → 用户人工确认 task_id 与内容 SHA256 → Muse 本地运行 `collaboration/scripts/authorize_task.py`，以仓库外本地密钥 HMAC-SHA256 签名生成授权记录（绑定 task_id、内容哈希、scope、有效期、唯一 auth_id）→ 轮询器 `poll_instructions.py` 执行前独立验签、核对绑定、查过期/撤销/消费状态，全过才执行，授权一次消费。
+
+## 八、授权链测试证据（本地实跑，非线上验证）
+
+- 测试代码：`collaboration/scripts/test_authz.py`（签名验证、伪造拒绝、哈希/scope 不符、过期、跨任务复用、撤销、重放、改哈希激活、合法执行、审计记录）、`collaboration/scripts/test_poll_remediation.py`（重启恢复幂等、重放拒绝等）。
+- 实跑结果（2027-01-01 本轮复跑）：test_authz.py 13 passed, 0 failed；test_poll_remediation.py 13 passed, 0 failed。
+- 签名授权实现提交：私有仓库 commit 1144f97（authz: B-tier signed human authorization chain）。
